@@ -1,0 +1,13 @@
+{
+  "name": "TA2026",
+  "main_doc": "Project/laporan.tex",
+  "engine": "xetex",
+  "checkpoints": {
+    "mode": "engine_dependencies"
+  },
+  "color": "",
+  "kind": "",
+  "exports": [],
+  "hidden": false,
+  "forked_from": null
+}
