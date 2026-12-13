@@ -1,0 +1,23 @@
+{
+  "compile_success": true,
+  "compile_errors": [],
+  "page_count": 112,
+  "table_count": 25,
+  "overfull_outside_chapter_three": 0,
+  "remaining_overfull": [
+    {
+      "severity": "typesetting",
+      "message": "Overfull \\hbox (25.47823pt too wide)",
+      "file": "Project/b3-bab3.tex",
+      "line": 168,
+      "category": "overfull-box"
+    },
+    {
+      "severity": "typesetting",
+      "message": "Overfull \\hbox (25.47823pt too wide)",
+      "file": "Project/b3-bab3.tex",
+      "line": 270,
+      "category": "overfull-box"
+    }
+  ]
+}

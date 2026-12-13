@@ -1,0 +1,39 @@
+Figure 4.2: conventional UML symbols revision
+Created: 2026-11-29
+Mode: built-in image_gen edit
+Asset: Project/figures/sequence-percakapan-bab4-uml-imagegen.png
+Edit target retained: Project/figures/sequence-percakapan-bab4-imagegen.png
+Content and relationship source retained: Project/figures/sequence-percakapan-bab4.tex
+User instruction: use the UML diagram symbols generally used for UML diagrams. Standard notation shapes override the earlier pictogram/card treatment.
+Reference: https://www.omg.org/spec/UML/2.5.1/
+Reply arrowhead reference: https://issues.omg.org/issues/UMLR-317
+Message/relationship ordering, endpoint identities, role names and fragment scope verified visually against the source before insertion.
+
+EDIT PROMPT
+
+Use case: precise-object-edit.
+Input image 1 is the EDIT TARGET: the academic-question UML sequence diagram.
+Change ONLY the UML participant symbols, header shapes and response arrowheads. Keep the sequence messages, text, order, lifeline columns, opt fragment and overall clean pastel diagram intact.
+
+REQUIRED SYMBOL CHANGES:
+- Replace the LEFTMOST "Mahasiswa" header card and graduation-cap icon with a full conventional UML STICK-FIGURE ACTOR: unfilled circular head, single vertical torso, two arms and two legs. Put the exact label "Mahasiswa" underneath the stick figure, without an enclosing card. The gray dashed lifeline extends downward below this actor/name.
+- Replace the "Klien", "PASsistant" and "Qdrant" rounded icon cards with SIMPLE SHARP-CORNER RECTANGULAR UML LIFELINE HEADERS containing only those exact names. NO laptop icon, NO chip icon, NO cylinder/database icon, NO decorative pictogram, and NO rounded cards. They may have extremely pale mint/lavender/blue fills, with thin dark outlines. Their vertical dashed lifelines attach to each rectangle's bottom center. Align participant heads cleanly at the top, preserving the four left-to-right columns.
+- Keep all six SOLID call arrows with FILLED TRIANGULAR arrowheads.
+- Change the THREE DASHED reply arrows to conventional OPEN V-SHAPED arrowheads, not filled triangles. Each remains one-way pointing LEFT to the correct destination.
+- Keep the opt combined-fragment frame rectangular with an angled UML operator tab, labeled exactly "opt" and "pertanyaan lanjutan". It continues to span ALL FOUR lifelines.
+- Do not add activation bars, new participants or extra messages. Original execution intervals are unspecified.
+
+AUTHORITATIVE MESSAGE ORDER, unchanged:
+1 Mahasiswa -> Klien: solid RIGHT, "Pertanyaan teks".
+2 Klien -> PASsistant: solid RIGHT, "POST /chat" and "Pesan dan identitas sesi".
+3 PASsistant -> Qdrant: solid RIGHT, "Kueri pencarian".
+4 Qdrant -> PASsistant: dashed LEFT with OPEN arrowhead, "Potongan dan metadata".
+5 PASsistant -> Klien: dashed LEFT with OPEN arrowhead, "Jawaban, sitasi, sesi".
+6 Klien -> Mahasiswa: dashed LEFT with OPEN arrowhead, "Tampilkan jawaban".
+Inside the opt fragment, below message 6:
+7 Mahasiswa -> Klien: solid RIGHT, "Pesan lanjutan".
+8 Klien -> PASsistant: solid RIGHT, "Pesan dan sesi yang sama".
+9 PASsistant -> Qdrant: solid RIGHT, "Kueri sesuai konteks".
+Exactly NINE message arrows. Keep the HTTP method and route exactly "POST /chat" in monospace. No numbered message prefixes, translations, reordered messages or invented response arrows inside opt. Lifelines remain gray vertical dashed lines with NO arrowheads. Arrow labels must stay entirely visible and unclipped, above their own arrows.
+Keep all quoted wording exact, clean sans-serif, thin dark strokes, white background and barely tinted fragment/header fills. No overall title, figure number or footer note; live LaTeX supplies the note separately. High native resolution, readable at 15cm printed width.
+

@@ -1,0 +1,66 @@
+Figure 4.5: source data, context, answer and citation relationships
+Created: 2026-11-29
+Mode: built-in image_gen
+Asset: Project/figures/data-sumber-bab4-imagegen.png
+Original source retained: Project/figures/data-sumber-bab4.tex
+Manuscript label: fig:b4-data-sumber
+Style reference: Project/figures/rag-bab2-imagegen.png
+Authority for nodes, edge directions, labels and solid line styles: original TikZ syntax, read before generation.
+
+GENERATION PROMPT
+
+Use case: scientific-educational.
+Asset type: replacement Figure 4.5 in an Indonesian thesis, illustrating data lineage from source documents to cited answers.
+Input image 1: STYLE REFERENCE ONLY, the approved soft-pastel Figure 2.1. Make a completely NEW six-node diagram using the content and graph below. Borrow only the flat clean technical illustration, softly rounded modular cards, pale blue/mint/lavender/gold accents, dark slate strokes and legible sans-serif. Do not reproduce the reference's RAG flow graph.
+
+Create one publication-quality high-resolution diagram, opaque white background, compact landscape canvas approximately 3200 x 2400 pixels. It must remain very legible at a final printed width of 15cm. No overall title, figure number, caption, citations, footer or watermark. Tight balanced outer margins and generous routing space BETWEEN the two columns.
+
+SOURCE OF TRUTH: the original TikZ has exactly these SIX directed edges:
+(doc) -> (ocr), label "diekstraksi"
+(ocr) -> (chunk), label "dipotong"
+(chunk) -> (context), label "potongan dipilih sebagai bukti"
+(context) -> (answer), label "mendasari"
+(answer) -> (cite), label "menyertakan"
+(cite) -> (chunk), label "merujuk identitas dan lokasi sumber"
+ALL SIX ARROWS ARE SOLID, ONE-WAY DARK SLATE. No dashed arrows and no bidirectional arrows. The final citation arrow must point LEFT INTO chunk, not right into citations. Do not add, remove, reverse or merge any edge.
+
+Exactly SIX component cards arranged in TWO COLUMNS and THREE ROWS:
+LEFT COLUMN:
+Top left, doc:
+bold heading "Dokumen sumber"
+regular detail "ID dokumen, nama, edisi"
+Middle left, ocr:
+bold heading "Hasil OCR per halaman"
+regular detail "Teks dan status halaman"
+Bottom left, chunk:
+bold heading "Chunk pada Qdrant"
+regular details on two lines "ID chunk, ID dokumen," and "rentang karakter, halaman"
+
+RIGHT COLUMN:
+Top right, context:
+bold heading "Konteks generator"
+regular details "Petikan terpilih dan" and "identitas sumber"
+Middle right, answer:
+bold heading "Jawaban sistem"
+regular detail "Klaim dan penanda sitasi"
+Bottom right, cite:
+bold heading "Sitasi"
+regular details "ID dokumen, ID chunk," and "petikan, halaman"
+
+Render all quoted text VERBATIM, without displaying quote marks or slash symbols. Long headings may wrap cleanly to fit; do not change spelling or omit text. Italicize the foreign term Chunk/chunk in the same sans-serif family where feasible. Qdrant retains exactly this capitalization.
+
+ARROW GEOMETRY, matching the actual source:
+1. doc -> ocr: short downward solid arrow between the first and second left cards. Its arrowhead ends at ocr's TOP edge. Put "diekstraksi" beside it, readable and clear of the arrow.
+2. ocr -> chunk: short downward solid arrow between the second and third left cards. Its arrowhead ends at chunk's TOP edge. Put "dipotong" beside it.
+3. chunk -> context: leave the RIGHT edge of chunk near its vertical center, travel RIGHT into a spacious central routing lane, then go UP through the open inter-column corridor, then turn RIGHT into the LEFT edge of context. The arrowhead points RIGHT INTO context. This is one continuous solid three-segment elbow connector, not several disconnected arrows. Place the label "potongan dipilih sebagai bukti" beside its vertical section in the central white lane, preferably three balanced lines. Do not cover the line with the label and do not put an arrowhead at chunk.
+4. context -> answer: short downward solid arrow between first and second right cards. Its arrowhead ends at answer's TOP edge. Label "mendasari".
+5. answer -> cite: short downward solid arrow between second and third right cards. Its arrowhead ends at cite's TOP edge. Label "menyertakan".
+6. cite -> chunk: a separate HORIZONTAL SOLID arrow going LEFT from the LOWER part of cite's LEFT boundary to the LOWER part of chunk's RIGHT boundary. Attach both ends slightly BELOW the height where connector 3 leaves chunk, so this return arrow sits on a lower parallel lane and DOES NOT CROSS connector 3's vertical segment. Its ONLY arrowhead points LEFT INTO chunk. Place "merujuk identitas dan lokasi sumber" below the horizontal line in two balanced lines, with adequate whitespace. Both ends remain attached to their cards, and the label does not collide with the card text or the edge.
+Ensure the two arrows in the central gap stay distinct. No junction dots, shared trunks, crossing lines, arrowheads on the wrong ends, or unlabeled extra connectors. There is NO direct arrow between OCR and Jawaban, or between Dokumen and Konteks, or between Sitasi and Dokumen.
+
+STYLE:
+White page, very light pastel card fills; source and OCR pale ice blue, chunk pale lavender, context and answer pale mint, citations pale cream/gold. A very subtle pale source-zone container may group the three left cards and a separate pale mint zone may group the right cards, without adding headers or any new text. Keep the central corridor WHITE for connectors and labels. Use modest corner radii, thin slate borders, no saturated fills, no black heavy frames, no gradients or drop shadows. All six are data-record/document cards, not database cylinders. Small consistent outline functional icons may accompany each heading: source document, scan page, stacked text chunks, selected document fragments, answer speech bubble, linked citation bookmark. Icons are secondary and must not crowd metadata text. Do not introduce example IDs, example claims, numbered citation text, invented database components or mascots.
+
+Typography: one Arial/Helvetica-like sans-serif family, dark #263445, bold headings, regular metadata, slightly smaller but clearly readable arrow labels. Consistent font sizes across cards. Give the long metadata labels and central arrow labels enough room, even if the central gap must be wide.
+Scientific invariants: retain document ID, chunk ID, source edition, character ranges and page metadata exactly as specified; preserve the path from chunks to generator context; the answer includes citation markers; citations point BACK to the exact chunk and source location. Exactly six cards, exactly six solid one-way arrows, exactly six arrow labels.
+

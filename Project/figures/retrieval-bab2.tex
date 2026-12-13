@@ -1,0 +1,26 @@
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\small,
+  tahap/.style={draw, text width=4cm, minimum height=1cm, align=center, inner sep=4pt},
+  alur/.style={->, >=stealth, line width=.7pt}
+]
+\node[tahap] (pertanyaan) at (6,0) {Pertanyaan};
+\node[tahap] (leksikal) at (2.5,-1.65)
+  {Pencarian leksikal: BM25\\daftar peringkat leksikal};
+\node[tahap] (semantik) at (9.5,-1.65)
+  {Pencarian semantik\\daftar peringkat semantik};
+\node[tahap] (rrf) at (6,-3.45)
+  {RRF\\daftar kandidat gabungan};
+\node[tahap,dashed] (rerank) at (6,-5.15)
+  {\emph{Reranking} (opsional)\\penilaian ulang kandidat};
+\node[tahap] (konteks) at (6,-6.85)
+  {Potongan terpilih\\konteks untuk LLM};
+\draw[alur] (pertanyaan.south west) -- (leksikal.north);
+\draw[alur] (pertanyaan.south east) -- (semantik.north);
+\draw[alur] (leksikal.south) -- (rrf.north west);
+\draw[alur] (semantik.south) -- (rrf.north east);
+\draw[alur] (rrf) -- (rerank);
+\draw[alur] (rerank) -- (konteks);
+\draw[alur,dashed] (rrf.east) -- (10,-3.45) -- (10,-6.85) -- (konteks.east);
+\node[align=center,text width=2.7cm,fill=white,inner sep=3pt]
+  at (10,-5.15) {Tanpa\\\emph{reranking}};
+\end{tikzpicture}

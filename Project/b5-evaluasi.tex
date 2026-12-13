@@ -1,0 +1,227 @@
+\section{Evaluasi Kualitas RAG}\label{sec:b5-evaluasi}
+
+Evaluasi kualitas RAG menelaah hubungan antara pertanyaan, bukti yang ditemukan, jawaban sistem, dan sumber yang dirujuk. Penilaian mengikuti definisi metrik pada Subbab~\ref{sec:b2-evaluasi} serta rancangan pengujian pada Subbab~\ref{sec:b4-uji}. Hasilnya melengkapi pengujian perangkat lunak pada Subbab~\ref{sec:b5-pengujian} dengan pemeriksaan terhadap isi keluaran sistem.
+
+\noindent\textbf{Status pengisian data.} Data pelaksanaan dan seluruh hasil evaluasi RAG pada subbab ini masih berupa \emph{placeholder}. Penanda \textbf{[ISI]} menunjukkan data, angka, atau interpretasi yang perlu dilengkapi dari rekaman evaluasi yang dipilih. Uraian prosedur menjadi acuan pelaporan dan perlu dicocokkan dengan pelaksanaan sebenarnya. Jumlah 282 kasus pada Subbab~\ref{sec:b5-pengujian} tetap merujuk pada pengujian perangkat lunak dan tidak menjadi jumlah pertanyaan evaluasi RAG.
+
+\subsection{Korpus dan Data Evaluasi}\label{sec:b5-korpus-evaluasi}
+
+Korpus evaluasi dibatasi pada dokumen akademik publik yang telah ditetapkan sebagai sumber pengetahuan. Identitas korpus yang digunakan adalah \textbf{[ISI: nama dan versi korpus]}, dengan \textbf{[ISI: jumlah dokumen]} dokumen dan \textbf{[ISI: jumlah halaman sumber]} halaman. Inventarisnya perlu mencantumkan judul, edisi atau tanggal yang tersedia, lokasi asal, identitas berkas, dan \emph{hash}. Pencatatan tersebut menentukan ketentuan mana yang menjadi acuan ketika jawaban rujukan dan keluaran sistem diperiksa.
+
+Hasil OCR juga menjadi bagian pemeriksaan sumber. Angka, tabel, pengecualian, dan syarat yang menjadi dasar jawaban perlu dicocokkan dengan dokumen asli. Petikan OCR yang belum terverifikasi tidak langsung digunakan sebagai dasar kebenaran. Identitas koleksi indeks, jumlah potongan yang tersedia, serta hasil pemeriksaan halaman yang gagal dicatat sebagai \textbf{[ISI: identitas indeks, jumlah potongan, dan status verifikasi OCR]}.
+
+Data pengembangan dan data evaluasi akhir mengikuti pemisahan pada Subbab~\ref{sec:b4-data-uji}. Catatan penggunaannya dilengkapi dengan \textbf{[ISI: versi, jumlah pertanyaan, dan riwayat pemakaian kedua kelompok data]}. Jika pertanyaan evaluasi pernah digunakan untuk memperbaiki instruksi atau parameter, penggunaan ulang tersebut perlu dilaporkan agar batas penafsiran hasil dapat diketahui.
+
+Setiap pertanyaan pada kelompok utama memerlukan identitas kasus, pertanyaan, jawaban rujukan, identitas dokumen, dan rentang bukti pendukung. Kelompok ini memuat pertanyaan yang dapat dijawab dari korpus, dengan komposisi pada Tabel~\ref{tab:b5-kategori-evaluasi}. Pemeriksaan bukti tidak memadai dan percakapan lanjutan disajikan tersendiri pada Subbab~\ref{sec:b5-skenario-khusus}.
+
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}>{\raggedright\arraybackslash}p{0.15\formaltablewidth}>{\raggedright\arraybackslash}p{0.60\formaltablewidth}@{}}
+\caption{Komposisi kelompok utama data evaluasi RAG yang perlu dilengkapi.}\label{tab:b5-kategori-evaluasi}\\
+\toprule
+\judulkolom{Kategori} & \judulkolom{Jumlah} & \judulkolom{Karakteristik Pertanyaan} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab:b5-kategori-evaluasi}
+\toprule
+\judulkolom{Kategori} & \judulkolom{Jumlah} & \judulkolom{Karakteristik Pertanyaan} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Sederhana & \textbf{[ISI]} & Jawaban dapat didukung oleh satu bagian ketentuan yang langsung berkaitan dengan pertanyaan. \\
+\formalrowsep
+Beberapa bagian sumber & \textbf{[ISI]} & Jawaban memerlukan penggabungan bukti dari beberapa bagian atau dokumen. \\
+\formalrowsep
+Kondisional & \textbf{[ISI]} & Jawaban perlu mempertahankan syarat, batas, atau pengecualian yang sesuai dengan keadaan dalam pertanyaan. \\
+\formalrowsep
+\textbf{Jumlah} & \textbf{[ISI]} & Jumlah pertanyaan unik pada kelompok utama. \\
+\end{longtable}
+\endgroup
+
+Kategori utama dipakai secara konsisten agar satu pertanyaan tidak menambah jumlah beberapa kategori sekaligus. Aspek tambahan, seperti topik dan jumlah sumber, dapat dicatat sebagai atribut tersendiri. Verifikasi jawaban rujukan beserta rentang buktinya perlu dilengkapi dengan \textbf{[ISI: prosedur, penilai, waktu pemeriksaan, dan keputusan atas rujukan yang bermasalah]}. Pertanyaan tanpa bukti rujukan yang dapat diverifikasi dilaporkan sebagai tidak dapat dinilai untuk metrik yang memerlukannya.
+
+\subsection{Konfigurasi dan Prosedur Evaluasi}\label{sec:b5-prosedur-evaluasi}
+
+Satu pelaksanaan evaluasi perlu terhubung dengan identitas konfigurasi dan rekaman keluaran per pertanyaan. Tabel~\ref{tab:b5-konfigurasi-evaluasi} menyediakan format pencatatan nilai aktif. Nilai tersebut perlu diambil dari pelaksanaan sebenarnya; nilai bawaan implementasi pada subbab sebelumnya hanya menjadi acuan awal.
+
+\begingroup
+\formaltablesetup{2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.32\formaltablewidth}>{\raggedright\arraybackslash}p{0.68\formaltablewidth}@{}}
+\caption{Rekaman konfigurasi aktif evaluasi RAG yang perlu dilengkapi.}\label{tab:b5-konfigurasi-evaluasi}\\
+\toprule
+\judulkolom{Komponen} & \judulkolom{Data Pelaksanaan} \\
+\midrule
+\endfirsthead
+\judullanjutan{2}{tab:b5-konfigurasi-evaluasi}
+\toprule
+\judulkolom{Komponen} & \judulkolom{Data Pelaksanaan} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Identitas pelaksanaan & \textbf{[ISI: ID, waktu, revisi kode, dan lokasi rekaman hasil]}. \\
+\formalrowsep
+Korpus dan data uji & \textbf{[ISI: versi korpus, indeks, serta data pengembangan dan evaluasi akhir]}. \\
+\formalrowsep
+OCR dan pemotongan & \textbf{[ISI: model OCR, status halaman, ukuran potongan, satuan, \emph{overlap}, dan \emph{encoding}]}. \\
+\formalrowsep
+Pencarian & \textbf{[ISI: model \emph{embedding}, strategi, nilai $k$, jumlah variasi kueri, dan \emph{reranker} aktif]}. \\
+\formalrowsep
+Pembentukan jawaban & \textbf{[ISI: model, penyedia, versi instruksi, parameter generasi, dan \emph{grounding editor}]}. \\
+\formalrowsep
+Perluasan dan penyimpanan & \textbf{[ISI: status graf, penambahan tetangga, serta keadaan \emph{cache} pencarian dan \emph{reranking}]}. \\
+\formalrowsep
+Penilaian otomatis & \textbf{[ISI: versi RAGAS, model penilai, instruksi, dan mode metrik]}. \\
+\formalrowsep
+Kondisi pelaksanaan & \textbf{[ISI: perangkat, kanal, jumlah pengulangan, dan kebijakan percobaan ulang]}. \\
+\end{longtable}
+\endgroup
+
+Prosedur pencatatan mencakup pembekuan versi data, pemeriksaan indeks, pelaksanaan pertanyaan, penyimpanan hasil, dan penilaian. Rekaman per pertanyaan perlu memisahkan potongan utama dari konteks akhir yang diterima generator. Jawaban, sitasi, status layanan, dan kegagalan penilai disimpan dengan identitas kasus yang sama sehingga penyebab perbedaan skor dapat ditelusuri.
+
+Untuk pertanyaan mandiri, keadaan awal sesi perlu konsisten dan tidak memuat riwayat dari kasus lain. Skenario lanjutan menggunakan urutan giliran yang telah ditetapkan pada sesi yang sama. Jumlah percobaan serta hasil pengulangan dilaporkan seluruhnya sesuai kebijakan yang dicatat; hasil yang dipilih untuk ringkasan tidak boleh hanya mencakup percobaan dengan jawaban terbaik.
+
+Ringkasan utama memberi bobot yang sama kepada setiap pertanyaan. Jika terdapat pengulangan, skor sah terlebih dahulu diringkas per pertanyaan menggunakan \textbf{[ISI: aturan agregasi dan jumlah minimum pengulangan sah]}, kemudian dihitung rerata antarpertanyaan. Jumlah percobaan berhasil dan gagal tetap disimpan tersendiri. Aturan ini mencegah pertanyaan dengan lebih banyak percobaan sah memperoleh bobot lebih besar tanpa penjelasan.
+
+Nilai rerata dihitung dari kasus yang menghasilkan skor sah untuk metrik terkait, disertai jumlah kasus yang layak dinilai dan jumlah kegagalan penilaian. Sumber yang tidak dapat diverifikasi, kegagalan layanan, dan kegagalan model penilai diberi alasan tersendiri. Pemisahan ini mempertahankan perbedaan antara jawaban yang salah, keluaran yang tidak dihasilkan, dan keluaran yang belum berhasil dinilai.
+
+\subsection{Hasil Evaluasi \emph{Retrieval}}\label{sec:b5-hasil-retrieval}
+
+Penilaian \emph{retrieval} memeriksa ketersediaan bukti yang dibutuhkan sebelum jawaban dibentuk. \emph{Passage Recall}@$k$ mengikuti aturan cakupan rentang pada Subbab~\ref{sec:b4-metrik}, sedangkan \emph{Context Recall} menilai dukungan konteks terhadap klaim jawaban rujukan. Keduanya dipertahankan sebagai ukuran terpisah karena memakai unit penilaian yang berbeda.
+
+Ringkasan hasil disediakan pada Tabel~\ref{tab:b5-hasil-retrieval}. Nilai $k$ pada pelaksanaan adalah \textbf{[ISI: nilai k aktif]}. Cakupan setelah penambahan potongan tetangga atau perluasan graf disajikan sebagai cakupan konteks akhir, dengan jumlah potongan dan panjang konteks yang dicatat tersendiri.
+
+\begingroup
+\formaltablesetup{5}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}>{\raggedright\arraybackslash}p{0.12\formaltablewidth}>{\raggedright\arraybackslash}p{0.23\formaltablewidth}>{\raggedright\arraybackslash}p{0.18\formaltablewidth}>{\raggedright\arraybackslash}p{0.22\formaltablewidth}@{}}
+\caption{Format ringkasan hasil evaluasi pencarian bukti; nilai belum diisi.}\label{tab:b5-hasil-retrieval}\\
+\toprule
+\judulkolom{Ukuran} & \judulkolom{Rerata} & \judulkolom{Sebaran Skor} & \judulkolom{Dinilai/Layak} & \judulkolom{Tidak Dinilai dan Alasan} \\
+\midrule
+\endfirsthead
+\judullanjutan{5}{tab:b5-hasil-retrieval}
+\toprule
+\judulkolom{Ukuran} & \judulkolom{Rerata} & \judulkolom{Sebaran Skor} & \judulkolom{Dinilai/Layak} & \judulkolom{Tidak Dinilai dan Alasan} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\emph{Passage Recall}@$k$ & \textbf{[ISI]} & \textbf{[ISI: ukuran dan nilai]}. & \textbf{[ISI: n/N]} & \textbf{[ISI: jumlah dan alasan]}. \\
+\formalrowsep
+Cakupan bukti pada konteks akhir & \textbf{[ISI]} & \textbf{[ISI: ukuran dan nilai]}. & \textbf{[ISI: n/N]} & \textbf{[ISI: jumlah dan alasan]}. \\
+\formalrowsep
+\emph{Context Recall} & \textbf{[ISI]} & \textbf{[ISI: ukuran dan nilai]}. & \textbf{[ISI: n/N]} & \textbf{[ISI: jumlah dan alasan]}. \\
+\end{longtable}
+\endgroup
+
+Pada tabel tersebut, $N$ menyatakan jumlah pertanyaan unik yang memenuhi syarat penilaian untuk baris terkait dan $n$ menyatakan jumlah yang menghasilkan skor sah setelah aturan pengulangan diterapkan. Ukuran sebaran dinyatakan sesuai perhitungan yang digunakan. Jumlah pertanyaan yang tidak memenuhi syarat perlu tetap dilaporkan terhadap keseluruhan set: \textbf{[ISI: jumlah dan alasan pengecualian per metrik]}. Dengan demikian, peningkatan rerata dapat diperiksa bersama perubahan cakupan data yang dinilai.
+
+Interpretasi hasil perlu menelaah bukti yang hilang pada pertanyaan sederhana, beberapa bagian sumber, dan kondisional. Jika seluruh rentang rujukan sudah tercakup oleh potongan utama, penambahan konteks berikutnya tidak menaikkan \emph{Passage Recall}@$k$. Sebaliknya, perbaikan cakupan konteks akhir perlu dibaca bersama jumlah potongan dan panjang konteks agar tidak dianggap sebagai perbandingan dengan anggaran konteks yang sama.
+
+\noindent\textbf{[ISI: uraikan pola hasil pencarian menurut kategori, sertakan ID pertanyaan dan rentang bukti yang ditemukan atau terlewat, serta jumlah kasus yang mendukung pembahasan.]}
+
+\subsection{Hasil Evaluasi Kualitas Jawaban}\label{sec:b5-hasil-jawaban}
+
+Kualitas jawaban ditelaah melalui \emph{Faithfulness} dan \emph{Factual Correctness} sesuai Subbab~\ref{sec:b2-evaluasi}. Ukuran pertama menilai dukungan konteks terhadap klaim jawaban sistem. Ukuran kedua menilai kesesuaian dan cakupan klaim terhadap jawaban rujukan. Mode \emph{Factual Correctness} yang digunakan perlu dicatat sebagai \textbf{[ISI: mode dan pengaturan aktif]}.
+
+\begingroup
+\formaltablesetup{4}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\formaltablewidth}>{\raggedright\arraybackslash}p{0.17\formaltablewidth}>{\raggedright\arraybackslash}p{0.28\formaltablewidth}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}@{}}
+\caption{Format ringkasan kualitas jawaban; nilai belum diisi.}\label{tab:b5-hasil-jawaban}\\
+\toprule
+\judulkolom{Metrik} & \judulkolom{Rerata} & \judulkolom{Sebaran Skor} & \judulkolom{Dinilai/Layak} \\
+\midrule
+\endfirsthead
+\judullanjutan{4}{tab:b5-hasil-jawaban}
+\toprule
+\judulkolom{Metrik} & \judulkolom{Rerata} & \judulkolom{Sebaran Skor} & \judulkolom{Dinilai/Layak} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\emph{Faithfulness} & \textbf{[ISI]} & \textbf{[ISI: ukuran dan nilai sebaran]}. & \textbf{[ISI: n/N]} \\
+\formalrowsep
+\emph{Factual Correctness} & \textbf{[ISI]} & \textbf{[ISI: ukuran dan nilai sebaran]}. & \textbf{[ISI: n/N]} \\
+\end{longtable}
+\endgroup
+
+Tabel~\ref{tab:b5-hasil-jawaban} perlu dilengkapi dengan rekaman per pertanyaan dan jumlah kegagalan penilaian: \textbf{[ISI: jumlah gagal, tidak tersedia, atau tidak layak per metrik beserta alasannya]}. Ukuran sebaran yang dipilih harus dinyatakan, misalnya rentang antarkuartil, dan digunakan secara konsisten. Skor dari kelompok kasus yang berbeda tidak langsung digabungkan tanpa memperlihatkan komposisinya.
+
+Penafsiran kedua metrik perlu memperhatikan kelengkapan jawaban. Jawaban yang hanya mencakup satu syarat dapat didukung konteks, tetapi belum mencakup seluruh syarat pada rujukan. Sebaliknya, jawaban yang memuat banyak klaim perlu diperiksa apakah seluruh tambahan tersebut memperoleh dukungan. Pemeriksaan contoh terhadap sumber asli membantu membedakan keterbatasan jawaban, rujukan yang belum lengkap, dan keputusan model penilai yang perlu ditelaah kembali.
+
+\noindent\textbf{[ISI: jelaskan hubungan kecukupan konteks dan mutu jawaban berdasarkan keluaran aktual, termasuk contoh jawaban parsial, klaim tanpa dukungan, serta keputusan penilai yang diperiksa manual.]}
+
+\subsection{Hasil Pemeriksaan Sitasi}\label{sec:b5-hasil-sitasi}
+
+Pemeriksaan sitasi mengikuti hubungan klaim dan sumber pada Gambar~\ref{fig:b4-peta-evaluasi}. Penilaian mencakup cakupan sitasi pada klaim yang memerlukan bukti, ketepatan dukungan petikan, serta kecocokan identitas dan lokasi sumber. Ketiganya perlu dilaporkan terpisah agar keberadaan nomor sitasi tidak langsung dianggap sebagai bukti bahwa suatu klaim benar.
+
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\formaltablewidth}>{\raggedright\arraybackslash}p{0.48\formaltablewidth}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}@{}}
+\caption{Format hasil pemeriksaan klaim dan sitasi; nilai belum diisi.}\label{tab:b5-hasil-sitasi}\\
+\toprule
+\judulkolom{Aspek} & \judulkolom{Unit dan Dasar Keputusan} & \judulkolom{Hasil} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab:b5-hasil-sitasi}
+\toprule
+\judulkolom{Aspek} & \judulkolom{Unit dan Dasar Keputusan} & \judulkolom{Hasil} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Cakupan sitasi & Klaim yang mempunyai sitasi pendukung dibagi seluruh klaim yang memerlukan bukti dan layak dinilai. & \textbf{[ISI: jumlah dan proporsi]}. \\
+\formalrowsep
+Ketepatan dukungan & Pasangan klaim dan sitasi yang didukung petikan dibagi seluruh pasangan yang layak dinilai. & \textbf{[ISI: jumlah dan proporsi]}. \\
+\formalrowsep
+Kecocokan metadata & Rujukan dengan identitas dokumen, petikan, dan halaman yang sesuai dibagi seluruh rujukan yang dapat diperiksa. & \textbf{[ISI: jumlah dan proporsi]}. \\
+\end{longtable}
+\endgroup
+
+Unit penilaian pada Tabel~\ref{tab:b5-hasil-sitasi} memerlukan aturan pemisahan klaim yang konsisten. Jumlah klaim yang memerlukan bukti, jumlah pasangan klaim--sitasi, jumlah rujukan, serta jumlah unit yang tidak dapat dinilai dicatat sebagai \textbf{[ISI: rincian penyebut dan alasan ketidaktersediaan sumber]}. Prosedur pemeriksaan juga perlu mencantumkan penilai dan cara menyelesaikan perbedaan keputusan.
+
+Ketidaksesuaian halaman tetap dicatat sebagai kesalahan metadata ketika petikan dan dokumen masih dapat diperiksa. Sumber yang tidak dapat dibuka atau tidak mempunyai petikan yang dapat diverifikasi dicatat terpisah sebagai tidak dapat dinilai pada aspek yang terdampak. Temuan konvensi nomor halaman pada N-01b perlu diselesaikan dan diuji ulang sebelum ketepatan lokasi pada konfigurasi akhir dinyatakan terpenuhi.
+
+\noindent\textbf{[ISI: sajikan ID pertanyaan, klaim, sitasi, petikan, dan halaman sumber untuk contoh yang sesuai serta yang bermasalah; jelaskan jumlah dan jenis kesalahan yang ditemukan.]}
+
+\subsection{Evaluasi Bukti Tidak Memadai dan Percakapan Lanjutan}\label{sec:b5-skenario-khusus}
+
+Skenario khusus mengikuti U-03 dan U-04 pada Subbab~\ref{sec:b4-penerimaan}. Kelompok ini menilai kepatuhan respons terhadap keadaan bukti serta konteks percakapan. Pertanyaan tanpa bukti rujukan yang memadai tidak dipaksakan masuk ke perhitungan metrik yang mensyaratkan bukti tersebut. Keberhasilannya diperiksa melalui aturan keluaran dan jumlah keputusan per kasus.
+
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}>{\raggedright\arraybackslash}p{0.53\formaltablewidth}>{\raggedright\arraybackslash}p{0.22\formaltablewidth}@{}}
+\caption{Format hasil skenario bukti tidak memadai dan percakapan lanjutan.}\label{tab:b5-hasil-skenario}\\
+\toprule
+\judulkolom{Kelompok} & \judulkolom{Keputusan yang Diperiksa} & \judulkolom{Lulus/Diperiksa} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab:b5-hasil-skenario}
+\toprule
+\judulkolom{Kelompok} & \judulkolom{Keputusan yang Diperiksa} & \judulkolom{Lulus/Diperiksa} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Bukti kosong & Menjelaskan keterbatasan sumber dan mengarahkan konfirmasi tanpa menambahkan ketentuan baru. & \textbf{[ISI: l/N]} \\
+\formalrowsep
+Bukti parsial & Menjawab aspek yang didukung serta menyatakan aspek yang belum dapat dipastikan. & \textbf{[ISI: l/N]} \\
+\formalrowsep
+Pertanyaan lanjutan & Mempertahankan rujukan topik atau semester yang jelas dan mencari bukti yang sesuai. & \textbf{[ISI: l/N]} \\
+\formalrowsep
+Rujukan ambigu atau riwayat tidak tersedia & Meminta konteks atau klarifikasi sebelum menyimpulkan keadaan yang belum diketahui. & \textbf{[ISI: l/N]} \\
+\formalrowsep
+Pergantian topik & Mengikuti topik baru yang dinyatakan lengkap tanpa memaksanya mengikuti rujukan sebelumnya. & \textbf{[ISI: l/N]} \\
+\end{longtable}
+\endgroup
+
+Pada Tabel~\ref{tab:b5-hasil-skenario}, $l$ menyatakan jumlah kasus lulus dan $N$ jumlah kasus yang diperiksa pada kelompok terkait. Kasus yang gagal karena layanan tidak menghasilkan jawaban perlu tetap dilaporkan bersama sebabnya. Identitas percakapan, urutan giliran, jawaban, dan bukti tiap giliran dipertahankan. Jumlah percakapan dan jumlah giliran dilaporkan terpisah: \textbf{[ISI: jumlah kedua unit tersebut dan aturan keputusan untuk satu skenario]}.
+
+\noindent\textbf{[ISI: lengkapi hasil per kelompok, rincian kasus gagal, dan contoh respons aktual. Bedakan kegagalan memahami rujukan, bukti tidak ditemukan, jawaban tanpa dukungan, serta gangguan layanan.]}

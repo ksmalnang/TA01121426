@@ -1,0 +1,182 @@
+{
+  "4": {
+    "url": "https://arxiv.org/abs/2005.11401",
+    "authors": [
+      "Lewis, Patrick",
+      "Perez, Ethan",
+      "Piktus, Aleksandra",
+      "Petroni, Fabio",
+      "Karpukhin, Vladimir",
+      "Goyal, Naman",
+      "Küttler, Heinrich",
+      "Lewis, Mike",
+      "Yih, Wen-tau",
+      "Rocktäschel, Tim",
+      "Riedel, Sebastian",
+      "Kiela, Douwe"
+    ],
+    "versions": [
+      "[v1]  ",
+      "[v2]  ",
+      "[v3]  ",
+      "[v4] "
+    ]
+  },
+  "11": {
+    "url": "https://arxiv.org/abs/1706.03762",
+    "authors": [
+      "Vaswani, Ashish",
+      "Shazeer, Noam",
+      "Parmar, Niki",
+      "Uszkoreit, Jakob",
+      "Jones, Llion",
+      "Gomez, Aidan N.",
+      "Kaiser, Lukasz",
+      "Polosukhin, Illia"
+    ],
+    "versions": [
+      "[v1]  ",
+      "[v2]  ",
+      "[v3]  ",
+      "[v4]  ",
+      "[v5]  ",
+      "[v6]  ",
+      "[v7] "
+    ]
+  },
+  "12": {
+    "url": "https://arxiv.org/abs/2005.14165",
+    "authors": [
+      "Brown, Tom B.",
+      "Mann, Benjamin",
+      "Ryder, Nick",
+      "Subbiah, Melanie",
+      "Kaplan, Jared",
+      "Dhariwal, Prafulla",
+      "Neelakantan, Arvind",
+      "Shyam, Pranav",
+      "Sastry, Girish",
+      "Askell, Amanda",
+      "Agarwal, Sandhini",
+      "Herbert-Voss, Ariel",
+      "Krueger, Gretchen",
+      "Henighan, Tom",
+      "Child, Rewon",
+      "Ramesh, Aditya",
+      "Ziegler, Daniel M.",
+      "Wu, Jeffrey",
+      "Winter, Clemens",
+      "Hesse, Christopher",
+      "Chen, Mark",
+      "Sigler, Eric",
+      "Litwin, Mateusz",
+      "Gray, Scott",
+      "Chess, Benjamin",
+      "Clark, Jack",
+      "Berner, Christopher",
+      "McCandlish, Sam",
+      "Radford, Alec",
+      "Sutskever, Ilya",
+      "Amodei, Dario"
+    ],
+    "versions": [
+      "[v1]  ",
+      "[v2]  ",
+      "[v3]  ",
+      "[v4] "
+    ]
+  },
+  "13": {
+    "url": "https://arxiv.org/abs/2603.10910",
+    "authors": [
+      "Duan, Shuaiqi",
+      "Xue, Yadong",
+      "Wang, Weihan",
+      "Su, Zhe",
+      "Liu, Huan",
+      "Yang, Sheng",
+      "Gan, Guobing",
+      "Wang, Guo",
+      "Wang, Zihan",
+      "Yan, Shengdong",
+      "Jin, Dexin",
+      "Zhang, Yuxuan",
+      "Wen, Guohong",
+      "Wang, Yanfeng",
+      "Zhang, Yutao",
+      "Zhang, Xiaohan",
+      "Hong, Wenyi",
+      "Cen, Yukuo",
+      "Yin, Da",
+      "Chen, Bin",
+      "Yu, Wenmeng",
+      "Gu, Xiaotao",
+      "Tang, Jie"
+    ],
+    "versions": [
+      "[v1]  ",
+      "[v2] "
+    ]
+  },
+  "14": {
+    "url": "https://arxiv.org/abs/2601.14123",
+    "authors": [
+      "Bennani, Sofia",
+      "Moslonka, Charles"
+    ],
+    "versions": [
+      "[v1] "
+    ]
+  },
+  "16": {
+    "url": "https://arxiv.org/abs/2004.04906",
+    "authors": [
+      "Karpukhin, Vladimir",
+      "Oğuz, Barlas",
+      "Min, Sewon",
+      "Lewis, Patrick",
+      "Wu, Ledell",
+      "Edunov, Sergey",
+      "Chen, Danqi",
+      "Yih, Wen-tau"
+    ],
+    "versions": [
+      "[v1]  ",
+      "[v2]  ",
+      "[v3] "
+    ]
+  },
+  "18": {
+    "url": "https://arxiv.org/abs/1901.04085",
+    "authors": [
+      "Nogueira, Rodrigo",
+      "Cho, Kyunghyun"
+    ],
+    "versions": [
+      "[v1]  ",
+      "[v2]  ",
+      "[v3]  ",
+      "[v4]  ",
+      "[v5] "
+    ]
+  },
+  "19": {
+    "url": "https://arxiv.org/abs/2404.16130",
+    "authors": [
+      "Edge, Darren",
+      "Trinh, Ha",
+      "Cheng, Newman",
+      "Bradley, Joshua",
+      "Chao, Alex",
+      "Mody, Apurva",
+      "Truitt, Steven",
+      "Metropolitansky, Dasha",
+      "Ness, Robert Osazuwa",
+      "Larson, Jonathan"
+    ],
+    "versions": [
+      "[v1]  ",
+      "[v2] "
+    ]
+  }
+}

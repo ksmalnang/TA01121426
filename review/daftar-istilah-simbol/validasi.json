@@ -1,0 +1,27 @@
+{
+  "compile_success": true,
+  "errors": [],
+  "overfull_boxes": 0,
+  "glossary_entries": 46,
+  "symbol_entries": 18,
+  "entry_content_preserved": true,
+  "other_tex_unchanged": true,
+  "pages": [
+    {
+      "page": 10,
+      "label": "viii",
+      "title": "DAFTAR ISTILAH"
+    },
+    {
+      "page": 11,
+      "label": "ix",
+      "title": "DAFTAR ISTILAH (lanjutan)"
+    },
+    {
+      "page": 17,
+      "label": "xv",
+      "title": "DAFTAR SIMBOL"
+    }
+  ],
+  "pdf_page_count": 103
+}

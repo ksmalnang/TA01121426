@@ -1,57 +1,51 @@
-%==================================================================
-% Ini adalah lembar pengesahan
-%==================================================================
+\phantomsection
+\addcontentsline{toc}{chapter}{LEMBAR PENGESAHAN}
+\thispagestyle{empty}
+\begingroup
+\singlespacing
+\depanregular
+\baselineskip=14bp
+\parindent=0pt
+\parskip=0pt
 
-%% DILARANG EDIT BAGIAN INI
-\newpage
-\addcontentsline{toc}{chapter}{HALAMAN PENGESAHAN}
-\begin{center}
-    %\begin{doublespace}
-        \textbf{\large \MakeUppercase{halaman pengesahan}}
-    %\end{doublespace}
-\end{center}
-
-\begin{center}
-    Tugas Akhir
-\end{center}
+{\centering\depanbold
+LEMBAR PENGESAHAN\\
+LAPORAN TUGAS AKHIR\par}
+\vspace{12mm}
 
 \begin{center}
-    %\textbf{\large \MakeUppercase {\judulid}}
-    %\begin{doublespace}
-        \textbf{\large \MakeUppercase {\judulid}}
-    %\end{doublespace}
+\begin{minipage}{0.9\textwidth}
+\centering
+\depanregular\baselineskip=14bp
+Telah disetujui dan disahkan Laporan Tugas Akhir, dari:\par
+\vspace{4mm}
+Nama : \penulis\\
+Nrp. : \nim\par
+\vspace{12mm}
+Dengan judul:\par
+“\judulid”\par
+\end{minipage}
 \end{center}
 
-\begin{center}
-    Disusun oleh:\\
-    \textbf{\penulis}\\
-    \textbf{NIM \nim}\\[1.5cm]
+\vfill
+{\centering
+Bandung, \ifthenelse{\equal{\tglpengesahan}{}}{\makebox[4cm]{\dotfill}}{\tglpengesahan}\par
+\vspace{4mm}
+Menyetujui,\par}
+\vspace{12mm}
 
-    Telah dipertahankan di depan Tim Penguji Tugas Akhir Program Studi {\prodi} {\fakultas} {\universitas} Pada tanggal {\tglpengesahan}.\\[1cm]
-
-    \textbf{\MakeUppercase{TIM PENGUJI}}
-\end{center}
-
-\begin{table}[h!]
-    \begin{tabular}{lll}
-        Nama/Jabatan                              & Tanda Tangan                         & Tanggal                           \\
-                                                  &                                      &                                   \\
-        \pembimbing                               & .......................              & \tglpengesahanketua               \\
-        Ketua Penguji/Pembimbing                  &                                      &                                   \\
-                                                  &                                      &                                   \\
-        \sekretaris                               & .......................              & \tglpengesahansekretaris          \\
-        Sekretaris                                &                                      &                                   \\
-                                                  &                                      &                                   \\
-        \penguji                                  & .......................              & \tglpengesahanpenguji             \\
-        Penguji                                   &                                      &
-    \end{tabular}
-\end{table}
-
-\begin{center}
-    Wates, \tglpengesahan\\
-    {\fakultas}, {\universitas}\\
-    Dekan,\\[2cm]
-    \dekan\\
-    NIP. \NIPdekan\\
-\end{center}
-%% DILARANG EDIT BAGIAN INI
+\noindent\begin{minipage}[t]{0.5\textwidth}
+\centering\depanregular\baselineskip=14bp
+Pembimbing Utama\par
+\vspace{27mm}
+(\pembimbing)\par
+\end{minipage}%
+\begin{minipage}[t]{0.5\textwidth}
+\centering\depanregular\baselineskip=14bp
+Pembimbing Pendamping\par
+\vspace{27mm}
+(\pembimbingpendamping)\par
+\end{minipage}\par
+\vspace*{30mm}
+\endgroup
+\clearpage

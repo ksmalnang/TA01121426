@@ -1,0 +1,132 @@
+{
+  "style": "A - formal, horizontal rules only",
+  "tables": [
+    {
+      "label": "tab-2.1",
+      "rows": 3,
+      "content_sha256": "10582483a901097a92ce6dd18bb23e56e50a14945f6c109d7f36c4b2a0df8a7a"
+    },
+    {
+      "label": "tab-2.2",
+      "rows": 6,
+      "content_sha256": "d62e02611df4f8e7653c8230216b0150a6ffb76b361b740003641cf9d4db918d"
+    },
+    {
+      "label": "tab-4.3",
+      "rows": 2,
+      "content_sha256": "fe0d1bcb253fa7d629d376439ceff090a8b667bfd0f315f0cdabc9816cab32a4"
+    },
+    {
+      "label": "tab-4.4",
+      "rows": 6,
+      "content_sha256": "de519a7e125de23c6e926d36c3fff290e5ce16e59398c16693b3ca224177b7b3"
+    },
+    {
+      "label": "tab-4.5",
+      "rows": 5,
+      "content_sha256": "13f14bc06439b63ba3308cd6c1a0d7a53c70a2c79f59488f75e0e467b7d7522c"
+    },
+    {
+      "label": "tab-4.6",
+      "rows": 4,
+      "content_sha256": "627bdc3ed63ce3c2504cf6555d91c4b4a5dc77302a006c8877579b61db51e845"
+    },
+    {
+      "label": "tab-4.7",
+      "rows": 5,
+      "content_sha256": "2e5d8b2994d2b211aaf172e6bd435309145f8661863e6b218589d69887de67c2"
+    },
+    {
+      "label": "tab-4.8",
+      "rows": 5,
+      "content_sha256": "091b17788178b5a69a37a3d41bb91f42568d10438d2c45552304d20966fe7f3c"
+    },
+    {
+      "label": "tab-4.9",
+      "rows": 5,
+      "content_sha256": "381e8637e1c9ec0892b0ad78d6bac5fdf3a68c369fdd067f5118bc26196a3876"
+    },
+    {
+      "label": "tab:b4-kanal",
+      "rows": 4,
+      "content_sha256": "bb3370336b93198f3e0e02402d078572d29b2983c189f60f35cadcb0e294011a"
+    },
+    {
+      "label": "tab:b4-batas",
+      "rows": 4,
+      "content_sha256": "6e31178df8410338cd12c49c206f9a11f024c39f099dfb4a67c498545c71a039"
+    },
+    {
+      "label": "tab:b4-data",
+      "rows": 6,
+      "content_sha256": "5e55e205f40d128288cc02999e8bc993478b873c1fd861ab0b9f3d62dc44841d"
+    },
+    {
+      "label": "tab:b4-bukti-aspek",
+      "rows": 4,
+      "content_sha256": "4baff527b0181b41ac724ad2f6623d44a2d7f22375094f908a2c50421b2db93f"
+    },
+    {
+      "label": "tab:b4-uji-fungsional",
+      "rows": 6,
+      "content_sha256": "82150aa789d78c4593d4957e80b03c50113fa629be6e72cf373b8f758ba9ea7e"
+    },
+    {
+      "label": "tab:b4-uji-nonfungsional",
+      "rows": 6,
+      "content_sha256": "afcb89da343e201614301d7d82b6d235961bca59f6f70969cd1a0e83638801a1"
+    },
+    {
+      "label": "tab:b4-uc04",
+      "rows": 5,
+      "content_sha256": "231602dd84607697ef978b01cf16ff13abd775320d8f5d1da172b3c9e3a39411"
+    },
+    {
+      "label": "tab:b5-perangkat",
+      "rows": 6,
+      "content_sha256": "933e2526172d228f2d4bf055f74e223fe9abda96393aaa094cb18a20f0130cc5"
+    },
+    {
+      "label": "tab:b5-paket",
+      "rows": 15,
+      "content_sha256": "5183025a9d009fe512962c0dee8867cc36ea012e9a6474b343c4e704b838bd4b"
+    },
+    {
+      "label": "tab:b5-modul",
+      "rows": 9,
+      "content_sha256": "c4d8ef934b56ae6ba4650271af74277081bb20a6e083df4b9c537803087bc713"
+    },
+    {
+      "label": "tab:b5-hasil-uji",
+      "rows": 3,
+      "content_sha256": "90ef6e66a7bf78462ad47ffd700e560d982b056b030c4c849089aaab8dec51c7"
+    },
+    {
+      "label": "tab:app-rekaman",
+      "rows": 5,
+      "content_sha256": "dd57a212199d33b6a296c2dafae7523afc239dbfdae28ed9dbfa1085a11c8560"
+    },
+    {
+      "label": "tab:app-fungsional",
+      "rows": 18,
+      "content_sha256": "4c1f186419bc9d11eff0659937d550f9e7bcddfbb1f0e3d41eef1fae112e0f31"
+    },
+    {
+      "label": "tab:app-nonfungsional",
+      "rows": 24,
+      "content_sha256": "224ed5ee8e04b3e8f2eef9f4932d60754ff8a1a2c5c64ed4ac1d0c146ef90d0b"
+    },
+    {
+      "label": "tab:b2-teknologi",
+      "rows": 8,
+      "content_sha256": "269999550f224528a9ff58063b5c1fff060ea88c10672a49d49c06eebfa93176"
+    },
+    {
+      "label": "tab:app-uji-modul",
+      "rows": 48,
+      "content_sha256": "8f830e6eab989735e744f0d7781b9dbdb3aac39ea11da28663a9b3258791fe87"
+    }
+  ],
+  "chapter_three_sha256": "66c60a94f39445ebb49bc34bca1abe1c025a9d7b7a4155ff3bdd8c896b381425",
+  "table_content_preserved": true
+}

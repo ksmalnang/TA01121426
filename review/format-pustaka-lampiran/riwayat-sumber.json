@@ -1,0 +1,87 @@
+{
+  "22": {
+    "date": "2026-11-13T19:24:30Z",
+    "url": "https://github.com/vibrantlabsai/ragas/commit/49449c27f0cadbfb79cb6a854562185d161dc81c",
+    "sha": "49449c27f0cadbfb79cb6a854562185d161dc81c",
+    "path": "docs/concepts/metrics/available_metrics/context_recall.md",
+    "api_url": "https://api.github.com/repos/vibrantlabsai/ragas/commits?path=docs%2Fconcepts%2Fmetrics%2Favailable_metrics%2Fcontext_recall.md&per_page=1&until=2026-11-29T23%3A59%3A59Z",
+    "message": "ci: repair CI after dependency drift (#3092)"
+  },
+  "23": {
+    "date": "2026-11-13T19:24:30Z",
+    "url": "https://github.com/vibrantlabsai/ragas/commit/49449c27f0cadbfb79cb6a854562185d161dc81c",
+    "sha": "49449c27f0cadbfb79cb6a854562185d161dc81c",
+    "path": "docs/concepts/metrics/available_metrics/faithfulness.md",
+    "api_url": "https://api.github.com/repos/vibrantlabsai/ragas/commits?path=docs%2Fconcepts%2Fmetrics%2Favailable_metrics%2Ffaithfulness.md&per_page=1&until=2026-11-29T23%3A59%3A59Z",
+    "message": "ci: repair CI after dependency drift (#3092)"
+  },
+  "24": {
+    "date": "2026-11-13T19:24:30Z",
+    "url": "https://github.com/vibrantlabsai/ragas/commit/49449c27f0cadbfb79cb6a854562185d161dc81c",
+    "sha": "49449c27f0cadbfb79cb6a854562185d161dc81c",
+    "path": "docs/concepts/metrics/available_metrics/factual_correctness.md",
+    "api_url": "https://api.github.com/repos/vibrantlabsai/ragas/commits?path=docs%2Fconcepts%2Fmetrics%2Favailable_metrics%2Ffactual_correctness.md&per_page=1&until=2026-11-29T23%3A59%3A59Z",
+    "message": "ci: repair CI after dependency drift (#3092)"
+  },
+  "27": {
+    "date": "2026-10-15T14:24:53Z",
+    "url": "https://github.com/fastapi/fastapi/commit/64efa4fe956c8e278960213c120d26255d852193",
+    "sha": "64efa4fe956c8e278960213c120d26255d852193",
+    "path": "docs/en/docs/features.md",
+    "api_url": "https://api.github.com/repos/fastapi/fastapi/commits?path=docs%2Fen%2Fdocs%2Ffeatures.md&per_page=1&until=2026-11-29T23%3A59%3A59Z",
+    "message": "\ud83c\udfa8 Update Python format in Markdown with Ruff (#16505)"
+  },
+  "28": {
+    "date": "2026-11-22T13:24:58Z",
+    "url": "https://github.com/Kludex/uvicorn/commit/1b16995ffef17e7914a261f3ed69f8b9e7c57269",
+    "sha": "1b16995ffef17e7914a261f3ed69f8b9e7c57269",
+    "path": "README.md",
+    "api_url": "https://api.github.com/repos/Kludex/uvicorn/commits?path=README.md&per_page=1&until=2026-11-29T23%3A59%3A59Z",
+    "message": "Show company sponsors in the README, docs and release notes (#3259)"
+  },
+  "29": {
+    "date": "2026-11-07T10:06:01Z",
+    "url": "https://github.com/pydantic/pydantic/commit/216a1ec6bda064ad4e482be94b10280893f5075a",
+    "sha": "216a1ec6bda064ad4e482be94b10280893f5075a",
+    "path": "docs/concepts/models.md",
+    "api_url": "https://api.github.com/repos/pydantic/pydantic/commits?path=docs%2Fconcepts%2Fmodels.md&per_page=1&until=2026-11-29T23%3A59%3A59Z",
+    "message": "Drop support for Python 3.10 (#14250)"
+  },
+  "31": {
+    "date": "2026-06-12T21:38:22Z",
+    "url": "https://github.com/langchain-ai/langchain/commit/63cc1f4e7d3dbaaa284d25ddac89cafe35bd8874",
+    "sha": "63cc1f4e7d3dbaaa284d25ddac89cafe35bd8874",
+    "path": "libs/core/README.md",
+    "api_url": "https://api.github.com/repos/langchain-ai/langchain/commits?path=libs%2Fcore%2FREADME.md&per_page=1&until=2026-11-29T23%3A59%3A59Z",
+    "message": "docs: refresh `README` installation and resources (#38119)"
+  },
+  "34": {
+    "date": "2026-11-20T09:46:16Z",
+    "url": "https://github.com/qdrant/landing_page/commit/61874a83f860532e3e52b3834b3e75c219ec68fa",
+    "sha": "61874a83f860532e3e52b3834b3e75c219ec68fa",
+    "path": "qdrant-landing/content/documentation/manage-data/points.md",
+    "api_url": "https://api.github.com/repos/qdrant/landing_page/commits?path=qdrant-landing%2Fcontent%2Fdocumentation%2Fmanage-data%2Fpoints.md&per_page=1&until=2026-11-29T23%3A59%3A59Z",
+    "message": "Show how to sort Query API results by a payload field (#3240)"
+  },
+  "41": {
+    "date": "2026-04-22T10:43:23Z",
+    "url": "https://github.com/neo4j/docs-getting-started/commit/15bde5f02e8af38082408b80227598733d75db2a",
+    "path": "modules/ROOT/pages/appendix/graphdb-concepts/index.adoc",
+    "api_url": "https://api.github.com/repos/neo4j/docs-getting-started/commits?path=modules%2FROOT%2Fpages%2Fappendix%2Fgraphdb-concepts%2Findex.adoc&per_page=1&until=2026-11-29T23%3A59%3A59Z",
+    "sha": "15bde5f02e8af38082408b80227598733d75db2a"
+  },
+  "43": {
+    "date": "2026-10-27T21:34:43Z",
+    "url": "https://github.com/pytest-dev/pytest/commit/ed37b231eca058c1680bc6fc39723015f8784fcd",
+    "sha": "ed37b231eca058c1680bc6fc39723015f8784fcd",
+    "path": "doc/en/getting-started.rst",
+    "api_url": "https://api.github.com/repos/pytest-dev/pytest/commits?path=doc%2Fen%2Fgetting-started.rst&per_page=1&until=2026-11-29T23%3A59%3A59Z",
+    "message": "Cherry-pick 9.2.0 release notes"
+  },
+  "35": {
+    "lastModified": "2026-08-20T23:23:38.000Z",
+    "createdAt": "2024-06-13T17:47:41.000Z",
+    "sha": "22b8d2af71a76161e18dd432d2cee0eefa66e412",
+    "url": "https://huggingface.co/Qdrant/bm25/commits/main"
+  }
+}

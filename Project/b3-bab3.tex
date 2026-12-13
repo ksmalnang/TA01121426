@@ -3,87 +3,312 @@
 % Silahkan edit sesuai kebutuhan, baik menambah atau mengurangi \section, \subsection
 %==================================================================
 
-\chapter[KONSEP RANCANGAN ALAT DAN PENGUJIAN]{\\ KONSEP RANCANGAN ALAT DAN PENGUJIAN}
+\chapter{SKEMA PENELITIAN}
 
-\section{Metode Pengerjaan Project Berbasis Engineering Design Process}
-Bagian ini menjelaskan metode pengerjaan proyek yang mengadopsi pendekatan Engineering Design Process. Pendekatan ini digunakan untuk memastikan perancangan dan pengembangan proyek dilakukan secara sistematis, mulai dari identifikasi masalah hingga evaluasi akhir. Langkah-langkah dalam metode ini membantu dalam mencapai solusi yang optimal dan terukur.
+Bab ini menguraikan tahapan penelitian serta analisis untuk merumuskan masalah dan usulan solusi.
 
-\subsection{Identifikasi Masalah}
-Tahap identifikasi masalah bertujuan untuk menguraikan permasalahan utama yang dihadapi dan memerlukan solusi. Pada tahap ini, dilakukan analisis untuk memahami aspek-aspek penting dari masalah dan menentukan faktor-faktor yang perlu diatasi melalui proyek ini.
+\section{Rancangan Penelitian}
+Rancangan penelitian bertujuan memudahkan perangkuman langkah pelaksanaan serta sumber literatur yang digunakan dalam penyelesaian tugas akhir.
 
-\subsection{Definisi Kebutuhan}
-Berdasarkan masalah yang telah diidentifikasi, tahap ini berfokus pada definisi kebutuhan proyek secara jelas dan terstruktur. Kebutuhan ini meliputi spesifikasi teknis, fungsi yang diinginkan, serta kriteria-kriteria lain yang harus dipenuhi agar solusi dapat berfungsi dengan baik.
+\begingroup
+\definecolor{headerblue}{HTML}{B4C5E3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\singlespacing
+\small
+\newsavebox{\lpdiagramBox}
+\newlength{\lpdiagramMaxHeight}
+\setlength{\lpdiagramMaxHeight}{.48\textheight}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\lptahap}[4]{\textbf{Tahap #1:} #2\par\medskip\textbf{Hasil:} #3\par\medskip\textbf{Kontribusi:} #4}
+% Diagram: judul, konektor masuk (0 = tidak ada), konektor keluar,
+% jumlah proses, daftar proses, panah antarproses pertama (0/1).
+\newcommand{\lpdiagram}[6]{%
+\begin{minipage}[t]{\linewidth}\vspace{2mm}\centering
+\sbox{\lpdiagramBox}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9}{10}\selectfont,>=stealth, line width=.65pt]
+\pgfmathsetmacro{\bottom}{-1.05-1.45*#4}
+\draw (-2.65,0) rectangle (2.65,\bottom);
+\draw (-2.65,-1.05)--(2.65,-1.05);
+\node[align=center,text width=5cm] at (0,-.525) {#1};
+\foreach \isi [count=\i] in {#5}{
+  \node[draw,rectangle,align=center,text width=4.15cm,minimum height=1.1cm,inner sep=2pt] (p\i) at (0,{-1.775-1.45*(\i-1)}) {\isi};
+}
+\ifnum#6=1\relax \draw[->] (p1.south)--(p2.north);\fi
+\ifnum#2>0\relax
+\draw (-.62,1.9)--(.62,1.9)--(.62,1.12)--(0,.72)--(-.62,1.12)--cycle;
+\node at (0,1.42) {#2};
+\draw[->] (0,.72)--(0,0);
+\fi
+\ifnum#3>0\relax
+\draw[->] (0,\bottom)--(0,{\bottom-.65});
+\begin{scope}[shift={(0,{\bottom-.65})}]
+\draw (-.62,0)--(.62,0)--(.62,-.78)--(0,-1.18)--(-.62,-.78)--cycle;
+\node at (0,-.48) {#3};
+\end{scope}
+\fi
+\end{tikzpicture}}%
+\sbox{\lpdiagramBox}{\resizebox{.96\linewidth}{!}{\usebox{\lpdiagramBox}}}%
+\ifdim\dimexpr\ht\lpdiagramBox+\dp\lpdiagramBox\relax>\lpdiagramMaxHeight
+  \resizebox{!}{\lpdiagramMaxHeight}{\usebox{\lpdiagramBox}}%
+\else
+  \usebox{\lpdiagramBox}%
+\fi\par\vspace{2mm}
+\end{minipage}%
+}
+\small
+\dimen0=\dimexpr\linewidth-8\tabcolsep-5\arrayrulewidth\relax
+\edef\lpa{\the\dimexpr\dimen0*45/1000\relax}\edef\lpb{\the\dimexpr\dimen0*420/1000\relax}\edef\lpc{\the\dimexpr\dimen0*345/1000\relax}\edef\lpd{\the\dimexpr\dimen0*190/1000\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\lpa}|>{\raggedright\arraybackslash}p{\lpb}|>{\raggedright\arraybackslash}p{\lpc}|>{\raggedright\arraybackslash}p{\lpd}|}
+\caption{Tahapan penelitian dan hasil yang direncanakan.}\label{tab:b3-tahapan}\\
+\hline
+\rowcolor{headerblue} \judulkolom{No.} & \judulkolom{Tahap dan Hasil} & \judulkolom{Langkah Penelitian} & \judulkolom{Literatur dan Referensi} \\
+\hline
+\endfirsthead
+\judullanjutan{4}{tab:b3-tahapan}
+\hline
+\rowcolor{headerblue} \judulkolom{No.} & \judulkolom{Tahap dan Hasil} & \judulkolom{Langkah Penelitian} & \judulkolom{Literatur dan Referensi} \\
+\hline
+\endhead
+\endfoot
+\endlastfoot
+1 & \lptahap{1}{Pendahuluan}{Menentukan topik yang cocok untuk tugas akhir, mengidentifikasi permasalahan yang perlu dipecahkan, dan merumuskan tujuan serta Batasan lingkup tugas akhir adalah Langkah - langkah penting dalam perencanaan dan pengembangan penelitian. Dalam proses ini, diperlukan analisis mendalam untuk memastikan bahwa tugas akhir tidak hanya relevan tetapi juga memberikan kontribusi yang signifikan terhadap pemecahan masalah yang dihadapi.}{Bermanfaat dalam menetapkan cakupan tugas akhir, penggunaan teori menjadi alat penting untuk memahami konsep-konsep yang diperlukan dalam menyelesaikan tugas akhir.}
+& \lpdiagram{Pendahuluan}{0}{1}{7}{{Menentukan Latar\\Belakang Tugas Akhir},{Melakukan Identifikasi\\Masalah},{Menentukan Tujuan\\Tugas Akhir},{Menentukan Lingkup\\Tugas Akhir},{Menentukan Lingkup\\Tugas Akhir},{Menentukan Metodelogi\\Penyelesaian},{Menentukan Sistematika\\Penelitian}}{1}
+& 1. Latar belakang\par 2. Identifikasi masalah\par 3. Tujuan TA\par 4. Lingkup TA \\
+\hline
+2 & \lptahap{2}{Landasan Teori dan Penelitian Terdahulu}{Analisis dokumen akademik dan studi literatur menjadi dasar perumusan kebutuhan perangkat lunak.}{Memberi dasar bagi perancangan penelusuran dokumen, pengelolaan konteks percakapan, dan penyajian sitasi.}
+& \lpdiagram{Landasan Teori dan Penelitian Terdahulu}{1}{2}{2}{{Menganalisis\\Dokumen Akademik},{Menelaah Literatur\\dan Penelitian Terdahulu}}{0} & \\
+\hline
+3 & \lptahap{3}{Skema Penelitian}{Rencana pengembangan PASsistant mencakup perancangan perangkat lunak, implementasi API dengan Python dan FastAPI, serta pelaksanaan uji unit dan uji API menggunakan pytest.}{Membantu dalam proses pembangunan perangkat lunak.}
+& \lpdiagram{Skema Penelitian}{2}{3}{3}{{identifikasi aktor},{identifikasi kebutuhan\\pengguna},{identifikasi kebutuhan\\perangkat lunak}}{0} & \\
+\hline
+4 & \lptahap{4}{Analisis Dan Perancangan}{menganalisis perangkat lunak yang akan digunakan oleh pengguna}{Membantu menganalisis perangkat lunak yang akan dikembangkan}
+& \lpdiagram{Analisis dan Perancangan}{3}{4}{5}{{Melakukan analisis\\Kebutuhan},{Membuat Pemodelan\\Berbasis Skenario},{Membuat Pemodelan\\Data},{Membuat Pemodelan\\Perilaku},{Membuat Perancangan\\Arsitektur Aplikasi}}{0} & \\
+\hline
+5 & \lptahap{5}{Implementasi Perangkat Lunak}{membuat perangkat lunak yang akan digunakan oleh pengguna.}{membantu mengimplementasikan hasil perancangan dan mendistribusikan perangkat lunak kepada pengguna}
+& \lpdiagram{Implementasi Perangkat Lunak}{4}{5}{4}{{Menentukan Kontruksi\\Perangkat Lunak},{Melakukan Pengkodean},{Melakukan Pengujian\\Sistem},{Melakukan Deployment}}{0} & \\
+\hline
+6. & \lptahap{6}{Kesimpulan dan Saran}{kesimpulan dan saran berdasarkan apa yang sudah dikerjakan pada pembangunan perangkat lunak yang sudah selesai}{-}
+& \lpdiagram{Kesimpulan dan Saran}{5}{0}{2}{{Membuat Kesimpulan\\Dari Tugas Akhir},{Membuat Saran untuk\\penelitian selanjutnya}}{0} & \\
+\hline
+\end{longtable}
+\endgroup
 
-\subsection{Generasi Ide dan Solusi}
-Pada tahap ini, berbagai ide dan solusi alternatif dikembangkan dan dievaluasi. Bagian ini menjelaskan proses brainstorming untuk menghasilkan ide yang inovatif, termasuk analisis terhadap kelebihan dan kekurangan dari setiap alternatif solusi yang diusulkan.
+\section{Perumusan Masalah}
+Perumusan masalah bertujuan mengidentifikasi isu-isu utama yang terkait dengan permasalahan dalam penelitian tugas akhir.
 
-\subsection{Perencanaan dan Desain Awal}
-Desain awal sistem dikembangkan berdasarkan solusi yang dipilih, dengan mempertimbangkan aspek teknis dan kebutuhan yang telah didefinisikan. Bagian ini menyajikan perencanaan mengenai struktur sistem, alat, dan bahan yang akan digunakan, serta jadwal kerja proyek secara keseluruhan.
+\subsection{Analisis Sebab-Akibat}\label{3.2.1}
 
-\subsection{Pembuatan Prototipe}
-Prototipe dibuat untuk menguji konsep dan desain awal dari sistem. Bagian ini menguraikan langkah-langkah dalam proses pembuatan prototipe, termasuk alat dan bahan yang diperlukan, serta tantangan yang mungkin dihadapi selama proses.
+Analisis sebab-akibat ini merupakan pemetaan analitis atas risiko teknis saat menelusuri dokumen untuk menjawab pertanyaan akademik, bukan hasil survei atau wawancara pengguna. Perumusan faktor mengacu pada telaah karakteristik dokumen akademik dalam konteks Program Studi Teknik Informatika Universitas Pasundan serta studi literatur mengenai keterbatasan cakupan basis pengetahuan dan pertanyaan lanjutan \cite{ref-3,ref-20,ref-21}, serta keterlacakan dukungan sitasi terhadap klaim jawaban \cite{ref-5}.
 
-\subsection{Pengujian dan Evaluasi}
-Prototipe yang telah dibuat kemudian diuji untuk menilai kinerjanya terhadap kebutuhan dan spesifikasi yang telah ditetapkan. Bagian ini menjelaskan prosedur pengujian yang diterapkan, metode pengumpulan data, serta analisis terhadap hasil yang diperoleh.
+\begin{samepage}
+Diagram \emph{fishbone} pada Gambar~\ref{fig-3.3} merangkum kondisi pada penelusuran dokumen tanpa pengelolaan konteks dan rujukan otomatis yang dapat menyebabkan jawaban akademik tidak lengkap atau sulit ditelusuri sumbernya. Kondisi tersebut dikelompokkan menjadi tiga faktor, yaitu informasi akademik, metode penelusuran, serta bahasa dan konteks pertanyaan.
+\par\nobreak
+\begin{figure}[H]
+\centering
+\begingroup
+\singlespacing
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily\fontsize{9}{11}\selectfont,
+  faktor/.style={
+    draw, fill=black!5, line width=0.6pt,
+    text width=3.5cm, minimum height=0.95cm,
+    inner sep=3pt, align=center,
+    font=\sffamily\fontsize{9.5}{11.5}\selectfont\bfseries
+  },
+  sebab/.style={
+    text width=3.1cm, inner sep=0pt, align=left
+  },
+  tulang/.style={-{Latex[length=2mm,width=1.5mm]}, line width=0.7pt},
+  cabang/.style={-{Latex[length=1.5mm,width=1.2mm]}, line width=0.5pt}
+]
+  \coordinate (kiri) at (4.9,0);
+  \coordinate (tengah) at (7.5,0);
+  \coordinate (kanan) at (10.1,0);
 
-\subsection{Perbaikan dan Penyempurnaan}
-Berdasarkan hasil pengujian dan evaluasi, dilakukan perbaikan untuk menyempurnakan sistem. Bagian ini menjelaskan penyesuaian yang dilakukan untuk meningkatkan kinerja sistem, serta proses iterasi yang dilakukan hingga mencapai hasil yang optimal.
+  \node[faktor] (dokumen) at (2.3,3.6) {Informasi akademik};
+  \node[faktor] (bahasa) at (7.5,3.6) {Bahasa dan konteks\\pertanyaan};
+  \node[faktor] (metode) at (4.9,-3.6) {Metode penelusuran};
+  \node[
+    draw, fill=black!5, line width=0.8pt,
+    text width=2.85cm, inner sep=4pt, align=center,
+    font=\sffamily\fontsize{9}{11}\selectfont\bfseries
+  ] (akibat) at (13.3,0) {
+    Risiko jawaban\\akademik tidak\\lengkap atau sulit\\ditelusuri\\sumbernya
+  };
 
-\section{Perancangan Sistem Elektronika}
-Bagian ini menguraikan perancangan dari sisi elektronika yang menjadi inti dari sistem. Perancangan ini mencakup blok diagram, pemilihan komponen, dan perancangan rangkaian.
+  \draw[tulang, line width=0.9pt] (-0.3,0) -- (akibat.west);
+  \draw[tulang] (dokumen.south) -- (kiri);
+  \draw[tulang] (bahasa.south) -- (kanan);
+  \draw[tulang] (metode.north) -- (tengah);
 
-\subsection{Blok Diagram Sistem}
-Blok diagram sistem memberikan gambaran umum mengenai arsitektur sistem secara keseluruhan. Bagian ini menyajikan diagram beserta penjelasan fungsi setiap blok yang terdapat di dalam sistem, termasuk bagaimana setiap blok berinteraksi.
+  \coordinate (dokumen-1) at ($(dokumen.south)!0.18!(kiri)$);
+  \coordinate (dokumen-2) at ($(dokumen.south)!0.56!(kiri)$);
+  \draw[cabang] ($(dokumen-1)+(-2.95,0)$) -- (dokumen-1)
+    node[sebab, pos=0, anchor=north west, yshift=-1.5mm]
+    {Aturan tersebar di\\paragraf dan tabel};
+  \draw[cabang] ($(dokumen-2)+(-2.95,0)$) -- (dokumen-2)
+    node[sebab, pos=0, anchor=north west, yshift=-1.5mm]
+    {Cakupan dan edisi\\dokumen terbatas};
 
-\subsection{Pemilihan dan Spesifikasi Komponen Elektronika}
-Pemilihan komponen elektronika dilakukan berdasarkan kebutuhan dari desain sistem. Bagian ini menjelaskan spesifikasi teknis dari setiap komponen yang digunakan, seperti mikrokontroler, sensor, aktuator, dan komponen pendukung lainnya.
+  \coordinate (bahasa-1) at ($(bahasa.south)!0.18!(kanan)$);
+  \coordinate (bahasa-2) at ($(bahasa.south)!0.56!(kanan)$);
+  \draw[cabang] ($(bahasa-1)+(-2.95,0)$) -- (bahasa-1)
+    node[sebab, pos=0, anchor=north west, yshift=-1.5mm]
+    {Bahasa sehari-hari\\beda dari dokumen};
+  \draw[cabang] ($(bahasa-2)+(-2.95,0)$) -- (bahasa-2)
+    node[sebab, pos=0, anchor=north west, yshift=-1.5mm]
+    {Pertanyaan lanjutan\\butuh konteks sesi};
 
-\subsection{Perancangan Rangkaian Elektronika}
-Perancangan rangkaian elektronika bertujuan untuk mencapai fungsionalitas yang diinginkan dari sistem. Bagian ini menguraikan skema rangkaian, penjelasan aliran arus dan tegangan, serta hubungan antar komponen dalam sistem.
+  \coordinate (metode-1) at ($(metode.north)!0.18!(tengah)$);
+  \coordinate (metode-2) at ($(metode.north)!0.56!(tengah)$);
+  \draw[cabang] ($(metode-1)+(-2.95,0)$) -- (metode-1)
+    node[sebab, pos=0, anchor=south west, yshift=1.5mm]
+    {Pencarian kata kunci\\hanya per bagian};
+  \draw[cabang] ($(metode-2)+(-2.95,0)$) -- (metode-2)
+    node[sebab, pos=0, anchor=south west, yshift=1.5mm]
+    {Lokasi sumber harus\\dicari terpisah};
+\end{tikzpicture}
+\endgroup
+\caption{Diagram \emph{fishbone} analisis sebab-akibat risiko penelusuran informasi akademik.}
+\label{fig-3.3}
+\end{figure}
+\end{samepage}
 
-\section{Perancangan Mekanik}
-Bagian ini membahas perancangan mekanik dari sistem yang mendukung komponen elektronik secara fisik, termasuk struktur dan pemilihan bahan.
+Tabel~\ref{tab-3.3} menjelaskan kondisi penelusuran dan risiko teknis yang dapat timbul pada setiap faktor.
 
-\subsection{Spesifikasi Desain Mekanik}
-Desain mekanik disusun berdasarkan kebutuhan fisik sistem untuk memastikan bahwa komponen elektronika terlindungi dan dapat berfungsi dengan baik. Bagian ini menjelaskan spesifikasi teknis desain mekanik yang digunakan.
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\formaltablewidth}>{\raggedright\arraybackslash}p{0.39\formaltablewidth}>{\raggedright\arraybackslash}p{0.39\formaltablewidth}@{}}
+\caption{Analisis sebab-akibat risiko penelusuran informasi akademik.}\label{tab-3.3}\\
+\toprule
+\judulkolom{Faktor} & \judulkolom{Kondisi Penelusuran} & \judulkolom{Risiko} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab-3.3}
+\toprule
+\judulkolom{Faktor} & \judulkolom{Kondisi Penelusuran} & \judulkolom{Risiko} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Informasi akademik & Ketentuan yang saling berkaitan dapat tersebar di beberapa bagian atau sumber, termasuk dalam tabel yang judul kolom, angka, dan catatan pengecualiannya bergantung pada tata letak. Selain itu, keberlakuan aturan bergantung pada edisi dokumen, dan tidak semua pertanyaan pengguna tercakup pada basis pengetahuan yang tersedia \cite{ref-3,ref-21}. & Petikan dari satu bagian dapat melewatkan syarat atau pengecualian di bagian lain, pemisahan struktur tabel dapat mengaburkan ketentuan, dan jawaban dapat keliru apabila merujuk edisi yang tidak sesuai atau dipaksakan ketika bukti belum tersedia. \\
+\formalrowsep
+Metode penelusuran & Penelusuran manual atau pencarian kata kunci cenderung berhenti pada bagian pertama yang cocok tanpa memadukan ketentuan terkait, sehingga lokasi dokumen dan halaman pendukung harus dicari secara terpisah. & Jawaban dapat hanya memenuhi sebagian aspek pertanyaan, sedangkan tanpa rujukan ke petikan asal, pembaca sulit memeriksa apakah setiap klaim jawaban benar-benar didukung oleh dokumen sumber \cite{ref-5}. \\
+\formalrowsep
+Bahasa dan konteks pertanyaan & Mahasiswa sering bertanya memakai ungkapan sehari-hari atau singkatan yang berbeda dari istilah resmi pada dokumen, sedangkan pertanyaan lanjutan sering menghilangkan subjek yang sudah disebut sebelumnya \cite{ref-3,ref-20}. & Pencarian berbasis kecocokan kata persis dapat melewatkan ketentuan yang relevan, dan pemrosesan pertanyaan secara terpisah dapat kehilangan rujukan topik dari giliran percakapan sebelumnya. \\
+\end{longtable}
+\endgroup
 
-\subsection{Pemilihan Bahan dan Komponen Mekanik}
-Pemilihan bahan didasarkan pada kriteria seperti kekuatan, ketahanan, dan biaya. Bagian ini menguraikan bahan dan komponen mekanik yang digunakan untuk konstruksi sistem, serta alasan pemilihan bahan tersebut.
+Sebagai skenario analitis yang mewakili pola tersebut, pertanyaan mengenai durasi dan biaya cuti akademik dapat menuntut penggabungan ketentuan dari bagian berbeda sekaligus membedakan aspek yang buktinya tersedia dari aspek yang belum tercakup dalam dokumen. Mahasiswa juga dapat menanyakan topik yang sama dengan ungkapan sehari-hari seperti ``berhenti kuliah sementara'', lalu melanjutkannya dengan pertanyaan bergantung konteks seperti ``Siapa yang harus menyetujui pengajuannya?''. Risiko-risiko tersebut menjadi dasar perancangan bantuan penelusuran informasi akademik: sistem perlu menjaga struktur isi paragraf dan tabel, memadukan ketentuan yang saling berkaitan, mempertimbangkan perbedaan istilah serta konteks percakapan, menjelaskan keterbatasan saat bukti tidak memadai atau bergantung pada edisi dokumen, serta menyajikan sumber yang mendukung klaim agar dapat diperiksa mahasiswa.
 
-\subsection{Desain Struktur dan Konstruksi}
-Struktur dan konstruksi sistem dirancang untuk memberikan dukungan fisik yang stabil. Bagian ini menjelaskan proses desain dan konstruksi dari struktur mekanik sistem, serta tantangan yang mungkin dihadapi.
+\subsection{Analisis Solusi Masalah}\label{3.2.2}
+Analisis solusi masalah disusun secara langsung dari tiga faktor penyebab pada Subbab~\ref{3.2.1}, yaitu informasi akademik, metode penelusuran, serta bahasa dan konteks pertanyaan. Solusi yang diusulkan adalah membangun PASsistant, \emph{chatbot} pelayanan informasi akademik berbasis RAG dan LLM yang membantu mahasiswa memperoleh jawaban dari dokumen rujukan beserta sumber yang dapat diperiksa.
 
-\section{Perancangan Perangkat Lunak}
-Bagian ini mencakup perancangan perangkat lunak yang mengendalikan sistem, meliputi diagram alir, pengembangan kode, dan pengujian perangkat lunak.
+\begin{samepage}
+RAG digunakan untuk mengambil petikan dokumen yang relevan sebagai konteks bagi LLM dalam menyusun jawaban \cite{ref-4}. Penerapannya diarahkan pada penyusunan basis pengetahuan yang menjaga isi paragraf, tabel, serta edisi sumber, pencarian bukti lintas bagian disertai rujukan halaman, pengelolaan percakapan dalam bahasa alami beserta konteks sesi, serta penjelasan keterbatasan ketika bukti tidak memadai. Usulan solusi untuk setiap faktor dirangkum dalam diagram \emph{fishbone} pada Gambar~\ref{fig-3.4}.
+\par\nobreak
+\begin{figure}[H]
+\centering
+\begingroup
+\singlespacing
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily\fontsize{9}{11}\selectfont,
+  faktor/.style={
+    draw, fill=black!5, line width=0.6pt,
+    text width=3.5cm, minimum height=0.95cm,
+    inner sep=3pt, align=center,
+    font=\sffamily\fontsize{9.5}{11.5}\selectfont\bfseries
+  },
+  solusi/.style={
+    text width=3.1cm, inner sep=0pt, align=left
+  },
+  tulang/.style={-{Latex[length=2mm,width=1.5mm]}, line width=0.7pt},
+  cabang/.style={-{Latex[length=1.5mm,width=1.2mm]}, line width=0.5pt}
+]
+  \coordinate (kiri) at (4.9,0);
+  \coordinate (tengah) at (7.5,0);
+  \coordinate (kanan) at (10.1,0);
 
-\subsection{Flowchart atau Diagram Alir Perangkat Lunak}
-Diagram alir menggambarkan alur kerja dari perangkat lunak yang mengontrol sistem. Bagian ini menyajikan flowchart lengkap yang menunjukkan logika dan struktur kontrol dari perangkat lunak.
+  \node[faktor] (dokumen) at (2.3,3.6) {Informasi akademik};
+  \node[faktor] (bahasa) at (7.5,3.6) {Bahasa dan konteks\\pertanyaan};
+  \node[faktor] (metode) at (4.9,-3.6) {Metode penelusuran};
+  \node[
+    draw, fill=black!5, line width=0.8pt,
+    text width=2.85cm, inner sep=4pt, align=center,
+    font=\sffamily\fontsize{9}{11}\selectfont\bfseries
+  ] (hasil) at (13.3,0) {
+    PASsistant:\\Chatbot akademik\\berbasis RAG\\dan LLM
+  };
 
-\subsection{Pemrograman dan Pengembangan Kode}
-Kode perangkat lunak dikembangkan untuk mendukung fungsionalitas sistem. Bagian ini menguraikan struktur dan logika dari program yang dibuat, bahasa pemrograman yang digunakan, serta strategi pengembangan kode.
+  \draw[tulang, line width=0.9pt] (-0.3,0) -- (hasil.west);
+  \draw[tulang] (dokumen.south) -- (kiri);
+  \draw[tulang] (bahasa.south) -- (kanan);
+  \draw[tulang] (metode.north) -- (tengah);
 
-\subsection{Pengujian Kode Perangkat Lunak}
-Setelah kode perangkat lunak dikembangkan, dilakukan pengujian untuk memastikan bahwa perangkat lunak berfungsi sesuai yang diharapkan. Bagian ini menjelaskan metode pengujian, jenis uji (misalnya, uji unit dan uji integrasi), serta hasil yang diperoleh.
+  \coordinate (dokumen-1) at ($(dokumen.south)!0.18!(kiri)$);
+  \coordinate (dokumen-2) at ($(dokumen.south)!0.56!(kiri)$);
+  \draw[cabang] ($(dokumen-1)+(-2.95,0)$) -- (dokumen-1)
+    node[solusi, pos=0, anchor=north west, yshift=-1.5mm]
+    {Basis pengetahuan\\jaga isi dan tabel};
+  \draw[cabang] ($(dokumen-2)+(-2.95,0)$) -- (dokumen-2)
+    node[solusi, pos=0, anchor=north west, yshift=-1.5mm]
+    {Batas edisi dan bukti\\kosong dijelaskan};
 
-\section{Perancangan Integrasi Sistem}
-Bagian ini menjelaskan proses integrasi antara komponen elektronik, mekanik, dan perangkat lunak agar sistem dapat bekerja sebagai satu kesatuan.
+  \coordinate (bahasa-1) at ($(bahasa.south)!0.18!(kanan)$);
+  \coordinate (bahasa-2) at ($(bahasa.south)!0.56!(kanan)$);
+  \draw[cabang] ($(bahasa-1)+(-2.95,0)$) -- (bahasa-1)
+    node[solusi, pos=0, anchor=north west, yshift=-1.5mm]
+    {Pahami pertanyaan\\dalam bahasa alami};
+  \draw[cabang] ($(bahasa-2)+(-2.95,0)$) -- (bahasa-2)
+    node[solusi, pos=0, anchor=north west, yshift=-1.5mm]
+    {Konteks percakapan\\sesi dipertahankan};
 
-\subsection{Integrasi Komponen Elektronika, Mekanik, dan Perangkat Lunak}
-Proses integrasi bertujuan untuk menyatukan seluruh komponen sistem agar berfungsi sebagai satu kesatuan. Bagian ini menguraikan langkah-langkah dalam proses integrasi dan memastikan semua komponen bekerja secara sinkron.
+  \coordinate (metode-1) at ($(metode.north)!0.18!(tengah)$);
+  \coordinate (metode-2) at ($(metode.north)!0.56!(tengah)$);
+  \draw[cabang] ($(metode-1)+(-2.95,0)$) -- (metode-1)
+    node[solusi, pos=0, anchor=south west, yshift=1.5mm]
+    {Pencarian bukti\\lintas bagian (RAG)};
+  \draw[cabang] ($(metode-2)+(-2.95,0)$) -- (metode-2)
+    node[solusi, pos=0, anchor=south west, yshift=1.5mm]
+    {Jawaban disertai\\sitasi dan halaman};
+\end{tikzpicture}
+\endgroup
+\caption{Diagram \emph{fishbone} usulan solusi penelusuran informasi akademik.}
+\label{fig-3.4}
+\end{figure}
+\end{samepage}
 
-\subsection{Pengujian Awal dan Penyempurnaan Integrasi}
-Pengujian awal dilakukan setelah integrasi untuk menilai performa sistem secara keseluruhan. Bagian ini menjelaskan hasil pengujian integrasi dan modifikasi yang diperlukan untuk meningkatkan kinerja sistem.
+Berdasarkan diagram tersebut, pemetaan antara setiap faktor penyebab dan solusi yang diusulkan dijelaskan pada Tabel~\ref{tab-3.4}.
 
-\section{Rencana Pengujian}
-Bagian ini merencanakan pengujian yang komprehensif terhadap sistem untuk memastikan bahwa semua komponen dan fungsi bekerja dengan baik.
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\formaltablewidth}>{\raggedright\arraybackslash}p{0.33\formaltablewidth}>{\raggedright\arraybackslash}p{0.45\formaltablewidth}@{}}
+\caption{Analisis solusi masalah penelusuran informasi akademik.}\label{tab-3.4}\\
+\toprule
+\judulkolom{Faktor} & \judulkolom{Masalah} & \judulkolom{Solusi yang Diusulkan} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab-3.4}
+\toprule
+\judulkolom{Faktor} & \judulkolom{Masalah} & \judulkolom{Solusi yang Diusulkan} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Informasi akademik & Aturan tersebar pada paragraf dan tabel di beberapa bagian atau sumber, sedangkan cakupan dan edisi dokumen terbatas. & Menyiapkan dokumen akademik publik sebagai basis pengetahuan \emph{chatbot} dengan menjaga isi paragraf, struktur tabel, serta identitas dan edisi sumber dalam satu layanan tanya jawab. Ketika informasi belum tersedia atau hanya tercakup sebagian, sistem menjelaskan batas bukti yang dimiliki \cite{ref-3,ref-21}. \\
+\formalrowsep
+Metode penelusuran & Pencarian kata kunci cenderung berhenti pada satu bagian, sedangkan lokasi dokumen dan halaman pendukung harus dicari terpisah. & Menerapkan pencarian bukti lintas bagian melalui RAG dan penyusunan jawaban menggunakan LLM \cite{ref-4}. Jawaban mengacu pada potongan ketentuan yang relevan serta disertai sitasi dokumen dan nomor halaman yang tersedia agar dukungan terhadap setiap klaim dapat diperiksa \cite{ref-5}. \\
+\formalrowsep
+Bahasa dan konteks pertanyaan & Istilah dalam pertanyaan sehari-hari mahasiswa dapat berbeda dari isi dokumen resmi, sedangkan pertanyaan lanjutan bergantung pada konteks sesi sebelumnya. & Menyediakan antarmuka percakapan dalam bahasa alami yang menghubungkan maksud pertanyaan mahasiswa dengan istilah resmi pada dokumen, serta mempertahankan riwayat percakapan pada sesi yang sama untuk menafsirkan pertanyaan lanjutan \cite{ref-3,ref-20}. \\
+\end{longtable}
+\endgroup
 
-\subsection{Metode Pengujian Sistem}
-Metode pengujian dipilih berdasarkan tujuan dan kebutuhan proyek. Bagian ini menjelaskan berbagai metodologi pengujian yang dirancang, seperti uji kinerja, uji stabilitas, dan uji kompatibilitas.
-
-\subsection{Prosedur Pengujian}
-Prosedur pengujian disusun untuk menguji sistem secara menyeluruh, mulai dari pengaturan awal hingga pelaksanaan uji. Bagian ini menjelaskan langkah-langkah pengujian secara detail untuk menjamin konsistensi dan keandalan hasil.
-
-\subsection{Kriteria Keberhasilan Pengujian}
-Kriteria keberhasilan ditentukan untuk mengevaluasi kinerja sistem berdasarkan parameter-parameter tertentu. Bagian ini menguraikan kriteria-kriteria keberhasilan yang digunakan, seperti ketepatan, keandalan, dan efisiensi sistem.
-
-Pada bagian ini akan dijelaskan beberapa tahap utama dalam proses pengembangan proyek dan beberapa rekomendasi peningkatan yang dapat dilakukan. Daftar tahapan pengembangan proyek akan disajikan dalam bentuk bernomor untuk menunjukkan urutan logis dari proses, sementara rekomendasi peningkatan akan disajikan dalam bentuk daftar berpoin untuk mempermudah identifikasi setiap item secara mandiri.
+Ketiga kelompok solusi tersebut diarahkan untuk membantu mahasiswa memperoleh jawaban akademik yang utuh beserta sumber yang dapat diperiksa. Apabila informasi yang dibutuhkan belum tersedia atau hanya mendukung sebagian pertanyaan, \emph{chatbot} dirancang untuk menyatakan keterbatasan bukti secara terbuka agar mahasiswa dapat mencari konfirmasi lebih lanjut. Analisis masalah dan usulan solusi ini menjadi dasar perumusan kebutuhan serta perancangan sistem pada Bab IV.

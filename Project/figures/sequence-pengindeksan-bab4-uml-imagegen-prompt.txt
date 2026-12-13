@@ -1,0 +1,40 @@
+Figure 4.3: conventional UML symbols revision
+Created: 2026-11-29
+Mode: built-in image_gen edit
+Asset: Project/figures/sequence-pengindeksan-bab4-uml-imagegen.png
+Edit target retained: Project/figures/sequence-pengindeksan-bab4-imagegen.png
+Content and relationship source retained: Project/figures/sequence-pengindeksan-bab4.tex
+User instruction: use the UML diagram symbols generally used for UML diagrams. Standard notation shapes override the earlier pictogram/card treatment.
+Reference: https://www.omg.org/spec/UML/2.5.1/
+Reply arrowhead reference: https://issues.omg.org/issues/UMLR-317
+Message/relationship ordering, endpoint identities, role names and fragment scope verified visually against the source before insertion.
+
+EDIT PROMPT
+
+Use case: precise-object-edit.
+Input image 1 is the EDIT TARGET: academic-document indexing UML sequence diagram.
+Change ONLY participant symbols, participant header shapes and response arrowheads to conventional UML notation. Preserve every event, direction, label, self-call and loop scope from the target.
+
+REQUIRED SYMBOL CHANGES:
+- Replace the LEFTMOST "Pengelola" rounded header card and avatar icon with a true UML STICK-FIGURE ACTOR: unfilled circle head, single vertical torso, two arms and two legs, full body. Put the exact label "Pengelola" BELOW the stick figure, without an enclosing card. The dashed lifeline extends downward below the actor/name.
+- Replace "PASsistant", "Layanan OCR" and "Qdrant" icon cards with SIMPLE SHARP-CORNER RECTANGULAR UML LIFELINE HEADERS containing ONLY these exact names. Remove laptop/code, document/magnifier and database/cylinder pictograms completely. No rounded corners, no decorative icons. Barely tinted blue/mint/lavender fills are allowed. Attach each gray dashed vertical lifeline to its header's bottom center.
+- Keep FIVE solid call events, including BOTH self-calls, using FILLED TRIANGULAR arrowheads.
+- Change the THREE dashed replies to OPEN V-SHAPED arrowheads, still pointing LEFT. No filled reply heads.
+- Preserve BOTH small rectangular/U-shaped self-call arrows on PASsistant, each leaving its lifeline to the right, descending, and returning LEFT to the SAME PASsistant lifeline with a filled triangular head at the lower endpoint.
+- Keep ONE rectangular UML combined-fragment frame with an angled "loop" operator tab and the exact label "setiap berkas valid". Its LEFT boundary remains BETWEEN Pengelola and PASsistant: Pengelola is OUTSIDE this loop; PASsistant, Layanan OCR and Qdrant are INSIDE.
+- Do not add activation bars; the original source does not specify execution intervals.
+
+EXACT EIGHT EVENT ORDER, unchanged:
+1 BEFORE loop: Pengelola -> PASsistant, solid RIGHT, "Berkas sumber" and monospace "POST /upload".
+2 BEFORE loop: PASsistant -> ITSELF, solid self-call, "Validasi format dan ukuran".
+Inside the loop:
+3 PASsistant -> Layanan OCR, solid RIGHT, "Ekstraksi per halaman".
+4 Layanan OCR -> PASsistant, dashed LEFT with OPEN arrowhead, "Teks dan status halaman".
+5 PASsistant -> ITSELF, solid self-call, "Potongan teks dan embedding"; keep embedding italic.
+6 PASsistant -> Qdrant, solid RIGHT, "Simpan teks, vektor, dan metadata". This passes across the OCR lifeline without ending or adding a dot/head there; the ONLY head is at Qdrant.
+7 Qdrant -> PASsistant, dashed LEFT with OPEN arrowhead, "Hasil pengindeksan". It passes across OCR without ending there.
+8 BELOW and OUTSIDE the loop: PASsistant -> Pengelola, dashed LEFT with OPEN arrowhead, "Status setiap berkas".
+
+Exactly FOUR lifelines in original order Pengelola, PASsistant, Layanan OCR, Qdrant. Exactly EIGHT events and TWO self-calls. Keep all labels accurate, enough whitespace beside self-calls and above message arrows, and no new messages/participants or numbered prefixes. Lifelines are gray dashed vertical lines with no arrowheads.
+Conventional UML shapes take priority over friendly application icons. Retain restrained pastel accents, clean sans-serif, thin dark strokes, opaque white background, no gradients/shadows. No overall title, figure number, caption or footer note; live LaTeX supplies the cross-reference note separately. Preserve compact proportions and high native resolution for clear printing at 15cm width.
+

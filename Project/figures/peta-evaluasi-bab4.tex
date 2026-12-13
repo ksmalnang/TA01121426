@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[b4/note,font=\fontsize{10}{12}\selectfont\bfseries] at (0,.9) {Objek pertama};
+\node[b4/note,font=\fontsize{10}{12}\selectfont\bfseries] at (4.7,.9) {Metrik atau pemeriksaan};
+\node[b4/note,font=\fontsize{10}{12}\selectfont\bfseries] at (9.4,.9) {Objek pembanding};
+
+\node[b4/box,text width=3.35cm,minimum height=1cm] (p1) at (0,0) {Rentang bukti rujukan};
+\node[b4/accent,text width=3.35cm,minimum height=1cm] (p2) at (4.7,0) {\emph{Passage Recall}@$k$};
+\node[b4/box,text width=3.35cm,minimum height=1cm] (p3) at (9.4,0) {$k$ potongan utama};
+
+\node[b4/box,text width=3.35cm,minimum height=1cm] (c1) at (0,-1.25) {Klaim jawaban rujukan};
+\node[b4/accent,text width=3.35cm,minimum height=1cm] (c2) at (4.7,-1.25) {\emph{Context Recall}};
+\node[b4/box,text width=3.35cm,minimum height=1cm] (c3) at (9.4,-1.25) {Konteks generator};
+
+\node[b4/box,text width=3.35cm,minimum height=1cm] (f1) at (0,-2.5) {Klaim jawaban sistem};
+\node[b4/accent,text width=3.35cm,minimum height=1cm] (f2) at (4.7,-2.5) {\emph{Faithfulness}};
+\node[b4/box,text width=3.35cm,minimum height=1cm] (f3) at (9.4,-2.5) {Konteks generator};
+
+\node[b4/box,text width=3.35cm,minimum height=1cm] (a1) at (0,-3.75) {Jawaban sistem};
+\node[b4/accent,text width=3.35cm,minimum height=1cm] (a2) at (4.7,-3.75) {\emph{Factual Correctness}};
+\node[b4/box,text width=3.35cm,minimum height=1cm] (a3) at (9.4,-3.75) {Jawaban rujukan};
+
+\draw[b4/lifeline] (-1.9,-4.55) -- (11.3,-4.55);
+\node[b4/box,text width=3.35cm,minimum height=1cm] (s1) at (0,-5.25) {Klaim yang\\memerlukan bukti};
+\node[b4/accent,text width=3.35cm,minimum height=1cm] (s2) at (4.7,-5.25) {Cakupan sitasi};
+\node[b4/box,text width=3.35cm,minimum height=1cm] (s3) at (9.4,-5.25) {Sitasi pendukung\\pada tiap klaim};
+
+\node[b4/box,text width=3.35cm,minimum height=1cm] (t1) at (0,-6.5) {Klaim dan sitasinya};
+\node[b4/accent,text width=3.35cm,minimum height=1cm] (t2) at (4.7,-6.5) {Ketepatan dukungan sitasi};
+\node[b4/box,text width=3.35cm,minimum height=1cm] (t3) at (9.4,-6.5) {Petikan dan\\halaman sumber};
+
+\foreach \row in {p,c,f,a,s,t}{
+  \draw[b4/arrow] (\row1) -- (\row2);
+  \draw[b4/arrow] (\row3) -- (\row2);
+}
+\node[b4/note,text width=12.7cm] at (4.7,-7.7) {Panah menghubungkan dua objek yang dibandingkan.\\Cakupan konteks akhir setelah perluasan dilaporkan terpisah dari \emph{Passage Recall}@$k$.};
+\end{tikzpicture}

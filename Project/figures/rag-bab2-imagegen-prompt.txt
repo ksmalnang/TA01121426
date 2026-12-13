@@ -1,0 +1,45 @@
+Figure 2.1: RAG workflow replacement
+Created: 2026-11-29
+Mode: built-in image_gen
+Asset: Project/figures/rag-bab2-imagegen.png
+Original source retained: Project/figures/rag-bab2.tex
+
+GENERATION PROMPT
+
+Use case: scientific-educational.
+Asset type: replacement Figure 2.1 inside an Indonesian undergraduate thesis, a conceptual RAG workflow. Generate one polished publication-quality raster diagram with crisp, vector-like line art and highly legible text. Landscape canvas, approximately 3200 by 1800 pixels, white background, tight balanced margins.
+
+Primary request: redraw the following exact scientific graph in the user's "Soft Tech & Scientific Pastels" style. Keep every node, all arrows and all labels accurate. The graphic alone, without a figure number, overall title, caption, citations, footer or watermark.
+
+Composition: two wide horizontal pastel zone containers, stacked vertically. The upper zone is light ice blue #E6F3FF and is titled "Penyiapan dokumen" in dark bold sans-serif at its top left. Its four evenly spaced nodes run left to right:
+1. "Dokumen akademik"
+2. "Ekstraksi teks atau OCR"
+3. "Chunking dan metadata sumber"
+4. "Indeks teks dan vektor"
+Connect 1 -> 2 -> 3 -> 4 with thin solid dark slate arrows.
+
+The lower zone is light mint #E0F2F1 and is titled "Tanya jawab" in dark bold sans-serif at its top left. Four evenly spaced nodes run left to right, aligned in columns with the upper row:
+5. "Pertanyaan pengguna"
+6. "Pencarian bukti" with the separate italic line "retriever" underneath, within this same node
+7. "Konteks terpilih dan metadata"
+8. "Penyusunan jawaban oleh LLM"
+Connect 5 -> 6 -> 7 -> 8 with thin solid dark slate arrows.
+Place node 9, "Jawaban dan sumber pendukung", directly below node 8, also inside the lower mint zone; connect 8 -> 9 with a short downward solid arrow. Give node 9 a restrained warm gold accent, pale golden fill and a document-with-source-marker pictogram.
+
+Crucial cross-zone connection: from the bottom of node 4 ("Indeks teks dan vektor"), route a solid dark slate elbow connector vertically down to a clear white channel BETWEEN the zones, then left, then down into the top of node 6 ("Pencarian bukti"). The arrowhead points DOWN INTO node 6. This connector must not intersect a zone header, node, label or any other arrow. Reserve enough routing space above the lower row to achieve this. No connection directly from node 4 to the LLM. No bidirectional arrows, feedback arrows, training paths, gradient flows or extra branches. Exactly these 8 directed edges.
+
+Visual style: sophisticated flat 2D scientific diagram; soft modular grouping; lightly rounded zone boundaries with subtle dashed outlines to denote logical stages, solid thin medium slate outlines for nodes. Process nodes 2, 3, 6, 8 use rounded rectangles with roughly 8px corner radius at reference scale. Data nodes 1, 5, 7, 9 can use straight or minimally rounded card shapes. Index node 4 is a compact database cylinder, the only cylinder in the graphic. White or very pale blue process cards in the top zone; white or pale mint cards in the lower zone. Node 8 can have a pale peach/lavender fill as a restrained visual distinction. Avoid saturated backgrounds, harsh heavy black outlines, gradients, shadows, glossy effects, and any 3D perspective.
+
+Iconography: a small consistent flat outline pictogram above each node's label: document stack for source documents, scan page for OCR, split text cards for chunking, database cylinder for the index, speech bubble for the question, magnifying glass over document for retrieval, selected document cards for context, minimal neutral computation/LLM chip for generation, document with tiny citation marker for the answer. These are functional mini pictograms, not extra nodes. No robot mascots, flames, snowflakes, training indicators or decorative filler.
+
+Typography: one clean Arial/Helvetica-like sans-serif family, bold zone headers, regular or medium node labels. All labels dark #263445 and large enough to remain comfortably readable when the full diagram is printed 15cm wide. Use two or three balanced lines per long label, keep font sizes consistent, never cramped. Italicize only the foreign words "Chunking" and "retriever" while retaining the sans-serif family. Render every quoted Indonesian label verbatim, with no translations, misspellings, extra words, duplicate labels, lorem ipsum or invented text.
+
+Constraints: exactly nine logical nodes, two zone headers, eight correct directed connections. Preserve the scientific meaning: preparation produces a searchable text/vector index; both that index and the user's question feed retrieval; retrieved context WITH metadata feeds LLM answer generation; the final output includes supporting sources. Make the white-space hierarchy and arrow routing exceptionally clear.
+
+CORRECTION PROMPT
+
+Use case: text-localization.
+Input image 1: edit target, the complete pastel Indonesian RAG diagram.
+Make ONLY one precise correction: in the lower left question card, replace the malformed first label line with exactly "Pertanyaan" (P-e-r-t-a-n-y-a-a-n). The second line must remain exactly "pengguna". Use the same bold dark sans-serif typography, size, line alignment, and color as the existing node labels. The full two-line label must read "Pertanyaan pengguna", with absolutely no stray marks, missing letters, dots, gaps inside words or substituted letters.
+Preserve the complete canvas and all other content exactly: both pastel zones, all nine nodes, their icons and labels, all eight directed arrows including the crucial index-to-retriever elbow, panel headings, geometry, line widths, colors, background, margins and composition. Do not reframe, crop, zoom or add any text. This is a text correction only.
+

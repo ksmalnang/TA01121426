@@ -1,0 +1,162 @@
+{
+  "command": "python -m pytest tests/unit tests/api --ignore=tests/unit/eval -q -p no:cacheprovider --junitxml=bab5-unit-api.xml",
+  "cases": 282,
+  "statuses": {
+    "passed": 282
+  },
+  "groups": [
+    {
+      "group": "tests/api",
+      "status": "passed",
+      "count": 82
+    },
+    {
+      "group": "tests/unit",
+      "status": "passed",
+      "count": 200
+    }
+  ],
+  "files": {
+    "tests/api/chat/test_chat_api.py": {
+      "passed": 7
+    },
+    "tests/api/chat/test_chat_cancel_api.py": {
+      "passed": 13
+    },
+    "tests/api/chat/test_chat_stream_api.py": {
+      "passed": 2
+    },
+    "tests/api/chat/test_websocket_api.py": {
+      "passed": 16
+    },
+    "tests/api/documents/test_delete_api.py": {
+      "passed": 5
+    },
+    "tests/api/documents/test_documents_api.py": {
+      "passed": 4
+    },
+    "tests/api/documents/test_reindex_api.py": {
+      "passed": 26
+    },
+    "tests/api/health/test_health_api.py": {
+      "passed": 1
+    },
+    "tests/api/ratelimit/test_rate_limit_api.py": {
+      "passed": 1
+    },
+    "tests/api/test_lifespan.py": {
+      "passed": 3
+    },
+    "tests/api/test_request_logging.py": {
+      "passed": 2
+    },
+    "tests/api/test_run_telemetry.py": {
+      "passed": 2
+    },
+    "tests/unit/api/test_api_models.py": {
+      "passed": 1
+    },
+    "tests/unit/clients/test_clients_providers.py": {
+      "passed": 12
+    },
+    "tests/unit/clients/test_neighbor_chunks.py": {
+      "passed": 6
+    },
+    "tests/unit/clients/test_reranker.py": {
+      "passed": 7
+    },
+    "tests/unit/clients/test_search_batching.py": {
+      "passed": 2
+    },
+    "tests/unit/config/test_logging.py": {
+      "passed": 10
+    },
+    "tests/unit/graph/test_expand.py": {
+      "passed": 3
+    },
+    "tests/unit/graph/test_extraction.py": {
+      "passed": 3
+    },
+    "tests/unit/graphs/test_checkpointing.py": {
+      "passed": 4
+    },
+    "tests/unit/graphs/test_conversation_evidence.py": {
+      "passed": 3
+    },
+    "tests/unit/graphs/test_fallback_response.py": {
+      "passed": 1
+    },
+    "tests/unit/graphs/test_intent_routing.py": {
+      "passed": 2
+    },
+    "tests/unit/graphs/test_retrieval_node.py": {
+      "passed": 25
+    },
+    "tests/unit/graphs/test_stream_updates.py": {
+      "passed": 1
+    },
+    "tests/unit/graphs/test_workflow_runtime.py": {
+      "passed": 4
+    },
+    "tests/unit/guardrails/test_input_guard.py": {
+      "passed": 8
+    },
+    "tests/unit/guardrails/test_output_guard.py": {
+      "passed": 1
+    },
+    "tests/unit/guardrails/test_rate_limit.py": {
+      "passed": 1
+    },
+    "tests/unit/services/test_citations.py": {
+      "passed": 18
+    },
+    "tests/unit/services/test_followup.py": {
+      "passed": 5
+    },
+    "tests/unit/services/test_graph_sync.py": {
+      "passed": 13
+    },
+    "tests/unit/services/test_grounding_editor.py": {
+      "passed": 4
+    },
+    "tests/unit/services/test_indexing_page_boundaries.py": {
+      "passed": 3
+    },
+    "tests/unit/services/test_ingestion_cache.py": {
+      "passed": 4
+    },
+    "tests/unit/services/test_intent.py": {
+      "passed": 12
+    },
+    "tests/unit/services/test_ocr_batching.py": {
+      "passed": 3
+    },
+    "tests/unit/services/test_ocr_cache.py": {
+      "passed": 7
+    },
+    "tests/unit/services/test_ocr_text.py": {
+      "passed": 6
+    },
+    "tests/unit/services/test_reindex.py": {
+      "passed": 10
+    },
+    "tests/unit/services/test_reindex_cli.py": {
+      "passed": 3
+    },
+    "tests/unit/services/test_response_prompt.py": {
+      "passed": 1
+    },
+    "tests/unit/services/test_session_registry.py": {
+      "passed": 5
+    },
+    "tests/unit/services/test_token_chunking.py": {
+      "passed": 5
+    },
+    "tests/unit/telegram/test_adapter.py": {
+      "passed": 3
+    },
+    "tests/unit/test_telemetry.py": {
+      "passed": 4
+    }
+  }
+}

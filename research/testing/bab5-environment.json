@@ -1,0 +1,53 @@
+{
+  "record_date": "2026-11-29",
+  "python": "3.12.13",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "langgraph": "1.1.9",
+    "langchain-core": "1.3.2",
+    "langchain-openai": "1.2.1",
+    "fastapi": "0.136.1",
+    "uvicorn": "0.46.0",
+    "pydantic": "2.13.3",
+    "qdrant-client": "1.17.1",
+    "redis": "7.4.0",
+    "neo4j": "6.4.1",
+    "tiktoken": "0.12.0",
+    "pypdf": "6.10.2",
+    "pytest": "9.0.3",
+    "pytest-asyncio": "1.3.0",
+    "httpx": "0.28.1",
+    "python-telegram-bot": "22.7"
+  },
+  "source_defaults_not_runtime_settings": {
+    "LLM_MODEL": "deepseek/deepseek-v4-flash:exacto",
+    "EMBEDDING_MODEL": "qwen/qwen3-embedding-8b:nitro",
+    "GLM_LAYOUT_MODEL": "glm-ocr",
+    "RETRIEVAL_STRATEGY": "similarity",
+    "RETRIEVAL_TOP_K": 5,
+    "RETRIEVAL_MAX_QUERY_VARIANTS": 2,
+    "GROUNDING_EDITOR_ENABLED": false,
+    "RERANKER_MODEL": "cohere/rerank-v3.5",
+    "RERANKER_CANDIDATE_MULTIPLIER": 6,
+    "CHUNK_SIZE_TOKENS": 1024,
+    "CHUNK_OVERLAP_TOKENS": 128,
+    "CHUNK_ENCODING": "cl100k_base",
+    "GRAPH_RAG_ENABLED": false,
+    "RATE_LIMIT_PER_MINUTE": 20,
+    "SESSION_MAX_ACTIVE": 100
+  },
+  "tree_sha256": {
+    "src": "a926d1c53afd65c1190cbe8ae0d595dd16cbfa887c487828f6b1d10049e425ab",
+    "tests": "a355b1e8dc7729b05bad0845a1f1d99a06c1d086ad8ed1256866aeeeeee5f553"
+  },
+  "verification_hardware": {
+    "os": "Microsoft Windows 11 Home Single Language",
+    "os_version": "10.0.26200",
+    "architecture": "64-bit",
+    "processor": "AMD Ryzen 5 5500U with Radeon Graphics",
+    "physical_cores": 6,
+    "logical_processors": 12,
+    "ram_gib": 15.4,
+    "uv": "0.7.9"
+  }
+}

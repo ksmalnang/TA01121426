@@ -1,0 +1,60 @@
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DAFTAR SIMBOL}
+\begin{center}
+\bfseries DAFTAR SIMBOL
+\end{center}
+\vspace{1em}
+
+\begingroup
+\formaltablesetup{2}
+\begin{longtable}{@{}>{\centering\arraybackslash}p{0.20\formaltablewidth}>{\raggedright\arraybackslash}p{0.80\formaltablewidth}@{}}
+\toprule
+\judulkolom{Simbol} & \judulkolom{Keterangan}\\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}c@{}}{{\normalfont\rmfamily\fontsize{11bp}{13.2bp}\selectfont\textbf{DAFTAR SIMBOL (lanjutan)}}}\\[6pt]
+\toprule
+\judulkolom{Simbol} & \judulkolom{Keterangan}\\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+$d$ & Potongan dokumen yang dinilai dalam penggabungan peringkat RRF.\\
+\formalrowsep
+$i$ & Indeks daftar hasil pencarian yang digabungkan.\\
+\formalrowsep
+$r_i(d)$ & Peringkat potongan $d$ pada daftar hasil pencarian ke-$i$.\\
+\formalrowsep
+$c$ & Konstanta positif pada penyebut skor RRF.\\
+\formalrowsep
+$\operatorname{RRF}(d)$ & Skor gabungan peringkat untuk potongan $d$.\\
+\formalrowsep
+$\sum_i$ & Penjumlahan kontribusi dari daftar hasil pencarian; daftar yang tidak memuat $d$ tidak memberi kontribusi.\\
+\formalrowsep
+$q$ & Pertanyaan yang dievaluasi pada pengukuran \emph{Passage Recall}.\\
+\formalrowsep
+$k$ & Jumlah potongan utama yang dipilih dari hasil pencarian sebelum perluasan konteks.\\
+\formalrowsep
+$C_k(q)$ & Himpunan $k$ potongan utama hasil pencarian untuk pertanyaan $q$.\\
+\formalrowsep
+$E_q$ & Himpunan rentang bukti rujukan untuk pertanyaan $q$; tidak kosong pada penghitungan \emph{Passage Recall}.\\
+\formalrowsep
+$e$ & Satu rentang bukti rujukan yang menjadi anggota $E_q$.\\
+\formalrowsep
+$I(e,C_k(q))$ & Fungsi indikator bernilai 1 jika seluruh rentang bukti $e$ tercakup oleh konteks yang dinilai, dan 0 jika tidak tercakup.\\
+\formalrowsep
+$|E_q|$ & Banyaknya rentang bukti rujukan dalam himpunan $E_q$.\\
+\formalrowsep
+$\mathrm{PR}_{k}(q)$ & Proporsi rentang bukti rujukan yang tercakup dalam $C_k(q)$; nilai berada pada rentang 0 sampai 1.\\
+\formalrowsep
+$\in$ & Menyatakan keanggotaan suatu unsur dalam himpunan, seperti $e\in E_q$.\\
+\formalrowsep
+$a$ & Posisi awal yang disertakan dalam rentang karakter potongan teks.\\
+\formalrowsep
+$b$ & Posisi akhir yang tidak disertakan dalam rentang karakter potongan teks.\\
+\formalrowsep
+$[a,b)$ & Rentang karakter yang mencakup posisi mulai dari $a$ hingga sebelum $b$ pada teks hasil ekstraksi.\\
+\end{longtable}
+\endgroup

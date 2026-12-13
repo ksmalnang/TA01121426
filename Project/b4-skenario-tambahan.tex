@@ -1,0 +1,27 @@
+\begingroup
+\formaltablesetup{2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\formaltablewidth}>{\raggedright\arraybackslash}p{0.73\formaltablewidth}@{}}
+\caption{Skenario UC-04 mengelola sumber basis pengetahuan.}\label{tab:b4-uc04}\\
+\toprule
+\judulkolom{Elemen} & \judulkolom{UC-04 -- Mengelola Sumber} \\
+\midrule
+\endfirsthead
+\judullanjutan{2}{tab:b4-uc04}
+\toprule
+\judulkolom{Elemen} & \judulkolom{UC-04 -- Mengelola Sumber} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Aktor dan prasyarat & \mbox{AK-02}. Dokumen telah terdaftar. Pemrosesan ulang memerlukan kunci administrasi yang sah dan \emph{cache} OCR yang tersedia. \\
+\formalrowsep
+Pemicu & Pengelola membuka daftar sumber, meminta pengindeksan ulang, atau memilih sumber untuk dihapus. \\
+\formalrowsep
+Alur utama & 1. Sistem menampilkan daftar dokumen. 2. Untuk pengindeksan ulang, sistem memuat hasil OCR tersimpan, membentuk kembali potongan dan vektornya, lalu melaporkan hasil per dokumen. 3. Untuk penghapusan, sistem menemukan dokumen berdasarkan nama berkas, menghapus potongannya, dan mengosongkan \emph{cache} pencarian yang terkait. \\
+\formalrowsep
+Alur alternatif & Kunci administrasi tidak sah menolak pengindeksan ulang. \emph{Cache} OCR yang tidak tersedia dilaporkan sebagai kondisi yang memerlukan unggah ulang. Dokumen yang sedang diproses tidak boleh dihapus atau diproses ulang secara bersamaan. Dokumen yang tidak ditemukan dilaporkan tanpa menyatakan penghapusan berhasil. \\
+\formalrowsep
+Pascakondisi & Daftar dokumen dan hasil pencarian mencerminkan operasi yang berhasil. Penghapusan berdasarkan nama berkas mencakup seluruh dokumen yang cocok; karena itu, pengelola memeriksa nama sumber sebelum mengirim permintaan. \\
+\end{longtable}
+\endgroup

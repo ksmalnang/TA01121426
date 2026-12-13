@@ -1,0 +1,18 @@
+\begin{tikzpicture}[node distance=9mm and 13mm]
+\node[b5/box,text width=2.4cm] (client) {Klien uji\\HTTPX};
+\node[b5/accent,text width=3.1cm,right=15mm of client] (route) {ASGI dan rute\\\texttt{POST /chat}};
+\node[b5/accent,text width=3.1cm,below=11mm of route] (service) {Validasi, \texttt{InputGuard},\\layanan percakapan,\\dan pengelola sesi};
+\node[b5/accent,text width=3.1cm,below=11mm of service] (mapping) {Pemetaan \emph{state}\\ke respons HTTP};
+\node[b5/box,dashed,text width=4cm,right=16mm of service] (agent) {\textbf{\emph{Test double}}\\\texttt{RecordingChatAgent}\\mengembalikan\\\texttt{AgentState} dari \emph{fixture}};
+
+\node[draw=black!65,line width=.6pt,fit=(route)(service)(mapping),inner xsep=4mm,inner ysep=5mm] (app) {};
+\node[b5/note,above=2mm of app] {Komponen aplikasi yang dijalankan};
+\node[b5/note,text width=3.5cm,above=3mm of agent] {Batas penggantian:\\\emph{agent factory} pada pengelola sesi};
+
+\draw[b5/arrow] (client) -- node[b5/label,above] {permintaan} (route);
+\draw[b5/arrow] (route) -- (service);
+\draw[b5/arrow] (service) -- node[b5/label,above] {panggil} (agent);
+\draw[b5/arrow] (agent.south) |- node[b5/label,pos=.7,below] {respons simulasi} (mapping.east);
+\draw[b5/arrow] (mapping.west) -| node[b5/label,pos=.35,below] {HTTP 200 dan JSON} (client.south);
+\node[b5/note,text width=12cm,below=9mm of app,xshift=2mm] {Contoh: \texttt{test\_api\_01\_chat\_returns\_structured\_response}.\\Dependensi yang diganti pada kasus lain mengikuti \emph{fixture} masing-masing.};
+\end{tikzpicture}

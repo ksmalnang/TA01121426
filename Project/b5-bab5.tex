@@ -3,40 +3,348 @@
 % Silahkan edit sesuai kebutuhan, baik menambah atau mengurangi \section, \subsection
 %==================================================================
 
-\chapter[KESIMPULAN DAN SARAN]{\\ KESIMPULAN DAN SARAN}
+\chapter{IMPLEMENTASI DAN PENGUJIAN}\label{bab:implementasi}
+\input{figures/bab5-styles}
 
-\section{Kesimpulan}
-Bagian kesimpulan menyajikan ringkasan dari temuan dan hasil yang diperoleh selama pelaksanaan proyek. Kesimpulan ini menjawab tujuan proyek dan masalah yang telah diidentifikasi di awal laporan, serta mengonfirmasi pencapaian yang telah diraih berdasarkan hasil implementasi dan pengujian. Kesimpulan harus ditarik secara objektif, didasarkan pada data dan hasil yang telah diperoleh, serta tidak memasukkan opini atau asumsi yang tidak didukung oleh hasil pengujian.
+Bab ini membahas lingkungan pengembangan, struktur kode, pengelolaan dokumen, alur percakapan, \emph{retrieval}, penyusunan jawaban, antarmuka layanan, serta hasil pengujian PASsistant berdasarkan rancangan pada Bab IV.
 
-Kesimpulan harus dibuat dengan singkat dan jelas, mencakup poin-poin utama yang berhasil dicapai dalam proyek, seperti:
-\begin{packed_item}
-    \item Capaian utama yang menunjukkan bahwa proyek berhasil memenuhi spesifikasi yang ditetapkan
-    \item Efektivitas sistem dalam menjalankan fungsinya berdasarkan hasil pengujian
-    \item Kesesuaian hasil proyek dengan teori dan standar yang telah diuraikan sebelumnya
-\end{packed_item}
+\section{Lingkungan Implementasi}\label{sec:b5-lingkungan}
+Implementasi yang diuraikan mengacu pada versi 0.1.0 yang ditinjau pada 29 November 2026. Hasil \emph{unit test} dan \emph{API test} pada lingkungan lokal disajikan dalam Subbab~\ref{sec:b5-pengujian}, sedangkan rincian pelaksanaannya tersedia pada Lampiran~\ref{app:pengujian}.
 
-Selain itu, kesimpulan juga membahas keterkaitan dengan hasil-hasil penelitian atau proyek serupa yang telah dilakukan sebelumnya, untuk menunjukkan kontribusi dan relevansi dari proyek ini dalam konteks yang lebih luas. Bagian ini juga bisa mencakup hal-hal baru yang ditemukan selama proyek yang dapat memberikan kontribusi positif dalam pengembangan teknologi atau aplikasi di masa mendatang.
 
-Secara keseluruhan, kesimpulan harus memberikan gambaran yang menyeluruh mengenai efektivitas, pencapaian, dan kontribusi proyek terhadap bidang yang diteliti, sekaligus merangkum seluruh hasil dengan ringkas namun komprehensif.
+PASsistant dikembangkan menggunakan Python dengan dependensi yang dikelola melalui uv. Daftar dependensi didefinisikan dalam \nolinkurl{pyproject.toml}, sementara versi paket dikunci melalui \nolinkurl{uv.lock}. Aplikasi dijalankan dalam \emph{virtual environment} agar dependensinya terpisah dari instalasi Python sistem. Perangkat yang digunakan untuk meninjau implementasi dan menjalankan pengujian lokal dirangkum dalam Tabel~\ref{tab:b5-perangkat}.
 
-\section{Saran}
-Bagian saran menyajikan rekomendasi untuk pengembangan lebih lanjut yang dapat dilakukan berdasarkan temuan dan hasil yang diperoleh dalam proyek ini. Saran diberikan untuk membantu pembaca memahami langkah-langkah tambahan atau perbaikan yang dapat dilakukan untuk menyempurnakan proyek ini atau untuk membuka peluang penelitian atau pengembangan lebih lanjut.
+\begingroup
+\formaltablesetup{2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.29\formaltablewidth}>{\raggedright\arraybackslash}p{0.71\formaltablewidth}@{}}
+\caption{Perangkat dan lingkungan pengujian lokal.}\label{tab:b5-perangkat}\\
+\toprule
+\judulkolom{Komponen} & \judulkolom{Keterangan} \\
+\midrule
+\endfirsthead
+\judullanjutan{2}{tab:b5-perangkat}
+\toprule
+\judulkolom{Komponen} & \judulkolom{Keterangan} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Prosesor & AMD Ryzen 5 5500U with Radeon Graphics; 6 inti fisik dan 12 prosesor logis. \\
+\formalrowsep
+Memori utama & Kapasitas memori fisik yang terdeteksi sekitar 15,4 GiB. \\
+\formalrowsep
+Sistem operasi & Microsoft Windows 11 Home Single Language, 64-bit, versi 10.0.26200. \\
+\formalrowsep
+Lingkungan Python & Python 3.12.13 dalam \emph{virtual environment} proyek. \\
+\formalrowsep
+Pengelola proyek & uv 0.7.9. \\
+\formalrowsep
+Versi aplikasi & PASsistant 0.1.0; \emph{hash} kode sumber dan pengujian disimpan dalam catatan lingkungan. \\
+\end{longtable}
+\endgroup
 
-Saran yang diberikan sebaiknya mencakup hal-hal berikut:
-\begin{packed_item}
-    \item Pengembangan lanjutan pada sistem atau perangkat, seperti peningkatan teknologi atau penambahan fitur yang belum sempat diimplementasikan dalam proyek ini.
-    \item Pengujian lebih lanjut di berbagai kondisi atau lingkungan yang berbeda, untuk memastikan sistem mampu beradaptasi dalam berbagai situasi dan meningkatkan keandalannya.
-    \item Penelitian tambahan untuk menggali aspek-aspek yang belum sepenuhnya terjawab dalam proyek ini atau untuk memvalidasi hasil yang telah diperoleh.
-    \item Pengembangan aplikasi sistem yang lebih luas di bidang lain yang relevan, agar hasil proyek ini dapat memberikan manfaat yang lebih besar di luar bidang awal yang menjadi fokus.
-\end{packed_item}
+Tabel~\ref{tab:b5-paket} mencantumkan versi paket yang terpasang dalam \emph{virtual environment} saat pengujian. Versi Qdrant Client, Redis, dan Neo4j pada tabel ini merujuk pada paket \emph{client} Python. Versi tersebut perlu dibedakan dari versi \emph{server} masing-masing layanan yang berjalan secara terpisah.
 
-Selain itu, saran juga dapat mencakup rekomendasi untuk mengatasi keterbatasan yang ditemui selama proyek, seperti:
-\begin{packed_item}
-    \item Penyempurnaan metode atau pendekatan yang digunakan, jika ditemukan kelemahan dalam tahap implementasi atau pengujian
-    \item Peningkatan perangkat keras atau perangkat lunak untuk meningkatkan performa sistem secara keseluruhan
-    \item Pemanfaatan teknologi atau metode baru yang relevan untuk memperbaiki atau menambah kapabilitas sistem
-\end{packed_item}
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.29\formaltablewidth}>{\raggedright\arraybackslash}p{0.18\formaltablewidth}>{\raggedright\arraybackslash}p{0.53\formaltablewidth}@{}}
+\caption{Paket utama yang digunakan dalam pengujian lokal.}\label{tab:b5-paket}\\
+\toprule
+\judulkolom{Paket} & \judulkolom{Versi} & \judulkolom{Peran} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab:b5-paket}
+\toprule
+\judulkolom{Paket} & \judulkolom{Versi} & \judulkolom{Peran} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+LangGraph & 1.1.9 & Pengaturan alur dan penyimpanan \emph{state} percakapan. \\
+\formalrowsep
+LangChain Core & 1.3.2 & Representasi pesan dan antarmuka komponen model. \\
+\formalrowsep
+LangChain OpenAI & 1.2.1 & Integrasi layanan model berformat API OpenAI. \\
+\formalrowsep
+FastAPI & 0.136.1 & Penyediaan antarmuka HTTP dan \emph{WebSocket}. \\
+\formalrowsep
+Uvicorn & 0.46.0 & Menjalankan aplikasi ASGI. \\
+\formalrowsep
+Pydantic & 2.13.3 & Validasi model permintaan, respons, dan \emph{state}. \\
+\formalrowsep
+Qdrant Client & 1.17.1 & Komunikasi dengan penyimpanan vektor. \\
+\formalrowsep
+Redis & 7.4.0 & Klien penyimpanan \emph{cache}. \\
+\formalrowsep
+Neo4j & 6.4.1 & Klien penyimpanan graf opsional. \\
+\formalrowsep
+tiktoken & 0.12.0 & Penghitungan \emph{token} untuk \emph{chunking}. \\
+\formalrowsep
+pypdf & 6.10.2 & Pembacaan dan penyiapan halaman PDF. \\
+\formalrowsep
+python-telegram-bot & 22.7 & Integrasi kanal Telegram berbasis teks. \\
+\formalrowsep
+pytest & 9.0.3 & Pelaksanaan pengujian otomatis. \\
+\formalrowsep
+pytest-asyncio & 1.3.0 & Pengujian fungsi asinkron. \\
+\formalrowsep
+HTTPX & 0.28.1 & Permintaan HTTP dan pengujian aplikasi melalui ASGI. \\
+\end{longtable}
+\endgroup
 
-Saran harus dibahas dalam konteks tujuan proyek dan masalah yang diidentifikasi, serta didasarkan pada hasil yang diperoleh. Rekomendasi juga perlu realistis dan dapat diimplementasikan dalam kondisi praktis, agar memberikan panduan yang bermanfaat bagi pengembangan lebih lanjut atau implementasi yang lebih luas.
+Konfigurasi model, strategi \emph{retrieval}, dan fitur opsional dikelola melalui \nolinkurl{src/config/settings.py}. Nilai \emph{default} untuk model jawaban adalah \nolinkurl{deepseek/deepseek-v4-flash:exacto}, model \emph{embedding} adalah \nolinkurl{qwen/qwen3-embedding-8b:nitro}, dan model OCR adalah \nolinkurl{glm-ocr}. Pengujian lokal dalam bab ini menggunakan \emph{test double}, sehingga tidak mengukur keluaran ketiga model tersebut secara langsung.
 
-Secara keseluruhan, saran ini bertujuan untuk memberikan arah bagi pengembangan proyek atau penelitian selanjutnya, sekaligus menunjukkan bagaimana hasil dari proyek ini dapat dioptimalkan dan memberikan kontribusi yang lebih besar dalam bidang yang terkait.
+Parameter \emph{default} untuk \emph{chunking} adalah panjang maksimum 1.024 \emph{token}, target \emph{overlap} 128 \emph{token}, dan \emph{encoding} \nolinkurl{cl100k_base}. Proses \emph{retrieval} menggunakan lima \emph{chunk} utama ($k=5$), dua variasi \emph{query}, dan strategi \emph{similarity}. Fitur \emph{graph expansion} dan \emph{grounding editor} tidak aktif secara \emph{default}. Konfigurasi yang benar-benar digunakan pada eksperimen dengan layanan nyata perlu dicatat karena dapat berbeda dari nilai tersebut.
+
+\section{Struktur Kode dan Pemetaan Modul}\label{sec:b5-struktur}
+
+Kode PASsistant dikelompokkan menjadi antarmuka, pengaturan alur, layanan aplikasi, dan \emph{client} infrastruktur. Susunan ini memungkinkan beberapa kanal menggunakan layanan percakapan yang sama, sementara pemrosesan dokumen berjalan melalui alur tersendiri. Hubungan antara komponen rancangan pada Bab IV dan modul implementasinya ditunjukkan dalam Tabel~\ref{tab:b5-modul}.
+
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.26\formaltablewidth}>{\raggedright\arraybackslash}p{0.34\formaltablewidth}>{\raggedright\arraybackslash}p{0.4\formaltablewidth}@{}}
+\caption{Pemetaan komponen rancangan ke modul aplikasi.}\label{tab:b5-modul}\\
+\toprule
+\judulkolom{Komponen} & \judulkolom{Lokasi Modul} & \judulkolom{Tanggung Jawab} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab:b5-modul}
+\toprule
+\judulkolom{Komponen} & \judulkolom{Lokasi Modul} & \judulkolom{Tanggung Jawab} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Antarmuka layanan & \nolinkurl{src/api/} & Validasi kontrak, pemanggilan layanan, pengiriman respons, dan pembatalan proses. \\
+\formalrowsep
+Alur percakapan & \nolinkurl{src/graphs/} dan \nolinkurl{src/utils/nodes/} & Penyusunan \emph{workflow}, penentuan alur, \emph{retrieval}, dan penyusunan jawaban. \\
+\formalrowsep
+Model \emph{state} & \nolinkurl{src/utils/state.py} & Penyimpanan \emph{state} percakapan, hasil \emph{retrieval}, sitasi, dan metadata dokumen. \\
+\formalrowsep
+Layanan aplikasi & \nolinkurl{src/services/} & Pemrosesan dokumen, \emph{indexing}, pengelolaan sumber, konteks, dan sitasi. \\
+\formalrowsep
+\emph{Client} dan \emph{retrieval} & \nolinkurl{src/clients/} dan \nolinkurl{src/utils/vector_store/} & Akses model, Qdrant, Redis, \emph{vector search}, dan \emph{reranking}. \\
+\formalrowsep
+\emph{Knowledge graph} & \nolinkurl{src/graph/} & Ekstraksi relasi, penyimpanan salinan \emph{chunk}, sinkronisasi, dan penelusuran entitas. \\
+\formalrowsep
+Kontrol masukan dan keluaran & \nolinkurl{src/guardrails/} & Validasi pesan, \emph{rate limiting}, dan penyaringan respons. \\
+\formalrowsep
+Adaptor Telegram & \nolinkurl{src/telegram_bot/} & Penerimaan pesan teks dan penyajian jawaban melalui Telegram. \\
+\formalrowsep
+Pengujian dan evaluasi & \nolinkurl{tests/} dan \nolinkurl{src/eval/} & Pengujian perangkat lunak dan evaluasi kualitas RAG. \\
+\end{longtable}
+\endgroup
+
+Kelas layanan dan simpul menerima dependensi melalui konstruktor atau \emph{provider function}. Saat pengujian, dependensi OCR, LLM, dan penyimpanan dapat diganti dengan \emph{test double} yang menghasilkan respons terkendali. Validasi, pengelolaan proses, dan pembentukan respons API tetap dijalankan oleh kode aplikasi. Dengan demikian, hasil pengujian pada Subbab~\ref{sec:b5-pengujian} dapat ditelusuri ke komponen yang benar-benar diuji.
+
+Direktori \nolinkurl{src/graphs/} menyusun \emph{workflow} LangGraph, sedangkan \nolinkurl{src/graph/} menangani \emph{knowledge graph} pada Neo4j. Pada versi yang ditinjau, OCR dan \emph{indexing} dijalankan melalui layanan unggah dokumen di luar \emph{workflow} percakapan. Hasilnya memperbarui basis pengetahuan yang digunakan pada proses \emph{retrieval}.
+
+\section{Implementasi Pengelolaan Dokumen}\label{sec:b5-dokumen}
+
+\subsection{Unggah Dokumen dan Ekstraksi Teks}
+
+Pengelola menambahkan dokumen ke basis pengetahuan melalui \nolinkurl{/upload}. Sebelum dokumen diproses, rute ini memeriksa jenis media dan ukuran berkas. Format yang didukung meliputi PDF, PNG, JPEG, GIF, dan WEBP, dengan batas 50 MiB untuk PDF dan 10 MiB untuk gambar. Validasi awal ini membedakan berkas yang ditolak dari berkas yang mengalami kegagalan saat pemrosesan.
+
+Informasi berkas disimpan dalam objek \texttt{DocumentUpload}, yang memuat identitas, nama, ukuran, jenis media, lokasi berkas, dan status pemrosesan. OCR kemudian mengekstrak teks beserta informasi tata letak setiap halaman. Halaman yang berhasil diproses, kosong, atau gagal tetap dicatat agar hasil ekstraksi dapat ditelusuri. Status masing-masing berkas dikembalikan secara terpisah, sehingga kegagalan satu dokumen dapat diidentifikasi dalam permintaan yang memuat beberapa berkas.
+
+Jika fitur \emph{cache} diaktifkan, \texttt{OCRCache} menyimpan teks, tata letak halaman, metadata model OCR, dan \emph{hash} berkas asal. Data ini dapat digunakan kembali saat \emph{reindexing} tanpa mengulang OCR. Kegagalan menyimpan \emph{cache} dicatat sebagai peringatan, tetapi tidak menghentikan pemrosesan dokumen. Karena itu, dokumen yang berhasil diunggah belum tentu memiliki \emph{cache} yang tersedia untuk \emph{reindexing}.
+
+\subsection{\emph{Chunking} dan \emph{Indexing}}
+
+\texttt{DocumentIndexingService} menggunakan \texttt{split\_token\_spans} untuk membagi teks menjadi \emph{chunk} berdasarkan jumlah \emph{token}. Proses ini mempertimbangkan batas paragraf, baris, dan kalimat secara rekursif. Setiap \emph{chunk} menyimpan posisi karakter awal dan akhir pada teks OCR. Rentang tersebut digunakan untuk menentukan halaman sumber, termasuk untuk \emph{chunk} yang melintasi dua halaman, seperti ditunjukkan pada Gambar~\ref{fig:b5-chunk-halaman}.
+
+\begin{figure}[htbp]
+\centering
+\singlespacing
+\input{figures/chunk-halaman-bab5}
+\caption{Pemetaan \emph{chunk} ke halaman sumber saat \emph{indexing}. Area arsiran menunjukkan \emph{overlap} antara dua \emph{chunk}; lebar pita hanya bersifat skematis.}\label{fig:b5-chunk-halaman}
+\end{figure}
+
+Setiap \emph{chunk} disimpan bersama identitas dokumen dan \emph{chunk}, nama berkas, rentang karakter, jumlah \emph{token}, daftar halaman, judul, jenis dokumen, urutan \emph{chunk}, serta konfigurasi \emph{chunking}. Penggunaan rentang karakter membantu menjaga ketepatan lokasi ketika kalimat yang sama muncul di beberapa bagian dokumen. Jika informasi per halaman tidak tersedia, seluruh teks diperlakukan sebagai satu halaman. Nomor halaman dalam kondisi ini perlu diperiksa kembali pada dokumen asal.
+
+\emph{Embedding} dibuat dalam \emph{batch} berisi paling banyak 32 teks, dan dimensinya diperiksa sebelum koleksi vektor digunakan. Untuk strategi yang melibatkan \emph{lexical search}, sistem juga membentuk vektor BM25. Teks dan metadata ditempatkan pada \emph{payload} di Qdrant dan disimpan bersama representasi vektornya. Setiap perubahan indeks diikuti pengosongan \emph{cache} hasil \emph{retrieval} agar permintaan berikutnya menggunakan indeks terbaru.
+
+\subsection{\emph{Reindexing} dan Penghapusan Dokumen}
+
+\texttt{OCRReindexService} menjalankan \emph{reindexing} dengan memuat \emph{cache} OCR, membangun kembali objek dokumen, lalu mengganti \emph{chunk} lama melalui layanan \emph{indexing}. Teks dan vektor baru disiapkan sebelum \emph{chunk} lama dihapus. Dengan urutan ini, kegagalan pembuatan \emph{embedding} tidak langsung menghilangkan indeks sebelumnya. Penguncian per dokumen mencegah operasi yang saling bertentangan berjalan bersamaan pada sumber yang sama.
+
+Permintaan \emph{reindexing} memerlukan \emph{admin key} yang valid. Jika \emph{cache} tidak ditemukan, layanan meminta dokumen diunggah ulang. Untuk memproses banyak dokumen, sistem menyediakan \emph{batch job} yang mencatat kemajuan dan hasil setiap dokumen, termasuk dokumen yang berhasil diproses, dilewati, gagal, atau terkunci.
+
+\texttt{DocumentDeletionService} menghapus dokumen berdasarkan nama berkas. Layanan terlebih dahulu mengidentifikasi seluruh dokumen dengan nama yang sesuai, kemudian menghapus \emph{chunk} di Qdrant dan \emph{cache} hasil \emph{retrieval}. \emph{Cache} OCR dan berkas asal ikut dihapus jika opsi penyimpanan berkas tidak diaktifkan. Apabila sinkronisasi Neo4j digunakan, salinan \emph{chunk} pada layanan tersebut juga dihapus. Kegagalan penghapusan di Neo4j dicatat untuk rekonsiliasi karena dapat memengaruhi konsistensi hasil \emph{graph expansion}.
+
+\section{Implementasi Alur Percakapan}\label{sec:b5-percakapan}
+
+\subsection{Pengelolaan \emph{State} dan Penentuan Alur}
+
+Alur percakapan didefinisikan dalam \nolinkurl{src/graphs/workflow.py}. Objek \texttt{AgentState} menyimpan pesan, \emph{intent}, \emph{query}, hasil \emph{retrieval}, sitasi, peringatan, dan informasi kesalahan selama proses berlangsung. Hubungan antarsimpul dan kondisi perpindahannya ditunjukkan pada Gambar~\ref{fig:b5-graf-percakapan}.
+
+\begin{figure}[htbp]
+\centering
+\singlespacing
+\input{figures/graf-percakapan-bab5}
+\caption{Alur eksekusi percakapan pada LangGraph. Draf dari \texttt{fallback\_response} diteruskan ke \texttt{generate\_response}, sedangkan \texttt{handle\_error} mengakhiri proses tanpa mengulang alur.}\label{fig:b5-graf-percakapan}
+\end{figure}
+
+Klasifikasi \emph{intent} menggunakan pencocokan \emph{keyword} untuk istilah akademik yang dikenali dan dapat dilanjutkan dengan keputusan terstruktur dari Jev. Jika tingkat \emph{confidence} belum memadai atau proses tersebut gagal, sistem menggunakan LLM sebagai \emph{fallback}. Dua \emph{intent} utamanya adalah \texttt{query\_document} dan \texttt{general\_chat}. Sistem tidak menyediakan alur khusus untuk rekam pribadi mahasiswa atau lampiran percakapan.
+
+Hasil \emph{retrieval} menentukan apakah sistem langsung menyusun jawaban atau menyiapkan respons \emph{fallback} karena tidak menemukan bukti. Setelah respons disusun, sistem memeriksa kondisi kesalahan dan, bila diperlukan, menjalankan \texttt{handle\_error} sebelum mengakhiri proses.
+
+\subsection{Sesi dan Pertanyaan Lanjutan}
+
+Identitas \texttt{thread\_id} menentukan \emph{agent} yang digunakan pada setiap sesi. \texttt{InMemorySessionManager} menyimpan \emph{agent} berdasarkan identitas tersebut, dengan kapasitas \emph{default} 100 sesi aktif. Ketika kapasitas terlampaui, sesi yang paling lama tidak digunakan dikeluarkan dari registri. \emph{State} percakapan disimpan melalui \texttt{InMemorySaver}, dengan identitas model yang secara eksplisit diizinkan untuk serialisasi.
+
+Untuk menangani pertanyaan lanjutan, sistem menilai apakah pesan terbaru bergantung pada riwayat percakapan. Hasil penilaian ini digunakan untuk menyusun \emph{query} yang dapat dipahami secara mandiri dan menentukan cakupan \emph{retrieval}. Rujukan seperti semester yang dibahas sebelumnya perlu dipertahankan, sementara pertanyaan dengan topik baru menggunakan \emph{query} yang sesuai dengan topik tersebut. Bukti dari giliran sebelumnya membantu menjaga konsistensi; sitasi pada jawaban baru tetap mengacu pada bukti yang tersedia untuk giliran yang sedang diproses.
+
+Batas 100 sesi hanya mengatur registri objek \emph{agent}. \emph{Workflow} digunakan bersama dalam satu proses, sementara \emph{checkpoint} disimpan berdasarkan identitas percakapan. Mengeluarkan \emph{agent} dari registri tidak otomatis menghapus \emph{checkpoint} milik sesi tersebut. Seluruh data dalam memori hilang ketika proses berhenti. Jika riwayat tidak tersedia dan pertanyaan masih bergantung pada rujukan yang belum jelas, respons yang diharapkan adalah permintaan klarifikasi.
+
+\section{Implementasi \emph{Retrieval}}\label{sec:b5-pencarian}
+
+\subsection{Pembentukan \emph{Query} dan Pemeringkatan Hasil}
+
+\texttt{RetrievalNode} menerima pertanyaan beserta riwayat yang diperlukan, menilai hubungannya dengan giliran sebelumnya, lalu membentuk variasi \emph{query}. Tahap ini mencakup \emph{query rewriting}, \emph{query expansion}, dan normalisasi penulisan semester. Setiap variasi diproses melalui \texttt{search\_many}. Hasilnya digabungkan dan dideduplikasi berdasarkan identitas \emph{chunk} agar bukti yang sama tidak dimasukkan berulang kali.
+
+Tiga strategi \emph{retrieval} yang tersedia diperlihatkan pada Gambar~\ref{fig:b5-strategi-retrieval}. Strategi \emph{similarity} menggunakan kemiripan semantik, RRF menggabungkan peringkat hasil semantik dan BM25, sedangkan \emph{reranker} melakukan \emph{reranking} sebelum memilih \emph{chunk} utama. Nilai \emph{default} untuk pengali kandidat pada strategi \emph{reranker} adalah enam, sehingga jumlah kandidat yang disiapkan bergantung pada nilai $k$.
+
+\begin{figure}[htbp]
+\centering
+\singlespacing
+\input{figures/strategi-retrieval-bab5}
+\caption{Perbandingan alur tiga strategi \emph{retrieval}. Penambahan \emph{neighbor chunk} pada strategi \emph{reranker} dapat memperluas konteks di luar $k$ \emph{chunk} utama.}\label{fig:b5-strategi-retrieval}
+\end{figure}
+
+Setiap strategi menggunakan dasar penilaian yang berbeda. Strategi \emph{similarity} menerapkan ambang skor pada hasil pencarian semantik. RRF menggunakan posisi relatif dalam daftar peringkat gabungan, sedangkan \emph{reranker} menggunakan skor hasil \emph{reranking}. Karena itu, skor dari ketiga strategi tidak dapat langsung diperlakukan sebagai probabilitas yang setara.
+
+Pada strategi \emph{reranker}, sistem dapat menambahkan \emph{neighbor chunk} dari dokumen yang sama dan mempertahankan hubungannya dengan \emph{chunk} utama. Evaluasi perlu membedakan $k$ \emph{chunk} utama dari konteks yang telah diperluas.
+
+\subsection{Penggunaan \emph{Cache} dan \emph{Graph Expansion}}
+
+Redis menyimpan hasil \emph{retrieval} agar dapat digunakan kembali. Kunci \emph{cache} dibentuk berdasarkan \emph{query} dan konfigurasi \emph{retrieval} yang relevan, sedangkan hasil \emph{reranking} disimpan secara terpisah. Ketika beberapa variasi \emph{query} diproses, \emph{embedding} dibuat sebelum \emph{cache} setiap variasi diperiksa. Dengan demikian, panggilan ke model \emph{embedding} masih dapat terjadi meskipun hasil \emph{retrieval} sudah tersedia dalam \emph{cache}.
+
+\emph{Graph expansion} dijalankan dengan Neo4j jika fitur diaktifkan dan konfigurasinya tersedia. Sistem mengidentifikasi entitas dari \emph{chunk} awal, kemudian menelusuri relasinya untuk memperoleh \emph{chunk} tambahan. Teks diambil dari salinan pada Neo4j yang disinkronkan dengan Qdrant. Jika penelusuran gagal, sistem mencatat kesalahan dan tetap mempertahankan hasil \emph{retrieval} awal. Konsistensi kedua penyimpanan masih perlu diperiksa karena proses ini tidak mengambil ulang setiap \emph{chunk} dari Qdrant untuk memastikan keberadaannya.
+
+Hasil \emph{retrieval} memuat \emph{chunk}, skor, asal \emph{chunk} tambahan, dan peringatan untuk tahap penyusunan jawaban. Informasi ini membantu menelusuri apakah kegagalan terjadi pada pembentukan \emph{query}, pemilihan kandidat, penambahan konteks, atau penyusunan jawaban. Pengujian lokal memeriksa logika tersebut menggunakan data dan respons layanan yang dikendalikan.
+
+\section{Implementasi \emph{Response Generation} dan Sitasi}\label{sec:b5-jawaban}
+
+\subsection{Penyusunan Konteks dan \emph{Response Generation}}
+
+\texttt{ResponseContextBuilder} menyusun \emph{chunk} terpilih beserta penanda sitasinya menjadi konteks untuk LLM. Jumlah \emph{chunk} utama dibatasi sesuai konfigurasi, sementara \emph{neighbor chunk} yang terkait dapat tetap disertakan. Bukti dari giliran sebelumnya yang hanya digunakan untuk menjaga konsistensi tidak diberi nomor sitasi. Namun, untuk pertanyaan lanjutan tertentu, simpul \emph{retrieval} dapat memasukkan kembali paling banyak dua \emph{chunk} dari giliran sebelumnya ke kumpulan bukti saat ini. Melalui mekanisme ini, \emph{chunk} tersebut dapat memperoleh nomor sitasi baru bersama hasil \emph{retrieval} lainnya.
+
+\texttt{ResponseGenerationService} menyusun \emph{system prompt} dari instruksi dan konteks, lalu memanggil LLM dengan riwayat percakapan terbaru yang telah dibatasi. Instruksi meminta model menggunakan dokumen akademik sebagai dasar jawaban dan menjelaskan kekurangan bukti. Untuk pertanyaan yang mencakup beberapa aspek, model diarahkan untuk menjawab bagian yang didukung sumber serta menjelaskan bagian yang belum dapat dipastikan. Pengujian \emph{prompt} dan struktur respons memeriksa penerapan instruksi tersebut; keberhasilannya pada pertanyaan nyata tetap memerlukan evaluasi jawaban.
+
+Sistem juga menyediakan \texttt{GroundedAnswerEditor} untuk meninjau draf berdasarkan bukti yang tersedia. Fitur ini bersifat opsional dan tidak aktif secara \emph{default}. Jika pemanggilan \emph{editor} gagal atau menghasilkan teks kosong, sistem dapat menggunakan kembali draf sebelumnya. Oleh sebab itu, efektivitas \emph{editor} dalam menghapus klaim yang tidak didukung perlu dinilai melalui evaluasi tersendiri.
+
+\subsection{Penyusunan Sitasi dan Penyaringan Respons}
+
+\texttt{CitationBuilder} memberi nomor pada \emph{chunk} yang dapat disitasi dan menyiapkan metadata berupa identitas dokumen, nama atau judul berkas, halaman jika tersedia, identitas \emph{chunk}, serta kutipan teks. Nomor sitasi dimasukkan ke konteks LLM agar penanda dalam jawaban sesuai dengan sumber yang disediakan. Setelah jawaban terbentuk, sistem memeriksa penanda yang digunakan dan memperbarui atribut \texttt{is\_cited}. Daftar sumber tambahan yang dibuat LLM dapat dihapus dari teks untuk menghindari pengulangan dengan metadata respons.
+
+Hubungan antara jawaban dan metadata sitasi ditunjukkan pada Gambar~\ref{fig:b5-sitasi}, menggunakan \emph{fixture} dari \nolinkurl{tests/unit/services/test_citations.py}. Angka dan kutipan teks pada contoh merupakan data simulasi. Contoh ini memperlihatkan kesesuaian penanda dengan metadata; penilaian apakah sumber benar-benar mendukung setiap klaim masih perlu dilakukan secara terpisah.
+
+\begin{figure}[htbp]
+\centering
+\singlespacing
+\input{figures/sitasi-bab5}
+\caption{Hubungan jawaban dan metadata sitasi pada \emph{fixture} untuk \emph{unit test} dengan \emph{mock} LLM. Atribut \texttt{is\_cited} menunjukkan sumber yang ditandai dalam jawaban.}\label{fig:b5-sitasi}
+\end{figure}
+
+Sebelum respons dikirim, \texttt{OutputGuard} memeriksa pola kebocoran instruksi serta menyamarkan NIM, nomor telepon, dan alamat surel yang sesuai dengan pola deteksi. Pada \emph{streaming}, pemeriksaan dilakukan terhadap bagian teks sebelum diteruskan ke pengguna. Cakupan perlindungannya bergantung pada pola dalam kode dan data uji, sehingga kelulusan pengujian belum menjamin bahwa seluruh bentuk informasi pribadi dapat terdeteksi.
+
+\section{Implementasi Antarmuka dan Kontrol Layanan}\label{sec:b5-antarmuka}
+
+\subsection{Kontrak HTTP dan Kanal Percakapan}
+
+FastAPI menyediakan rute untuk percakapan, unggah dokumen, daftar dokumen, penghapusan, dan \emph{reindexing}. Rute percakapan menerima pesan teks serta identitas sesi opsional. Struktur masukan ini didefinisikan oleh model pada Kode~\ref{lst:b5-kontrak}.
+
+\begin{lstlisting}[language=Python,float=htbp,caption={Model masukan percakapan berbasis teks.},label={lst:b5-kontrak},breaklines=true]
+class ChatInput(BaseModel):
+    message: str = Field(min_length=1)
+    thread_id: str | None = None
+
+    model_config = ConfigDict(extra="forbid")
+\end{lstlisting}
+
+Pengaturan \texttt{extra="forbid"} menolak \emph{field} di luar model. Dalam \emph{API test}, permintaan percakapan yang menyertakan berkas menghasilkan HTTP 422. Unggah dokumen dilakukan melalui \nolinkurl{/upload} untuk memperbarui basis pengetahuan bersama, sehingga alur pengelolaan dokumen tetap terpisah dari percakapan berbasis teks.
+
+Rute \nolinkurl{/chat} mengembalikan respons setelah proses selesai, sedangkan \nolinkurl{/chat/stream} mengirimkannya melalui \emph{Server-Sent Events} (SSE). Kanal \emph{WebSocket} menyertakan identitas sesi pada jalurnya. Pada Telegram, adaptor memvalidasi pesan teks lalu meneruskannya ke layanan percakapan yang sama. Pesan nonteks dibalas dengan penjelasan bahwa format tersebut tidak didukung. Jawaban yang panjang dapat dibagi menjadi beberapa pesan setelah seluruh respons diterima.
+
+\subsection{\emph{Streaming} dan Pembatalan}
+
+Layanan percakapan mencatat identitas proses, urutan \emph{event}, penerima, dan status akhir. Alur perubahan status proses ditunjukkan pada Gambar~\ref{fig:b5-streaming}. SSE mendukung \emph{replay} untuk \emph{event} yang masih tersimpan dengan menggunakan ID \emph{event} terakhir. Data ini disimpan dalam memori proses dan hilang ketika aplikasi dimulai ulang.
+
+\begin{figure}[htbp]
+\centering
+\singlespacing
+\input{figures/streaming-bab5}
+\caption{Siklus status proses pada layanan percakapan \emph{streaming}. Setiap proses berakhir pada tepat satu status akhir.}\label{fig:b5-streaming}
+\end{figure}
+
+Pembatalan dikirim melalui permintaan HTTP terpisah yang memuat identitas sesi dan, jika diperlukan, ID proses. ID yang tidak sesuai ditolak. Jika proses sudah berakhir, status akhirnya tetap dipertahankan. Mekanisme pembatalan bersifat kooperatif: pekerjaan yang telah dikirim ke penyedia eksternal masih dapat selesai, tetapi hasil yang datang setelah pembatalan tidak digunakan untuk menerbitkan status selesai pada proses tersebut.
+
+\subsection{Validasi dan Pembatasan Akses}
+
+\texttt{InputGuard} menolak pesan kosong, pesan yang melebihi batas 4.000 karakter, dan pola instruksi yang dikenali sebagai upaya mengubah aturan sistem. Layanan juga menerapkan \emph{rate limiting} berbasis \emph{time window} dalam memori, dengan nilai \emph{default} 20 permintaan per menit untuk setiap alamat IP. Pembatasan ini berlaku pada rute yang menerapkannya. Permintaan pembatalan tetap dapat dikirim ketika kuota percakapan sudah tercapai.
+
+Rute \emph{reindexing} memvalidasi \emph{admin key} dan menolak permintaan jika kunci belum dikonfigurasi atau tidak sesuai. Kontrol ini belum menjadi mekanisme \emph{role-based access control} yang mencakup seluruh operasi dokumen. Oleh karena itu, pengujian akses hanya menilai kontrol yang tersedia, bersama validasi masukan, kuota permintaan, pemisahan proses, dan penyaringan respons.
+
+\section{Pengujian Fungsional dan Nonfungsional}\label{sec:b5-pengujian}
+
+\subsection{Ruang Lingkup dan Pelaksanaan Pengujian}
+
+Pengujian lokal dilakukan pada 29 November 2026 menggunakan pytest dalam lingkungan yang dirangkum pada Tabel~\ref{tab:b5-perangkat} dan~\ref{tab:b5-paket}. \emph{Test suite} mencakup direktori \nolinkurl{tests/unit} dan \nolinkurl{tests/api}, dengan mengecualikan \nolinkurl{tests/unit/eval}. Pelaksanaan ini belum mencakup \emph{integration test} dengan layanan nyata, \emph{smoke test}, \emph{end-to-end test}, atau evaluasi RAGAS. Perintah pengujian, cakupan berkas, dan rekaman hasil tersedia pada Lampiran~\ref{app:uji-prosedur}.
+
+\emph{Unit test} memeriksa fungsi dan layanan dengan masukan terkendali. \emph{API test} mengirim permintaan melalui ASGI untuk memeriksa status HTTP, struktur respons, \emph{event}, dan \emph{state} proses. Contoh pada Gambar~\ref{fig:b5-batas-uji} menggunakan rute \nolinkurl{/chat} dan pengelola sesi aplikasi dengan \emph{agent factory} yang menghasilkan \emph{test double}. Pada kasus lain, dependensi LLM, OCR, \emph{indexing}, atau penyimpanan diganti sesuai kebutuhan pengujian. Dengan susunan ini, hasil pengujian menilai logika aplikasi yang dijalankan; integrasi dengan penyedia nyata masih perlu diuji secara terpisah.
+
+\begin{figure}[htbp]
+\centering
+\singlespacing
+\input{figures/batas-uji-bab5}
+\caption{Komponen aplikasi dan \emph{test double} pada \emph{API test} untuk \texttt{POST /chat} melalui ASGI. Contoh mengacu pada \emph{fixture} pengujian respons terstruktur.}\label{fig:b5-batas-uji}
+\end{figure}
+
+\subsection{Ringkasan Hasil Pengujian}
+
+Seluruh 282 \emph{test case} yang dipilih berhasil dijalankan dan dinyatakan lulus, terdiri atas 200 \emph{unit test} dan 82 \emph{API test}. Tidak ada kasus gagal, \emph{error}, atau kasus yang dilewati. Ringkasan hasil disajikan pada Tabel~\ref{tab:b5-hasil-uji}, sedangkan rincian per modul tersedia pada Lampiran~\ref{app:uji-modul}.
+
+\begingroup
+\formaltablesetup{5}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\formaltablewidth}>{\raggedright\arraybackslash}p{0.14\formaltablewidth}>{\raggedright\arraybackslash}p{0.14\formaltablewidth}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}>{\raggedright\arraybackslash}p{0.19\formaltablewidth}@{}}
+\caption{Hasil \emph{unit test} dan \emph{API test} pada \emph{test suite} yang dijalankan.}\label{tab:b5-hasil-uji}\\
+\toprule
+\judulkolom{Kelompok} & \judulkolom{Lulus} & \judulkolom{Gagal} & \judulkolom{Kesalahan} & \judulkolom{Dilewati} \\
+\midrule
+\endfirsthead
+\judullanjutan{5}{tab:b5-hasil-uji}
+\toprule
+\judulkolom{Kelompok} & \judulkolom{Lulus} & \judulkolom{Gagal} & \judulkolom{Kesalahan} & \judulkolom{Dilewati} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\emph{Unit test} & 200 & 0 & 0 & 0 \\
+\formalrowsep
+\emph{API test} & 82 & 0 & 0 & 0 \\
+\formalrowsep
+\textbf{Jumlah} & \textbf{282} & \textbf{0} & \textbf{0} & \textbf{0} \\
+\end{longtable}
+\endgroup
+
+Jumlah tersebut mencakup variasi parameter yang dihitung pytest sebagai \emph{test case} tersendiri. Dengan demikian, angka 282 merujuk pada jumlah kasus pengujian perangkat lunak yang dijalankan. Jumlah pertanyaan untuk evaluasi kualitas RAG perlu dilaporkan secara terpisah. \emph{Test suite} berlangsung selama 35,58 detik dan menghasilkan tiga peringatan terkait inisialisasi \emph{client} Qdrant. Rincian peringatan dan implikasinya dijelaskan pada Lampiran~\ref{app:uji-batas}.
+
+\subsection{Kesesuaian Hasil Pengujian dengan Kebutuhan Sistem}
+
+Pengujian pengelolaan dokumen mencakup unggah berkas, validasi format dan ukuran, pelaporan kegagalan, \emph{reindexing}, penguncian, dan penghapusan sumber. Pada layanan percakapan, pengujian meliputi kontrak masukan teks, identitas sesi, konteks percakapan, sitasi, \emph{streaming}, dan pembatalan. Aspek nonfungsional yang diperiksa mencakup pemetaan halaman, penanganan kegagalan dependensi, kuota, penyamaran data pribadi, serta rekaman pelaksanaan pengujian.
+
+Tabel~\ref{tab:app-fungsional} dan~\ref{tab:app-nonfungsional} pada Lampiran~\ref{app:uji-fungsional} dan~\ref{app:uji-nonfungsional} menghubungkan hasil pengujian dengan kasus penerimaan U-01 sampai U-06 serta N-01 sampai N-05 pada Bab IV. Setiap pemeriksaan mencantumkan kondisi uji, hasil yang diharapkan, hasil aktual, bukti, dan statusnya: terverifikasi pada cakupan yang dinyatakan (T), belum diuji (B), atau belum terpenuhi (P). Pemeriksaan dalam satu kasus dipisahkan agar status setiap aspek kebutuhan dapat ditelusuri.
+
+Sebagai contoh, pengujian batas pesan 4.000 dan 4.001 karakter telah terverifikasi pada N-03b. Pengujian batas ukuran \emph{default} untuk PDF dan setiap format gambar pada N-03e sampai N-03i belum dilakukan. Sementara itu, ketepatan halaman dari \emph{indexing} hingga sitasi masih berstatus belum terpenuhi pada N-01b. Penilaian apakah jawaban dan sitasinya didukung sumber juga masih memerlukan korpus serta keluaran model nyata. Status dalam matriks ini disusun dari rekaman pengujian dan peninjauan kode; rekap pada Tabel~\ref{tab:b5-hasil-uji} tetap mengikuti hasil \emph{test suite} yang telah dijalankan.
+
+Masalah pada N-01b berasal dari perbedaan konvensi nomor halaman. Layanan \emph{indexing} menyimpan nomor berbasis satu, tetapi pembentuk sitasi kembali menambahkan satu pada nomor yang diterima. Pengujian kedua komponen juga menggunakan konvensi masukan yang berbeda. Oleh karena itu, kelulusan \emph{unit test} belum membuktikan ketepatan halaman ketika keduanya dihubungkan. Konvensi nomor halaman perlu diselaraskan dan alur \emph{indexing} hingga sitasi perlu diuji kembali sebelum kebutuhan ini dapat dinyatakan terpenuhi.
+
+Secara keseluruhan, hasil \emph{unit test} dan \emph{API test} mendukung kesesuaian logika aplikasi serta kontrak layanan dengan kasus yang diuji. Kualitas jawaban, ketepatan OCR pada dokumen asli, integrasi infrastruktur nyata, dan pemenuhan seluruh kriteria penerimaan masih memerlukan pengujian lanjutan sesuai kondisi penggunaannya.
+
+\input{b5-evaluasi}
+\input{b5-pembahasan}

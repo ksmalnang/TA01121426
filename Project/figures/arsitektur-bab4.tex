@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+ kotak/.style={draw,rounded corners=2pt,align=center,text width=3.1cm,minimum height=1.05cm,fill=black!3},
+ hub/.style={->,>=stealth}]
+\node[kotak] (kanal) at (4.7,0) {Kanal percakapan\\dan unggah sumber};
+\node[kotak] (api) at (4.7,-1.7) {Layanan aplikasi\\FastAPI dan validasi};
+\node[kotak] (alur) at (.8,-3.4) {Alur percakapan\\LangGraph};
+\node[kotak] (dokumen) at (8.6,-3.4) {Pengolah sumber\\OCR, \emph{embedding}, indeks};
+\node[kotak] (model) at (.8,-5.3) {Layanan model\\LLM, \emph{embedding}, \emph{reranker}};
+\node[kotak] (redis) at (4.7,-7.2) {Redis\\\emph{cache} pencarian};
+\node[kotak] (qdrant) at (4.7,-5.3) {Qdrant\\teks, vektor, metadata};
+\node[kotak] (graf) at (8.6,-5.3) {Neo4j (opsional)\\relasi bukti};
+\draw[hub] (kanal) -- (api);
+\draw[hub] (api.south west) -- (alur.north east);
+\draw[hub] (api.south east) -- (dokumen.north west);
+\draw[hub,<->] (alur) -- (model);
+\draw[hub,<->] (alur.west) -- ++(-.35,0) |- (redis.west);
+\draw[hub,<->] (alur.south east) -- (qdrant.north west);
+\draw[hub] (dokumen.south west) -- (qdrant.north east);
+\draw[hub,dashed] (qdrant) -- (graf);
+\draw[hub,dashed,<->] (alur.south east) -- (graf.north west);
+\end{tikzpicture}

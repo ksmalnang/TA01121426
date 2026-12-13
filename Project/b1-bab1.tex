@@ -3,25 +3,87 @@
 % Silahkan edit sesuai kebutuhan, baik menambah atau mengurangi \section, \subsection
 %==================================================================
 
-\chapter[PENDAHULUAN]{\\ PENDAHULUAN}
+\chapter{PENDAHULUAN}
+
+Bab ini menjelaskan latar belakang, perumusan masalah, tujuan, lingkup, dan langkah pengerjaan tugas akhir.
 
 \section{Latar Belakang}
-Bagian ini menjelaskan alasan dan motivasi di balik pengembangan proyek ini. Proyek ini diinisiasi untuk mengatasi kebutuhan atau permasalahan tertentu yang timbul dalam bidang teknologi, industri, atau aplikasi sehari-hari. Melalui identifikasi kebutuhan ini, diperoleh wawasan tentang bagaimana proyek dapat memberikan solusi yang efektif dan efisien. Latar belakang ini juga menguraikan pentingnya topik proyek dalam perkembangan teknologi terkini, serta bagaimana penerapan teknologi atau metode yang diusulkan dapat membawa nilai tambah. Selain itu, bagian ini memberikan gambaran singkat mengenai situasi atau tren teknologi saat ini yang mempengaruhi pengembangan proyek.
+Pelayanan informasi akademik mendukung pemahaman mahasiswa terhadap persyaratan dan prosedur pendidikan. Penelitian Page dan Gehlbach di Georgia State University menunjukkan bahwa, dari 3.745 calon mahasiswa pada kelompok perlakuan, 85,1\% merespons asisten virtual \emph{Pounce} setidaknya satu kali. Rata-rata pesan yang dikirimkan setiap anggota kelompok tersebut mencapai 13,94 selama periode penelitian \cite[Tabel~3]{ref-2}. Temuan dalam konteks persiapan masuk perguruan tinggi ini memperlihatkan keterlibatan pengguna dalam komunikasi administratif melalui antarmuka percakapan.
 
-\section{Rumusan Masalah}
-Rumusan masalah adalah langkah penting yang merangkum permasalahan spesifik atau kebutuhan yang menjadi dasar pengembangan proyek. Pada bagian ini, dijelaskan permasalahan utama yang dihadapi, seperti keterbatasan pada sistem atau perangkat yang sudah ada, atau kebutuhan baru yang belum terpenuhi oleh teknologi saat ini. Identifikasi masalah juga mencakup tantangan teknis, fungsional, atau ekonomi yang menjadi penghambat dan bagaimana proyek ini diharapkan dapat menjawab permasalahan tersebut. Fokusnya adalah memberikan pemahaman yang jelas mengenai alasan pentingnya mengembangkan proyek ini sebagai solusi yang dibutuhkan.
+Interaksi melalui \textbf{\emph{chatbot}} perlu didukung oleh sumber informasi dan pengelolaan konteks yang memadai. Trienes \emph{et al.} melaporkan bahwa \emph{Marcel}, \emph{chatbot} untuk layanan admisi di Marburg University, melayani 92 pengguna melalui 126 percakapan dengan pertukaran 926 pesan selama sembilan minggu. Penelitian tersebut juga mengidentifikasi keterbatasan ketika informasi tidak tersedia dalam basis pengetahuan serta ketika pertanyaan lanjutan memerlukan konteks dari percakapan sebelumnya \cite[hlm.~185--186]{ref-3}. Temuan ini mendasari perlunya menilai kemampuan sistem dalam menemukan bukti yang relevan, mempertahankan konteks, dan membatasi jawaban sesuai informasi yang tersedia.
 
-\section{Tujuan Proyek}
-Tujuan proyek menyatakan secara spesifik hasil atau capaian yang diinginkan dari pengembangan proyek ini. Bagian ini dirancang untuk memastikan bahwa proyek memiliki sasaran yang jelas dan terukur. Tujuan tersebut dirumuskan berdasarkan masalah yang telah diidentifikasi dan mencakup pencapaian tertentu, seperti peningkatan kinerja sistem, efisiensi, atau kemudahan penggunaan yang diharapkan. Selain itu, tujuan proyek dapat berupa pengembangan prototipe, penerapan teknologi tertentu, atau pencapaian fungsionalitas baru yang belum ada. Penjabaran tujuan yang jelas membantu menjaga fokus proyek dan memberikan arah yang tepat dalam setiap tahapan pengembangan.
+Program Studi Teknik Informatika Universitas Pasundan menjadi konteks penerapan PASsistant. Penelitian ini mengkaji bagaimana sistem dapat menghubungkan pertanyaan akademik dengan ketentuan dan petikan yang relevan. Sebagai contoh skenario, pertanyaan tentang suatu prosedur dapat memerlukan penelusuran beberapa bagian dokumen untuk menemukan syarat dan pengecualiannya. Kemampuan sistem menemukan bukti tersebut dan menyajikan sumber yang dapat diperiksa dinilai melalui skenario uji berbasis dokumen.
 
-\section{Manfaat Proyek}
-Manfaat proyek menguraikan dampak positif yang diharapkan dari hasil proyek ini bagi pengguna, industri, atau masyarakat secara umum. Manfaat ini mencakup berbagai aspek, seperti kontribusi terhadap peningkatan produktivitas, pengurangan biaya, peningkatan kualitas, atau kemudahan dalam penggunaan teknologi. Selain manfaat langsung, proyek ini juga diharapkan memiliki dampak jangka panjang yang bermanfaat, seperti mendorong inovasi di bidang terkait atau membuka peluang baru untuk pengembangan lebih lanjut. Dengan menjelaskan manfaat proyek, pembaca dapat memahami nilai tambah yang dihadirkan oleh proyek ini.
+\textbf{\emph{Large Language Model}} (\emph{LLM}) dapat menyusun jawaban dalam bahasa alami, tetapi kelancaran jawaban belum menunjukkan bahwa suatu klaim didukung oleh dokumen. Lewis \emph{et al.} memperkenalkan \textbf{\emph{Retrieval-Augmented Generation}} (\emph{RAG}), yaitu pendekatan yang menghubungkan model generatif dengan informasi yang diperoleh dari sumber eksternal \cite{ref-4}. Dalam tugas akhir ini, \emph{RAG} digunakan untuk menyediakan petikan dokumen akademik ketika pertanyaan diajukan. Selanjutnya, \emph{LLM} menyusun jawaban berdasarkan konteks tersebut. Pembagian proses ini memungkinkan pemeriksaan secara terpisah terhadap bukti yang ditemukan dan penggunaannya dalam jawaban.
 
-\section{Batasan Proyek}
-Batasan proyek mengidentifikasi cakupan dan batasan ruang lingkup pengembangan sistem atau perangkat yang dirancang. Bagian ini mencakup aspek-aspek yang akan menjadi fokus utama dalam pengembangan serta aspek yang akan dikecualikan dari lingkup proyek. Penjelasan batasan ini penting agar proyek tetap terarah dan tidak meluas ke aspek-aspek yang berada di luar tujuan awal. Batasan proyek juga mencakup keterbatasan teknis, waktu, atau sumber daya yang mempengaruhi desain dan implementasi sistem. Dengan menetapkan batasan, proyek ini dapat lebih terfokus dan efisien dalam pencapaiannya.
+Keterlacakan diperlukan untuk memeriksa dasar suatu jawaban. Gao \emph{et al.} membedakan kualitas sitasi dari kualitas teks jawaban dan menunjukkan bahwa respons dengan sitasi masih dapat memuat klaim yang belum sepenuhnya didukung \cite{ref-5}. Oleh karena itu, penyajian sitasi perlu disertai pemeriksaan kesesuaian antara klaim jawaban dan petikan yang dirujuk. Jika bukti hanya mendukung sebagian pertanyaan, respons perlu menjelaskan batas informasi yang dapat diberikan. Dengan demikian, identitas sumber, kecukupan petikan, dan dukungan terhadap klaim menjadi bagian dari persoalan yang ditangani.
 
-\section{Keaslian Gagasan}
-Keaslian gagasan bertujuan untuk menekankan inovasi atau kontribusi unik yang ditawarkan oleh proyek ini. Bagian ini menjelaskan bagaimana proyek ini menawarkan pendekatan yang berbeda atau peningkatan dibandingkan dengan metode atau perangkat yang sudah ada. Keaslian gagasan dapat diperlihatkan melalui perbandingan dengan proyek atau produk serupa, menunjukkan perbedaan signifikan atau keunggulan yang dihadirkan oleh solusi yang diusulkan. Misalnya, peningkatan kinerja, efisiensi, atau kemudahan penggunaan yang dihasilkan dari metode atau pendekatan baru. Selain itu, bagian ini juga bisa mencakup penggunaan teknologi atau desain yang belum banyak diterapkan dalam konteks yang sama. Penekanan pada keaslian gagasan membantu menunjukkan bahwa proyek ini tidak hanya mengikuti pola yang sudah ada, tetapi juga menghadirkan sesuatu yang baru dan relevan.
+Tugas akhir ini diarahkan pada pembangunan dan evaluasi teknis PASsistant, \emph{chatbot} berbahasa Indonesia untuk pelayanan informasi akademik bagi mahasiswa Program Studi Teknik Informatika Universitas Pasundan. Perumusan kebutuhan didasarkan pada analisis dokumen akademik dan studi literatur mengenai pencarian informasi serta jawaban bersitasi. Kontribusi penerapannya terletak pada penyiapan sumber yang dapat ditelusuri, pencarian bukti yang sesuai dengan pertanyaan, dan penyajian jawaban yang dapat diperiksa dalam konteks program studi. Pengujian mencakup fungsi sistem dan kualitas keluaran pada skenario berbasis dokumen. Kesimpulan penelitian dibatasi pada kemampuan teknis yang ditunjukkan oleh korpus dan skenario uji tersebut.
+
+\section{Identifikasi Masalah}
+Analisis kebutuhan penelusuran dokumen dan studi literatur pada latar belakang mengarah pada tiga masalah teknis berikut.
+
+\begin{enumerate}
+\item Pertanyaan perlu dihubungkan dengan petikan yang sesuai dengan topik, kondisi, dan edisi dokumen. Pertanyaan lanjutan juga memerlukan konteks percakapan agar rujukan yang digunakan tetap tepat.
+\item Jawaban perlu mempertahankan rincian ketentuan yang didukung sumber dan menjelaskan keterbatasan ketika bukti belum mencakup seluruh aspek pertanyaan.
+\item Sitasi perlu memungkinkan penelusuran ke sumber dan mendukung klaim yang disampaikan. Keberadaan penanda sitasi belum cukup untuk memastikan hubungan tersebut \cite{ref-5}.
+\end{enumerate}
+
+Berdasarkan identifikasi tersebut, rumusan masalah tugas akhir ini adalah: \textbf{Bagaimana membangun dan mengevaluasi PASsistant berbasis RAG dan LLM untuk menjawab pertanyaan akademik mahasiswa Prodi Teknik Informatika Universitas Pasundan dengan dukungan bukti dokumen yang dapat ditelusuri?}
+
+\section{Tujuan Tugas Akhir}
+Tujuan tugas akhir ini adalah membangun PASsistant sebagai \emph{chatbot} pelayanan informasi akademik berbasis RAG dan LLM serta mengevaluasi kemampuannya dalam menghasilkan jawaban yang didukung dokumen rujukan dan disertai sumber yang dapat diperiksa.
+
+Tujuan tersebut dijabarkan menjadi tiga sasaran.
+
+\begin{enumerate}
+\item Menyiapkan basis pengetahuan dari dokumen akademik dengan metadata yang menghubungkan petikan ke identitas dokumen, bagian teks, dan halaman sumber apabila tersedia.
+\item Membangun alur tanya jawab yang menghubungkan pertanyaan dan konteks percakapan dengan pencarian bukti, menyajikan sitasi pada informasi yang digunakan, serta menjelaskan keterbatasan ketika bukti tidak memadai.
+\item Mengevaluasi kesesuaian fungsi sistem, kecukupan konteks hasil pencarian, kesetiaan jawaban terhadap konteks, kesesuaian jawaban dengan rujukan, dan dukungan sitasi terhadap klaim pada skenario uji berbasis dokumen.
+\end{enumerate}
+
+Ketercapaian sasaran pertama diperiksa melalui kecocokan metadata dengan sumber asal. Sasaran kedua diperiksa melalui skenario penerimaan untuk tanya jawab, pertanyaan lanjutan, dan bukti yang tidak memadai. Sasaran ketiga ditelaah melalui penilaian konteks dan jawaban secara terpisah, disertai pemeriksaan klaim terhadap petikan yang dirujuk. Hasilnya digunakan untuk menjelaskan kemampuan dan keterbatasan sistem pada data uji yang digunakan.
+
+\section{Lingkup Tugas Akhir}
+Lingkup tugas akhir ditetapkan berdasarkan sasaran pengguna, sumber informasi, fungsi yang dibangun, dan objek evaluasi.
+
+\begin{enumerate}
+\item Pengguna sasaran adalah mahasiswa Program Studi Teknik Informatika Universitas Pasundan yang mencari informasi akademik. Pengelola basis pengetahuan menyiapkan dokumen yang dapat diakses melalui \emph{chatbot}.
+\item Sumber pengetahuan berupa dokumen akademik publik yang berkaitan dengan program studi. Cakupannya meliputi informasi kurikulum dan ketentuan layanan akademik yang termuat dalam dokumen sumber yang dipilih. Setiap sumber perlu dicatat identitas, edisi atau tanggal yang tersedia, serta cakupan isinya. Jawaban dibatasi oleh isi dan edisi sumber yang diindeks.
+\item Fungsi utama mencakup pengolahan dokumen oleh pengelola, pencarian petikan, \emph{answer generation}, penyajian sitasi, dan penanganan pertanyaan lanjutan melalui percakapan berbasis teks. Pengguna dapat memperoleh penjelasan ketika bukti tidak tersedia atau belum mencakup seluruh pertanyaan.
+\item Produk berfungsi sebagai sarana informasi. Penetapan keputusan akademik, perubahan data mahasiswa, dan integrasi dengan rekam akademik resmi berada di luar lingkup tugas akhir.
+\item Pemeriksaan mencakup pengujian fungsional dan evaluasi kualitas konteks serta jawaban terhadap rujukan. Skenario untuk bukti yang tidak tersedia dan pertanyaan lanjutan diperiksa secara terpisah dari \emph{test set} pertanyaan yang mempunyai jawaban rujukan.
+\item Evaluasi berfokus pada kemampuan teknis sistem terhadap dokumen dan skenario uji. Penilaian kepuasan mahasiswa, perubahan beban kerja petugas, serta dampak penggunaan pada pelayanan akademik tidak menjadi objek pengukuran tugas akhir ini.
+\end{enumerate}
+
+\section{Langkah-Langkah Pengerjaan Tugas Akhir}
+Tahapan penyelesaian tugas akhir mencakup analisis dokumen dan studi literatur, penyiapan sumber dan data uji, pembangunan perangkat lunak, pengujian dan evaluasi, serta penyusunan kesimpulan. Pada tahap pembangunan perangkat lunak, penelitian ini mengacu pada aktivitas \textbf{\emph{Extreme Programming}} (XP), yaitu \emph{planning}, \emph{design}, \emph{coding}, dan \emph{testing} \cite[hlm. 73–77]{ref-9}. Aktivitas tersebut digunakan untuk mengatur perbaikan perangkat lunak berdasarkan kebutuhan yang dirumuskan dan hasil pengujian. Gambar~\ref{fig-1.1} merangkum alur pengerjaan yang direncanakan.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/alur-bab1}
+\caption{Alur pengerjaan tugas akhir dengan umpan balik pengujian untuk perbaikan perangkat lunak.}\label{fig-1.1}
+\end{figure}
+
+
+\begin{enumerate}
+\begin{samepage}
+\item \textbf{Analisis dokumen dan studi literatur.} Analisis dokumen mengidentifikasi struktur informasi, istilah, ketentuan, dan lokasi bukti yang diperlukan untuk menjawab pertanyaan. Studi literatur memberikan dasar bagi penggunaan RAG \cite{ref-4}, penyajian jawaban bersitasi \cite{ref-5}, dan pengembangan perangkat lunak. Hasil analisis diterjemahkan menjadi kebutuhan penelusuran, batas sumber, dan skenario penggunaan yang menjadi acuan pembangunan sistem.
+\end{samepage}
+\item \textbf{Penyiapan sumber dan data uji.} Dokumen yang dipilih dicatat identitas dan edisinya, kemudian disiapkan sebagai basis pengetahuan. Data uji disusun berupa pertanyaan, jawaban rujukan, dan lokasi bukti pendukung dalam dokumen. Contoh yang digunakan untuk perbaikan sistem perlu dibedakan dari set evaluasi akhir. Perubahan set evaluasi dan penggunaan ulang pertanyaan selama pengembangan dicatat agar batas penafsiran hasil tetap jelas.
+\item \textbf{Pembangunan perangkat lunak.} Pada \emph{planning}, kebutuhan dan kriteria penerimaan diturunkan dari tugas penelusuran dokumen dan skenario yang telah dirumuskan. Pada \emph{design}, kebutuhan diterjemahkan menjadi rancangan penyiapan dokumen, pencarian bukti, pengelolaan konteks percakapan, dan penyajian sitasi. Rancangan diwujudkan melalui \emph{coding}, kemudian diperiksa melalui \emph{testing}. Temuan pengujian menjadi masukan untuk memperbaiki kebutuhan, rancangan, atau implementasi pada siklus berikutnya \cite[hlm. 73–77]{ref-9}.
+\item \textbf{Pengujian dan evaluasi.} Pengujian fungsional memeriksa keluaran sistem terhadap hasil yang diharapkan pada setiap skenario. Evaluasi kualitas memisahkan penilaian konteks dari jawaban sebagaimana pendekatan RAGAS \cite{ref-10}. Aspek yang dinilai mencakup kecukupan konteks untuk mendukung jawaban rujukan, dukungan konteks terhadap klaim jawaban sistem, serta kesesuaian dan cakupan jawaban terhadap rujukan. Pemeriksaan sitasi menelaah kecocokan identitas sumber, lokasi bukti, dan dukungan petikan terhadap klaim terkait. Skenario pertanyaan lanjutan dan bukti yang tidak memadai dinilai tersendiri. Konfigurasi sistem, versi sumber dan data uji, serta keluaran per pertanyaan dicatat.
+\item \textbf{Kesimpulan dan saran.} Hasil pengujian dianalisis untuk menjawab rumusan masalah dan menelaah ketercapaian sasaran. Kesimpulan menyebutkan cakupan dokumen, kondisi uji, dan keterbatasan yang memengaruhi hasil. Saran disusun berdasarkan kegagalan atau kemampuan yang belum tercakup dalam pengujian.
+\end{enumerate}
 
 \section{Sistematika Penulisan}
-Sistematika penulisan memberikan panduan mengenai struktur dari keseluruhan laporan proyek ini, sehingga memudahkan pembaca dalam memahami alur isi laporan dari setiap bab. Bagian ini menjelaskan isi dari setiap bab secara singkat, mulai dari latar belakang hingga kesimpulan dan rekomendasi. Misalnya, BAB I membahas pendahuluan dan dasar pengembangan proyek, BAB II menguraikan tinjauan pustaka dan landasan teori, dan seterusnya. Dengan memberikan sistematika penulisan, pembaca dapat memahami bagaimana laporan ini disusun secara keseluruhan dan bagaimana setiap bab saling berkaitan dalam mencapai tujuan akhir proyek.
+Kerangka laporan akhir direncanakan dalam enam bab. Urutannya menghubungkan perumusan masalah, landasan teori, rancangan penelitian, pembangunan sistem, dan penarikan kesimpulan berdasarkan pengujian.
+
+\begin{enumerate}
+\item \textbf{Bab I — Pendahuluan.} Menjelaskan latar belakang, identifikasi masalah, tujuan, lingkup, metodologi penyelesaian, dan sistematika penulisan.
+\item \textbf{Bab II — Landasan Teori dan Penelitian Terdahulu.} Membahas konsep LLM, RAG, pengolahan dokumen, \emph{retrieval}, evaluasi jawaban, teknologi pendukung sistem, serta penelitian yang relevan dengan \emph{chatbot} berbasis dokumen.
+\item \textbf{Bab III — Skema Penelitian.} Menguraikan tahapan penelitian, analisis sebab-akibat, serta hubungan antara masalah dan solusi yang diusulkan.
+\item \textbf{Bab IV — Analisis dan Perancangan.} Menjabarkan kebutuhan fungsional dan nonfungsional, aktor, pemodelan interaksi sistem, serta rancangan pengolahan dokumen, alur tanya jawab, dan pengujian.
+\item \textbf{Bab V — Implementasi dan Pengujian.} Membahas penerapan rancangan pada PASsistant, verifikasi fungsi, dan evaluasi kualitas konteks serta jawaban.
+\item \textbf{Bab VI — Kesimpulan dan Saran.} Memuat kesimpulan yang menjawab rumusan masalah dan saran pengembangan berdasarkan keterbatasan penelitian.
+\end{enumerate}

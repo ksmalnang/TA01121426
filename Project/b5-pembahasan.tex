@@ -1,0 +1,45 @@
+\section{Pembahasan Hasil dan Keterbatasan}\label{sec:b5-pembahasan}
+
+Pembahasan menghubungkan hasil pengujian dengan tiga sasaran tugas akhir: keterlacakan sumber, alur tanya jawab berbasis bukti, serta evaluasi kualitas konteks, jawaban, dan sitasi. Bagian yang telah mempunyai bukti mengacu pada Subbab~\ref{sec:b5-pengujian} dan Lampiran~\ref{app:pengujian}. Seluruh kesimpulan mengenai hasil RAG dan perbandingan konfigurasi masih memerlukan pengisian data pada Subbab~\ref{sec:b5-evaluasi}.
+
+\subsection{Ketercapaian Tujuan dan Kebutuhan Sistem}\label{sec:b5-ketercapaian}
+
+Pengujian lokal menghasilkan 282 kasus lulus yang terdiri atas 200 \emph{unit test} dan 82 \emph{API test}. Hasil ini mendukung kesesuaian perilaku komponen dan kontrak layanan pada kondisi yang diperiksa. Cakupannya meliputi pengelolaan dokumen, permintaan percakapan teks, sesi, penyusunan sitasi, keluaran bertahap, pembatalan, serta kontrol masukan. Hubungan setiap bukti dengan kebutuhan diperlihatkan pada matriks Lampiran~\ref{app:uji-fungsional} dan~\ref{app:uji-nonfungsional}.
+
+Sasaran keterlacakan sumber telah diwujudkan melalui identitas dokumen dan potongan, rentang teks, serta metadata lokasi. Namun, temuan N-01b menunjukkan bahwa konvensi halaman pada pengindeks dan pembentuk sitasi belum selaras. Keterlacakan dari hasil pengindeksan sampai tampilan sitasi memerlukan koreksi dan pengujian gabungan. Dengan demikian, keberadaan metadata belum cukup untuk menyatakan seluruh lokasi sumber telah tepat.
+
+Pada sasaran alur tanya jawab, pengujian komponen dan API memberikan bukti untuk logika yang dijalankan dengan dependensi terkendali. Kemampuan memilih bukti yang sesuai dan mempertahankan rincian ketentuan dalam jawaban perlu ditelaah melalui hasil Subbab~\ref{sec:b5-hasil-retrieval} sampai~\ref{sec:b5-skenario-khusus}. Kasus yang masih berstatus B atau P pada lampiran tetap memerlukan bukti pelengkap atau perbaikan sebelum kebutuhan terkait dinyatakan terpenuhi.
+
+\noindent\textbf{[ISI: simpulkan ketercapaian ketiga sasaran setelah hasil RAG tersedia. Cantumkan hasil yang mendukung, kebutuhan yang belum terpenuhi, dan cakupan dokumen serta skenario tempat kesimpulan berlaku.]}
+
+\subsection{Perbandingan Konfigurasi dan Strategi Pencarian}\label{sec:b5-perbandingan}
+
+Perbandingan konfigurasi bertujuan menjelaskan perubahan cakupan bukti dan mutu jawaban pada kondisi yang dapat diperiksa. Identitas kondisi acuan adalah \textbf{[ISI: ID konfigurasi acuan]}, sedangkan kondisi pembanding adalah \textbf{[ISI: ID konfigurasi pembanding]}. Variabel yang dibedakan perlu dinyatakan sebagai \textbf{[ISI: variabel yang diubah dan kondisi yang dipertahankan]}. Riwayat pemilihan parameter juga perlu menunjukkan apakah perubahan diputuskan menggunakan data pengembangan atau setelah melihat data evaluasi.
+
+Ukuran potongan memengaruhi pembagian teks dan anggaran konteks, sedangkan pilihan strategi menentukan pembentukan serta pemeringkatan kandidat. Karena itu, perubahan strategi perlu dibaca bersama nilai $k$, jumlah variasi kueri, panjang konteks, dan penambahan potongan tetangga. Peningkatan cakupan setelah konteks diperpanjang memerlukan penjelasan tentang perubahan sumber daya tersebut. Untuk perluasan graf, konsistensi salinan sumber dengan indeks juga menjadi bagian kondisi perbandingan.
+
+Perbandingan utama menggunakan pertanyaan yang sama dan pasangan hasil yang sama-sama dapat dinilai. Perbedaan jumlah keluaran yang berhasil dinilai tetap dilaporkan; selisih rerata dari penyebut berbeda tidak langsung ditafsirkan sebagai perbaikan pada pertanyaan yang sama. Jika konfigurasi mengubah beberapa komponen sekaligus, hasilnya berlaku untuk kombinasi perubahan tersebut dan belum mengisolasi kontribusi masing-masing komponen.
+
+\noindent\textbf{[ISI: sajikan hasil berpasangan, jumlah kasus yang membaik, menurun, dan tetap, serta perubahan panjang konteks. Nyatakan apakah bukti mendukung pemilihan konfigurasi tertentu atau masih belum cukup untuk menentukan pilihan.]}
+
+\subsection{Analisis Kesalahan}\label{sec:b5-kesalahan}
+
+Analisis kesalahan mengikuti jejak sumber sampai keluaran untuk menentukan bagian yang perlu diperbaiki. Pada ekstraksi, pemeriksaan menelaah apakah ketentuan pada dokumen asli terbaca dengan benar. Pada pencarian, pemeriksaan menelaah apakah bukti yang tersedia dalam indeks masuk ke konteks yang diterima generator. Pada pembentukan jawaban, pemeriksaan menelaah apakah bukti yang sudah tersedia digunakan dengan tepat dan mencakup aspek pertanyaan yang diwajibkan.
+
+Kesalahan sitasi perlu dibedakan dari kesalahan isi. Petikan yang mendukung klaim dapat ditampilkan dengan nomor halaman yang keliru, sedangkan rujukan dengan metadata yang lengkap dapat menyertai klaim yang tidak didukung. Temuan N-01b merupakan ketidaksesuaian integrasi yang telah dicatat pada pengujian perangkat lunak. Status perbaikannya perlu dilengkapi dengan \textbf{[ISI: revisi perbaikan dan bukti pengujian ulang alur halaman]} sebelum hasil ketepatan lokasi pada evaluasi akhir disimpulkan.
+
+Untuk percakapan lanjutan, jejak pemeriksaan mencakup pertanyaan awal, rujukan pada giliran berikutnya, kueri pencarian, dan bukti yang diambil. Jika semester atau topik sudah keliru saat pertanyaan ditafsirkan, jawaban dapat konsisten dengan petikan yang diterima tetapi tidak menjawab maksud pengguna. Pemeriksaan riwayat dan keluaran per giliran membantu membedakan keadaan tersebut dari kegagalan menemukan dokumen.
+
+Satu kasus dapat menunjukkan beberapa gejala, sehingga aturan penghitungan perlu dinyatakan. Jika hasil dikelompokkan berdasarkan penyebab utama, jumlah kasus mengikuti satu penyebab per kasus; jika memakai beberapa label, jumlah label dapat melampaui jumlah kasus. Bukti yang belum cukup untuk menetapkan penyebab perlu diberi status belum diketahui.
+
+\noindent\textbf{[ISI: lengkapi jumlah dan pola kesalahan dari keluaran aktual, ID kasus, petikan sumber, keluaran sistem, serta alasan penetapan penyebab. Pisahkan temuan yang teramati dari dugaan yang masih memerlukan pemeriksaan.]}
+
+\subsection{Keterbatasan dan Batas Generalisasi}\label{sec:b5-batas-generalisasi}
+
+Keterbatasan pertama berkaitan dengan sumber pengetahuan. Jawaban hanya dapat diperiksa terhadap isi dan edisi dokumen yang dipakai. Dokumen yang belum terindeks, ketentuan yang sudah berubah, atau hasil OCR yang keliru dapat membatasi bukti yang tersedia. Kesesuaian jawaban dengan korpus evaluasi belum menunjukkan bahwa sistem mempunyai ketentuan akademik paling mutakhir di luar inventaris tersebut.
+
+Keterbatasan kedua berkaitan dengan data dan penilaian. Komposisi pertanyaan, kelengkapan jawaban rujukan, dan keberhasilan memverifikasi rentang bukti menentukan bagian yang dapat dinilai. Penilaian berbasis LLM juga memerlukan pemeriksaan keputusan pada contoh yang relevan. Sampai data pada Subbab~\ref{sec:b5-evaluasi} dilengkapi, belum tersedia dasar pada naskah ini untuk menyatakan besarnya kualitas RAG atau keunggulan suatu konfigurasi.
+
+Keterbatasan ketiga berkaitan dengan cakupan verifikasi perangkat lunak. Pengujian lokal yang terdokumentasi belum mencakup seluruh integrasi penyedia nyata dan seluruh kondisi penerimaan. Penyimpanan sesi serta pembatasan permintaan dalam memori proses membatasi penafsiran untuk penerapan dengan beberapa proses. Kontrol akses pengelolaan dokumen belum mencakup otorisasi berbasis peran secara menyeluruh, sedangkan perluasan graf memerlukan konsistensi salinan sumber setelah pembaruan indeks. Batas tersebut perlu dipertimbangkan ketika hasil prototipe dibahas untuk penerapan yang lebih luas.
+
+Layanan dibatasi pada informasi dari dokumen akademik publik dan percakapan teks. Sistem tidak menyediakan akses rekam pribadi atau kewenangan menetapkan keputusan akademik. Kesimpulan penelitian juga tidak mencakup perubahan kepuasan mahasiswa, beban kerja petugas, atau mutu pelayanan organisasi karena aspek tersebut berada di luar objek evaluasi yang ditetapkan. Generalisasi hasil akhirnya dibatasi pada \textbf{[ISI: korpus, kategori pertanyaan, konfigurasi, serta kondisi pengujian yang telah memperoleh bukti]}.

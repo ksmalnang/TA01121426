@@ -1,0 +1,144 @@
+{
+  "22": {
+    "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/",
+    "dates": [],
+    "source_links": [
+      "https://github.com/vibrantlabsai/ragas/blob/master/docs/concepts/metrics/available_metrics/context_recall.md"
+    ],
+    "last_modified": "Sat, 14 Nov 2026 03:07:37 GMT"
+  },
+  "23": {
+    "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/",
+    "dates": [],
+    "source_links": [
+      "https://github.com/vibrantlabsai/ragas/blob/master/docs/concepts/metrics/available_metrics/faithfulness.md"
+    ],
+    "last_modified": "Sat, 14 Nov 2026 03:07:37 GMT"
+  },
+  "24": {
+    "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/factual_correctness/",
+    "dates": [],
+    "source_links": [
+      "https://github.com/vibrantlabsai/ragas/blob/master/docs/concepts/metrics/available_metrics/factual_correctness.md"
+    ],
+    "last_modified": "Sat, 14 Nov 2026 03:07:37 GMT"
+  },
+  "25": {
+    "url": "https://docs.python.org/3.12/tutorial/",
+    "dates": [
+      "      Last updated on Oct 26, 2026 (15:00 UTC)."
+    ],
+    "source_links": [
+      "https://github.com/python/cpython/blob/main/Doc/tutorial/index.rst"
+    ],
+    "last_modified": "Mon, 26 Oct 2026 15:01:55 GMT"
+  },
+  "26": {
+    "url": "https://docs.astral.sh/uv/concepts/projects/layout/",
+    "dates": [
+      "      \"datePublished\": \"2026-07-21 18:24:27Z\",",
+      "      \"dateModified\": \"2026-07-21 18:24:27Z\","
+    ],
+    "source_links": [],
+    "last_modified": null
+  },
+  "27": {
+    "url": "https://fastapi.tiangolo.com/features/",
+    "dates": [],
+    "source_links": [],
+    "last_modified": null
+  },
+  "29": {
+    "url": "https://pydantic.dev/docs/validation/latest/concepts/models/",
+    "dates": [],
+    "source_links": [],
+    "last_modified": null
+  },
+  "30": {
+    "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+    "dates": [
+      "n framework and runtime for long-running, stateful agents\",\"dateModified\":\"2026-11-16T17:50:30.087Z\",\"isPartOf\":{\"@id\":\"https://docs.langchain.com#website\"}},{\"@type\":[\"Art",
+      "docs.langchain.com/oss/python/langgraph/overview#webpage\"},\"dateModified\":\"2026-11-16T17:50:30.087Z\",\"keywords\":\"LangGraph, what is LangGraph, orchestration\",\"publisher\":{\"",
+      "framework and runtime for long-running, stateful agents\\\",\\\"dateModified\\\":\\\"2026-11-16T17:50:30.087Z\\\",\\\"isPartOf\\\":{\\\"@id\\\":\\\"https://docs.langchain.com#website\\\"}},{\\\"@t",
+      "cs.langchain.com/oss/python/langgraph/overview#webpage\\\"},\\\"dateModified\\\":\\\"2026-11-16T17:50:30.087Z\\\",\\\"keywords\\\":\\\"LangGraph, what is LangGraph, orchestration\\\",\\\"publi"
+    ],
+    "source_links": [
+      "https://github.com/langchain-ai/docs/edit/main/src/oss/langgraph/overview.mdx",
+      "https://github.com/langchain-ai/docs/edit/main/src/oss/langgraph/overview.mdx`,children:`Edit",
+      "https://github.com/langchain-ai/managed-deepagents/blob/main/CHANGELOG.md",
+      "https://github.com/pacocoursey/next-themes/blob/a7eeabc39cfb37d74ea3d82eac674d0e1851b1cb/next-themes/src/index.tsx#L234-L253"
+    ],
+    "last_modified": "Sat, 28 Nov 2026 20:27:16 GMT"
+  },
+  "34": {
+    "url": "https://qdrant.tech/documentation/manage-data/points/",
+    "dates": [
+      "rganization\",\"name\":\"Qdrant\",\"url\":\"https://qdrant.tech/\"},\"dateModified\":\"0001-01-01 00:00:00 +0000 UTC\",\"datePublished\":\"0001-01-01 00:00:00 +0000 UTC\",\"description\":\"Man"
+    ],
+    "source_links": [
+      "https://github.com/qdrant/landing_page/tree/master/qdrant-landing/content/documentation/manage-data/points.md"
+    ],
+    "last_modified": null
+  },
+  "36": {
+    "url": "https://redis.io/docs/latest/develop/get-started/",
+    "dates": [
+      "  <meta itemprop=\"dateModified\" content=\"2026-09-11T15:36:02+01:00\">"
+    ],
+    "source_links": [
+      "https://github.com/redis/docs/edit/main/content/develop/get-started/_index.md"
+    ],
+    "last_modified": "Tue, 24 Nov 2026 16:25:11 GMT"
+  },
+  "38": {
+    "url": "https://docs.typesafe.ai/introduction",
+    "dates": [
+      "tions; get structured answers your code can use directly.\",\"dateModified\":\"2026-11-12T22:44:42.039Z\",\"isPartOf\":{\"@id\":\"https://docs.typesafe.ai#website\"},\"breadcrumb\":{\"@i",
+      "e\":{\"@id\":\"https://docs.typesafe.ai/introduction#webpage\"},\"dateModified\":\"2026-11-12T22:44:42.039Z\",\"publisher\":{\"@id\":\"https://docs.typesafe.ai/#organization\"},\"isPartOf\"",
+      "ons; get structured answers your code can use directly.\\\",\\\"dateModified\\\":\\\"2026-11-12T22:44:42.039Z\\\",\\\"isPartOf\\\":{\\\"@id\\\":\\\"https://docs.typesafe.ai#website\\\"},\\\"breadc",
+      "\"@id\\\":\\\"https://docs.typesafe.ai/introduction#webpage\\\"},\\\"dateModified\\\":\\\"2026-11-12T22:44:42.039Z\\\",\\\"publisher\\\":{\\\"@id\\\":\\\"https://docs.typesafe.ai/#organization\\\"},\\"
+    ],
+    "source_links": [
+      "https://github.com/pacocoursey/next-themes/blob/a7eeabc39cfb37d74ea3d82eac674d0e1851b1cb/next-themes/src/index.tsx#L234-L253"
+    ],
+    "last_modified": "Sun, 29 Nov 2026 00:36:10 GMT"
+  },
+  "39": {
+    "url": "https://docs.typesafe.ai/primitives/choice",
+    "dates": [
+      "ed option, a probability for each option, and confidence.\",\"dateModified\":\"2026-11-23T19:00:29.586Z\",\"isPartOf\":{\"@id\":\"https://docs.typesafe.ai#website\"},\"breadcrumb\":{\"@i",
+      "@id\":\"https://docs.typesafe.ai/primitives/choice#webpage\"},\"dateModified\":\"2026-11-23T19:00:29.586Z\",\"publisher\":{\"@id\":\"https://docs.typesafe.ai/#organization\"},\"isPartOf\"",
+      " option, a probability for each option, and confidence.\\\",\\\"dateModified\\\":\\\"2026-11-23T19:00:29.586Z\\\",\\\"isPartOf\\\":{\\\"@id\\\":\\\"https://docs.typesafe.ai#website\\\"},\\\"breadc",
+      "\":\\\"https://docs.typesafe.ai/primitives/choice#webpage\\\"},\\\"dateModified\\\":\\\"2026-11-23T19:00:29.586Z\\\",\\\"publisher\\\":{\\\"@id\\\":\\\"https://docs.typesafe.ai/#organization\\\"},\\"
+    ],
+    "source_links": [
+      "https://github.com/pacocoursey/next-themes/blob/a7eeabc39cfb37d74ea3d82eac674d0e1851b1cb/next-themes/src/index.tsx#L234-L253"
+    ],
+    "last_modified": "Sun, 29 Nov 2026 13:59:31 GMT"
+  },
+  "40": {
+    "url": "https://docs.typesafe.ai/primitives/noul",
+    "dates": [
+      "estion and return the probability that the answer is yes.\",\"dateModified\":\"2026-11-23T19:02:07.921Z\",\"isPartOf\":{\"@id\":\"https://docs.typesafe.ai#website\"},\"breadcrumb\":{\"@i",
+      "{\"@id\":\"https://docs.typesafe.ai/primitives/noul#webpage\"},\"dateModified\":\"2026-11-23T19:02:07.921Z\",\"publisher\":{\"@id\":\"https://docs.typesafe.ai/#organization\"},\"isPartOf\"",
+      "tion and return the probability that the answer is yes.\\\",\\\"dateModified\\\":\\\"2026-11-23T19:02:07.921Z\\\",\\\"isPartOf\\\":{\\\"@id\\\":\\\"https://docs.typesafe.ai#website\\\"},\\\"breadc",
+      "d\\\":\\\"https://docs.typesafe.ai/primitives/noul#webpage\\\"},\\\"dateModified\\\":\\\"2026-11-23T19:02:07.921Z\\\",\\\"publisher\\\":{\\\"@id\\\":\\\"https://docs.typesafe.ai/#organization\\\"},\\"
+    ],
+    "source_links": [
+      "https://github.com/pacocoursey/next-themes/blob/a7eeabc39cfb37d74ea3d82eac674d0e1851b1cb/next-themes/src/index.tsx#L234-L253"
+    ],
+    "last_modified": "Sun, 29 Nov 2026 14:05:52 GMT"
+  },
+  "41": {
+    "url": "https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/",
+    "dates": [],
+    "source_links": [],
+    "last_modified": "Mon, 02 Nov 2026 13:18:02 GMT"
+  },
+  "43": {
+    "url": "https://docs.pytest.org/en/stable/getting-started.html",
+    "dates": [],
+    "source_links": [],
+    "last_modified": "Tue, 27 Oct 2026 21:36:00 GMT"
+  }
+}

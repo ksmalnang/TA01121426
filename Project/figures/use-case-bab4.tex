@@ -1,0 +1,31 @@
+\begin{tikzpicture}
+  \tikzumlset{
+    font=\fontsize{9.5}{11.5}\selectfont\bfseries,
+    draw=black!75,
+    text=black,
+    fill system=blue!5,
+    fill usecase=white
+  }
+  \tikzset{
+    tikzuml usecase style/.append style={line width=.65pt, inner xsep=8pt, inner ysep=5pt},
+    tikzuml association style/.append style={line width=.65pt}
+  }
+
+  \begin{umlsystem}[x=6.0, y=0]{PASsistant}
+    \umlusecase[name=uc1, x=0, y=0, width=4.8cm]{UC-01\\\normalfont Mengajukan pertanyaan akademik}
+    \umlusecase[name=uc2, x=0, y=-2.1, width=4.8cm]{UC-02\\\normalfont Melanjutkan percakapan}
+    \umlusecase[name=uc3, x=0, y=-4.2, width=4.8cm]{UC-03\\\normalfont Mengunggah dokumen}
+    \umlusecase[name=uc4, x=0, y=-6.3, width=4.8cm]{UC-04\\\normalfont Mengelola sumber}
+  \end{umlsystem}
+
+  \umlactor[x=0, y=-0.95, scale=0.9, below=0.52cm]{AK-01}
+  \node[font=\fontsize{9.5}{11.5}\selectfont, align=center, below=0.92cm] at (AK-01) {Mahasiswa};
+
+  \umlactor[x=0, y=-5.05, scale=0.9, below=0.52cm]{AK-02}
+  \node[font=\fontsize{9.5}{11.5}\selectfont, align=center, below=0.92cm] at (AK-02) {Pengelola basis\\pengetahuan};
+
+  \umlassoc{AK-01}{uc1}
+  \umlassoc{AK-01}{uc2}
+  \umlassoc{AK-02}{uc3}
+  \umlassoc{AK-02}{uc4}
+\end{tikzpicture}

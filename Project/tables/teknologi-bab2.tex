@@ -1,0 +1,33 @@
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\formaltablewidth}>{\raggedright\arraybackslash}p{0.27\formaltablewidth}>{\raggedright\arraybackslash}p{0.5\formaltablewidth}@{}}
+\caption{Teknologi pendukung berdasarkan fungsi.}\label{tab:b2-teknologi}\\
+\toprule
+\judulkolom{Kelompok Fungsi} & \judulkolom{Teknologi} & \judulkolom{Peran} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab:b2-teknologi}
+\toprule
+\judulkolom{Kelompok Fungsi} & \judulkolom{Teknologi} & \judulkolom{Peran} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Lingkungan pengembangan & Python dan uv & Bahasa implementasi serta pengelolaan dependensi dan lingkungan proyek \cite{ref-25,ref-26}. \\
+\formalrowsep
+Layanan dan validasi API & FastAPI, Uvicorn, dan Pydantic & Kontrak API, server ASGI, dan validasi struktur data, secara berurutan \cite{ref-27,ref-28,ref-29}. \\
+\formalrowsep
+Orkestrasi & LangGraph dan LangChain Core & Alur berbasis \emph{state} serta antarmuka dasar untuk pesan, model, dan komponen lain \cite{ref-30,ref-31}. \\
+\formalrowsep
+Penyimpanan dan pencarian & Qdrant dan FastEmbed BM25 & Penyimpanan vektor dan metadata serta pembentukan representasi leksikal untuk pencarian hibrida \cite{ref-34,ref-35}. \\
+\formalrowsep
+Penyimpanan sementara & Redis & \emph{Cache} untuk menggunakan kembali hasil pada permintaan yang sesuai \cite{ref-36}. \\
+\formalrowsep
+Keputusan alur & TypeSafe Jev & Keputusan terstruktur berdasarkan konteks dan pertanyaan bertipe tertentu \cite{ref-38}. \\
+\formalrowsep
+Relasi bukti & Neo4j & Penyimpanan relasi entitas untuk mendukung perluasan bukti secara opsional \cite{ref-41}. \\
+\formalrowsep
+Pengujian dan evaluasi & pytest dan RAGAS & Pemeriksaan perilaku perangkat lunak serta penilaian kualitas konteks dan jawaban \cite{ref-43,ref-10}. \\
+\end{longtable}
+\endgroup

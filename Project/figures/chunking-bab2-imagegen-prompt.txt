@@ -1,0 +1,51 @@
+Figure 2.2: chunking replacement
+Created: 2026-11-29
+Mode: built-in image_gen
+Asset: Project/figures/chunking-bab2-imagegen.png
+Original source retained: Project/figures/chunking-bab2.tex
+Style reference: Project/figures/rag-bab2-imagegen.png
+
+GENERATION PROMPT
+
+Use case: scientific-educational.
+Asset type: replacement Figure 2.2 in an Indonesian undergraduate thesis, explaining chunking, overlap, and source-page metadata.
+Input image 1: STYLE REFERENCE ONLY, the already approved pastel RAG Figure 2.1. Make a completely NEW diagram with the content below. Borrow its clean dark sans-serif, thin slate strokes, soft blue/mint/lavender fills and restrained rounded zone containers. Do not copy any RAG flow nodes or arrows from that reference.
+
+Create one publication-quality flat 2D diagram on opaque white, high-resolution landscape about 3200 x 2000 pixels, tightly composed with generous internal whitespace and no external title, figure number, caption, citation, or watermark. Legibility at a final printed width of 15cm matters most.
+
+Scientific content, exact:
+The source is document A, with a six-unit text sequence A B C D E F.
+Page 1 contains A, B, C ONLY.
+Page 2 contains D, E, F ONLY.
+The boundary between page 1 and page 2 is BETWEEN C and D.
+Chunk 1 is A B C D in that order.
+Chunk 2 is C D E F in that order.
+The overlap is the SAME two source units C and D, repeated in BOTH chunks.
+Both chunks include parts of both pages, so BOTH metadata labels must say "dokumen A, halaman 1-2".
+Units are schematic, not measurements.
+
+Layout: three horizontal rows sharing one fixed six-column A-F alignment across the canvas. Each cell has the same width and height.
+Top row: a broad very pale ice-blue source zone with the exact header "Teks sumber: dokumen A". Above its first three cells put "Halaman 1"; above the last three put "Halaman 2". Render six contiguous or evenly spaced straight-sided rectangular source cells: A with "pembuka" below, B with "ketentuan" below, C with "syarat" below, D with "pengecualian" below, E with "langkah" below, F with "penutup" below. Each letter is large and bold, each descriptor smaller but readable. Draw a slender gray dashed vertical page divider between C and D, confined to this source row and its page labels, never through text.
+Middle row: labeled "Chunk 1: A-D" and below it "dokumen A, halaman 1-2". Four data cells A B C D occupy columns 1,2,3,4 exactly, aligned with the top source cells; columns E,F remain empty, without ghost cells.
+Bottom row: labeled "Chunk 2: C-F" and below it "dokumen A, halaman 1-2". Four data cells C D E F occupy columns 3,4,5,6 exactly; columns A,B remain empty, without ghost cells. Leave enough vertical space for the metadata labels. The offset of the two rows makes the shared C-D overlap immediately obvious.
+Use the same pale lavender highlight for cells C AND D in ALL THREE rows. Every C and D cell also has a thin darker purple outline, giving a non-color cue. Other source cells are near-white; non-overlap chunk cells are soft mint. Use straight-sided rectangular cells for data, with softly rounded larger stage containers as needed.
+In the open space near the two chunk rows, put one small direct annotation exactly "Overlap: C-D", using a fine bracket across columns C-D to identify their repetition. Do not connect C to D with a flow arrow; they are adjacent text units, not a process.
+At the bottom put only these two compact explanatory lines:
+"Bagian C-D diulang sebagai overlap."
+"Batas chunk dapat melintasi batas halaman."
+Italicize foreign words Chunk/chunk and overlap using the same sans-serif family if possible; preserve all words and spelling exactly.
+
+Typography and finish: dark navy-slate #263445, Arial/Helvetica-like sans-serif, clean bold headers, consistent medium-weight labels, no serif labels and no mathematical variables. Tiny neutral document pictograms may accompany page headers but must never obscure content. No process arrows, invented numbers, extra units, ranking lists, robot illustrations, gradients, shadow effects or decorative filler. Enforce exact cell counts 6, 4, 4, exact source-page membership, and C-D repeated twice in the extracted chunks. The six-column horizontal alignment is essential.
+
+LAYOUT CORRECTION PROMPT
+
+Use case: precise-object-edit.
+Input image 1 is the EDIT TARGET: the complete pastel document chunking diagram.
+Make one layout correction: align the two chunk strips to the SAME six equal-width A-F columns as the source strip. The original source row at the top already defines these six columns; preserve that source row, its header, page labels, all text descriptors and C-D page boundary.
+Move the "Chunk 1: A-D" label and its "dokumen A, halaman 1-2" metadata ABOVE its strip inside the mint panel, so the label no longer occupies space to the left of the strip. Make the A B C D cells the SAME WIDTH as the source cells and align them directly below source A B C D. This strip must start at the source A left edge and end at the source D right edge. Leave the E-F columns blank, with no boxes.
+Move the "Chunk 2: C-F" label and its "dokumen A, halaman 1-2" metadata ABOVE its strip inside the second mint panel. Make its C D E F cells the SAME WIDTH as the source cells and align them directly below source C D E F. This strip must start at the source C left edge and end at the source F right edge. Leave the A-B columns blank, with no boxes.
+The repeated C and D cells must form two perfectly aligned VERTICAL columns through all three strips. Both C cells align vertically with source C; both D cells align vertically with source D. This alignment is the purpose of the edit. Keep the letters large, dark, centered and readable. Exactly 6 source cells, 4 cells in chunk 1, and 4 cells in chunk 2. No extra cells.
+Keep "Overlap: C-D" and its bracket in the space between the two chunk strips; the bracket spans precisely the common source-aligned C and D columns.
+Keep the same pale lavender highlight and purple outline for every C-D cell, mint for other chunk cells, pale blue source panel, flat style, icons, dark sans-serif typography and all existing Indonesian text VERBATIM. Preserve the two bottom sentences exactly: "Bagian C-D diulang sebagai overlap." and "Batas chunk dapat melintasi batas halaman."
+You may slightly increase panel heights or canvas height to fit labels ABOVE the strips, but keep compact landscape composition, clean margins and comfortable whitespace. No overlap of labels with cells. Do not add any flow arrows, new labels, or extra scientific content. The overlap remains C-D and BOTH chunks retain source pages 1-2. Opaque white background.
+

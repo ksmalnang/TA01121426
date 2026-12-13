@@ -3,37 +3,277 @@
 % Silahkan edit sesuai kebutuhan, baik menambah atau mengurangi \section, \subsection
 %==================================================================
 
-\chapter[HASIL DAN PEMBAHASAN]{\\ HASIL DAN PEMBAHASAN}
+\chapter{ANALISIS DAN PERANCANGAN}
+\input{figures/bab4-styles}
 
-\section{Hasil Implementasi Sistem}
-Bagian ini menyajikan hasil dari implementasi sistem, termasuk pengujian terhadap komponen individu dan keseluruhan sistem untuk memastikan bahwa sistem berfungsi sesuai dengan desain yang telah direncanakan. Setiap hasil pengujian yang diperoleh akan menjadi dasar dalam mengevaluasi performa akhir dari sistem.
+Bab ini menerjemahkan tujuan penelitian menjadi kebutuhan, model interaksi, arsitektur, struktur data, alur pengolahan dokumen, dan rancangan pengujian PASsistant.
 
-\subsection{Pengujian Komponen Individu}
-Pengujian komponen individu dilakukan untuk memastikan bahwa setiap bagian sistem berfungsi sesuai spesifikasi sebelum diintegrasikan ke dalam sistem utama. Bagian ini memuat hasil pengujian komponen seperti sensor, aktuator, dan modul komunikasi, serta evaluasi terhadap kinerjanya berdasarkan standar yang telah ditetapkan.
+\section{Analisis Kebutuhan Sistem}\label{sec-4.04}
 
-\subsection{Pengujian Keseluruhan Sistem}
-Setelah semua komponen individu dinyatakan berfungsi dengan baik, pengujian dilakukan pada sistem yang telah terintegrasi. Bagian ini menguraikan hasil pengujian untuk memastikan bahwa semua komponen bekerja secara sinergis dan sistem dapat memenuhi spesifikasi fungsional yang telah direncanakan.
+Rancangan berfokus pada hubungan antara pertanyaan, bukti dokumen, dan klaim dalam jawaban. Ketercapaian kebutuhan diperiksa melalui kasus uji dengan kondisi awal dan keluaran yang ditetapkan sebelum pengujian.
 
-\section{Analisis Kinerja Sistem}
-Analisis kinerja sistem dilakukan untuk mengevaluasi efektivitas dan efisiensi sistem dalam mencapai tujuan yang telah ditetapkan. Bagian ini berfokus pada pengukuran dan analisis terhadap parameter-parameter utama yang mencerminkan kualitas kinerja sistem.
+Analisis kebutuhan bertujuan menetapkan kemampuan layanan PASsistant dalam membantu mahasiswa memperoleh informasi akademik. Mahasiswa memerlukan tanya jawab dalam bahasa alami, jawaban beserta sumber yang dapat diperiksa, dan dukungan pertanyaan lanjutan. Pengelola memerlukan sarana untuk menyediakan serta memperbarui dokumen sumber.
 
-\subsection{Evaluasi Terhadap Spesifikasi Desain}
-Evaluasi dilakukan untuk menilai sejauh mana sistem yang dikembangkan memenuhi spesifikasi desain awal. Bagian ini menyajikan perbandingan antara hasil pengujian dengan spesifikasi teknis dan fungsional yang telah ditetapkan, serta mengidentifikasi bagian-bagian yang sesuai atau tidak sesuai.
+Pembahasan mencakup \hyperref[sec-4.04.01]{analisis aktor}, \hyperref[sec-4.04.02]{kebutuhan fungsional}, dan \hyperref[sec-4.04.03]{kebutuhan nonfungsional}. Kebutuhan fungsional menetapkan kemampuan beserta keluaran layanan, sedangkan kebutuhan nonfungsional menetapkan mutu dan kondisi operasionalnya. Ketiganya menjadi dasar pemodelan interaksi aktor dan perancangan sistem.
 
-\subsection{Analisis Parameter Kinerja Utama}
-Parameter kinerja utama, seperti kecepatan, akurasi, dan efisiensi, dianalisis untuk menilai performa sistem secara komprehensif. Bagian ini menyajikan hasil pengukuran terhadap parameter-parameter tersebut, membandingkannya dengan target yang diinginkan, dan memberikan interpretasi mengenai kinerja sistem.
+Layanan meliputi tanya jawab berbasis teks dari dokumen akademik publik, pertanyaan lanjutan, dan pengelolaan basis pengetahuan. Pengelola mengunggah dokumen melalui layanan penyiapan sumber yang terpisah dari percakapan. Keputusan akademik resmi dan akses terhadap rekam pribadi mahasiswa berada di luar lingkup penelitian.
 
-\subsection{Perbandingan dengan Sistem yang Sudah Ada}
-Untuk mengetahui keunggulan dan kekurangan sistem yang dikembangkan, dilakukan perbandingan kinerja dengan sistem serupa yang sudah ada atau hasil penelitian terdahulu. Bagian ini menganalisis perbedaan dalam hal performa, efisiensi, dan fungsi, serta memberikan penjelasan mengenai kelebihan dan kekurangan sistem yang diusulkan.
+\subsection{Analisis Aktor}\label{sec-4.04.01}
 
-\section{Kendala dan Solusi yang Ditemukan Selama Pengujian}
-Selama proses pengujian, berbagai kendala teknis dapat muncul yang berpengaruh terhadap hasil akhir sistem. Bagian ini mengidentifikasi kendala yang ditemukan, solusi yang diterapkan untuk mengatasinya, dan penyempurnaan sistem berdasarkan hasil evaluasi.
+Analisis aktor mengidentifikasi pihak yang berinteraksi dengan PASsistant berdasarkan tujuan dan tanggung jawabnya. Sistem melibatkan dua aktor, yaitu mahasiswa sebagai pengguna layanan informasi akademik dan pengelola basis pengetahuan sebagai penyedia dokumen sumber. Definisi masing-masing aktor disajikan pada Tabel~\ref{tab-4.3}.
 
-\subsection{Kendala Teknis dalam Pengujian}
-Bagian ini menguraikan kendala teknis yang muncul selama proses pengujian, seperti masalah pada komponen atau gangguan komunikasi antar perangkat. Dampak dari kendala ini terhadap kinerja sistem juga dibahas untuk memberikan gambaran tentang tantangan yang dihadapi.
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.14\formaltablewidth}>{\raggedright\arraybackslash}p{0.26\formaltablewidth}>{\raggedright\arraybackslash}p{0.6\formaltablewidth}@{}}
+\caption{Definisi aktor PASsistant.}\label{tab-4.3}\\
+\toprule
+\judulkolom{Kode} & \judulkolom{Aktor} & \judulkolom{Deskripsi} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab-4.3}
+\toprule
+\judulkolom{Kode} & \judulkolom{Aktor} & \judulkolom{Deskripsi} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\mbox{AK-01} & Mahasiswa & Menggunakan \emph{chatbot} untuk mengajukan pertanyaan akademik berbasis teks, melanjutkan percakapan, dan memeriksa sumber jawaban. \\
+\formalrowsep
+\mbox{AK-02} & Pengelola basis pengetahuan & Menyediakan dan mengelola dokumen akademik publik sebagai sumber jawaban melalui unggah dokumen, pemeriksaan status pengolahan, peninjauan daftar dokumen, pemrosesan ulang, dan penghapusan sumber. \\
+\end{longtable}
+\endgroup
 
-\subsection{Solusi Terhadap Kendala}
-Untuk mengatasi kendala yang ditemukan, solusi atau tindakan tertentu diterapkan. Bagian ini menjelaskan solusi yang diterapkan pada setiap kendala, seperti modifikasi komponen, pengaturan ulang perangkat, atau penyesuaian parameter.
+Pembagian peran tersebut menjadi dasar penentuan interaksi aktor dengan fungsi sistem pada Subbab~\ref{sec-4.05}.
 
-\subsection{Penyempurnaan Berdasarkan Hasil Pengujian}
-Berdasarkan hasil pengujian dan evaluasi kendala, penye
+\subsection{Kebutuhan Fungsional}\label{sec-4.04.02}
+
+Kebutuhan fungsional menjelaskan kemampuan yang harus disediakan PASsistant untuk menjalankan layanan tanya jawab dan pengelolaan sumber informasi. Kebutuhan dirumuskan dari tindakan mahasiswa dan pengelola basis pengetahuan beserta keluaran yang diharapkan. Tabel~\ref{tab-4.4} memuat enam kebutuhan fungsional yang menjadi dasar penyusunan skenario interaksi dan kriteria penerimaan sistem.
+
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.14\formaltablewidth}>{\raggedright\arraybackslash}p{0.43\formaltablewidth}>{\raggedright\arraybackslash}p{0.43\formaltablewidth}@{}}
+\caption{Kebutuhan fungsional PASsistant.}\label{tab-4.4}\\
+\toprule
+\judulkolom{Kode} & \judulkolom{Kebutuhan Fungsional} & \judulkolom{Keluaran yang Diharapkan} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab-4.4}
+\toprule
+\judulkolom{Kode} & \judulkolom{Kebutuhan Fungsional} & \judulkolom{Keluaran yang Diharapkan} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\mbox{KF-01} & Sistem harus memungkinkan pengelola mengunggah dokumen akademik publik untuk digunakan sebagai sumber jawaban. & Status tiap berkas dapat dilihat. Dokumen yang berhasil diproses tersedia untuk penelusuran. \\*[0.4em]
+\formalrowsep
+\mbox{KF-02} & Sistem harus menerima pertanyaan akademik dalam bahasa Indonesia dan menyusun jawaban berdasarkan dokumen yang relevan. & Jawaban mencakup aspek pertanyaan yang didukung dokumen dan menyertakan rujukan pada informasi pendukungnya. \\
+\formalrowsep
+\mbox{KF-03} & Sistem harus menangani pertanyaan lanjutan dengan mempertimbangkan konteks percakapan pada sesi yang sama. & Jawaban mempertahankan topik dan kondisi yang dirujuk, serta mengikuti topik baru ketika mahasiswa beralih pertanyaan. \\
+\formalrowsep
+\mbox{KF-04} & Sistem harus menjelaskan keterbatasan ketika dokumen tidak memuat informasi yang cukup untuk menjawab pertanyaan. & Aspek yang didukung sumber dibedakan dari aspek yang belum dapat dipastikan, disertai arahan untuk memperoleh konfirmasi lebih lanjut. \\
+\formalrowsep
+\mbox{KF-05} & Sistem harus menyajikan jawaban melalui kanal yang disediakan, termasuk keluaran bertahap dan pembatalan pada kanal yang mendukungnya. & Jawaban, rujukan sumber, dan status selesai, gagal, atau dibatalkan dapat disajikan sesuai kemampuan kanal. \\
+\formalrowsep
+\mbox{KF-06} & Sistem harus menyediakan pengelolaan basis pengetahuan melalui daftar dokumen, pemrosesan ulang, dan penghapusan sumber. & Pengelola dapat meninjau daftar serta status dokumen, memperbarui sumber yang dapat dicari, dan mengeluarkan dokumen yang dihapus dari hasil penelusuran. \\
+\end{longtable}
+\endgroup
+
+\begin{samepage}
+\subsection{Kebutuhan Nonfungsional}\label{sec-4.04.03}
+
+Kebutuhan nonfungsional menetapkan mutu dan kondisi operasional yang harus dipenuhi ketika fungsi PASsistant dijalankan. Kebutuhan ini mencakup keterlacakan sumber, keandalan layanan, keamanan dan privasi, serta keterulangan pengujian. Rumusan kebutuhan nonfungsional disajikan pada Tabel~\ref{tab-4.5}.
+
+\end{samepage}
+
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\formaltablewidth}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}>{\raggedright\arraybackslash}p{0.58\formaltablewidth}@{}}
+\caption{Kebutuhan nonfungsional PASsistant.}\label{tab-4.5}\\
+\toprule
+\judulkolom{Kode} & \judulkolom{Aspek Mutu} & \judulkolom{Kebutuhan Nonfungsional} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab-4.5}
+\toprule
+\judulkolom{Kode} & \judulkolom{Aspek Mutu} & \judulkolom{Kebutuhan Nonfungsional} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\mbox{KNF-01} & Keterlacakan sumber & Rujukan jawaban harus memuat identitas dokumen, bagian teks yang digunakan, dan halaman bila tersedia, sehingga mahasiswa dapat mencocokkan informasi dengan sumber asal. \\
+\formalrowsep
+\mbox{KNF-02} & Keandalan layanan & Kegagalan pengolahan dokumen harus disertai status yang menunjukkan dokumen atau halaman yang terdampak. Gangguan pada perluasan pencarian tidak boleh menghilangkan hasil pencarian awal yang masih dapat digunakan. \\
+\formalrowsep
+\mbox{KNF-03} & Keamanan dan privasi & Sistem harus memvalidasi masukan teks, memeriksa jenis dan ukuran berkas unggahan, serta membatasi jumlah permintaan. Masukan terlarang, akses tidak sah, dan permintaan di luar cakupan layanan harus ditolak atau diberi penjelasan. Pola data pribadi yang dikenali pada jawaban harus disamarkan. \\
+\formalrowsep
+\mbox{KNF-04} & Keterulangan pengujian & Pelaksanaan pengujian harus mencatat versi perangkat lunak dan data uji, dokumen sumber, konfigurasi indeks, model dan penyedia, serta parameter pencarian. Keluaran dicatat per pertanyaan agar pengujian dapat diulang dan dibandingkan pada kondisi yang diketahui. \\
+\end{longtable}
+\endgroup
+
+Ketentuan kanal dan konfigurasi yang menjadi acuan pengujian dijelaskan pada Subbab~\ref{sec:b4-kanal}, sedangkan aturan penilaian kebutuhan dijelaskan pada Subbab~\ref{sec:b4-penerimaan}.
+
+\section{Pemodelan Berbasis Skenario}\label{sec-4.05}
+
+Pemodelan berbasis skenario menggambarkan interaksi aktor dengan sistem untuk menjalankan kebutuhan fungsional pada Subbab~\ref{sec-4.04.02}. PASsistant memiliki empat \emph{use case}: mengajukan pertanyaan akademik, melanjutkan percakapan, mengunggah dokumen, dan mengelola sumber. Keluaran bertahap serta pembatalan menjadi subalur pada layanan percakapan. Setiap fungsi dijelaskan melalui tujuan aktor, masukan, alur interaksi, dan keluaran yang diharapkan.
+
+\hyperref[sec-4.05.01]{Diagram \emph{use case}} menunjukkan hubungan aktor dengan fungsi utama. \hyperref[sec-4.05.02]{Deskripsi \emph{use case}} mengaitkan setiap fungsi dengan kode kebutuhan. \hyperref[sec-4.05.03]{Skenario \emph{use case}} merinci prasyarat, alur utama, dan kondisi alternatif. \hyperref[sec-4.05.04]{\emph{Sequence diagram}} menunjukkan pertukaran pesan pada alur percakapan dan unggah.
+
+\subsection{Diagram \emph{Use Case}}\label{sec-4.05.01}
+
+Diagram \emph{use case} menggambarkan hubungan aktor dengan fungsi yang disediakan sistem. Mahasiswa mengakses layanan tanya jawab dan pertanyaan lanjutan, sedangkan pengelola menyiapkan serta memperbarui sumber yang dapat dicari. Hubungan kedua aktor dengan keempat fungsi tersebut ditunjukkan pada Gambar~\ref{fig-4.2}.
+
+\begin{figure}[htbp]
+\centering
+\singlespacing
+\input{figures/use-case-bab4}
+\caption{Diagram \emph{use case} PASsistant dan pembagian akses kedua aktor.}\label{fig-4.2}
+\end{figure}
+
+UC-02 bergantung pada sesi sebelumnya. UC-01 dan UC-02 memakai basis pengetahuan yang disiapkan melalui UC-03 serta diperbarui melalui UC-04. Pengguna dapat mengajukan pertanyaan atas dokumen yang sudah tersedia sebelum sesi dimulai.
+
+\subsection{Deskripsi \emph{Use Case}}\label{sec-4.05.02}
+
+Deskripsi \emph{use case} menjelaskan tujuan dan keluaran setiap fungsi pada diagram. Tabel~\ref{tab-4.6} mengaitkan keempat \emph{use case} dengan aktor dan kebutuhan fungsional yang dipenuhi. Kolom keluaran menyatakan hasil yang diharapkan dari sisi aktor.
+
+\clearpage
+\begin{table}[H]
+\centering
+\formaltablesetup{5}
+\caption{Deskripsi \emph{use case} PASsistant.}\label{tab-4.6}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.105\formaltablewidth}>{\raggedright\arraybackslash}p{0.115\formaltablewidth}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}>{\raggedright\arraybackslash}p{0.18\formaltablewidth}>{\raggedright\arraybackslash}p{0.35\formaltablewidth}@{}}
+\toprule
+\judulkolom{ID} & \judulkolom{Aktor} & \judulkolom{Tujuan} & \judulkolom{Kebutuhan Terkait} & \judulkolom{Keluaran} \\
+\midrule
+\mbox{UC-01} & \mbox{AK-01} & Menjawab pertanyaan akademik dari dokumen. & \mbox{KF-02}, \mbox{KF-04}, \mbox{KF-05} & Jawaban dan sitasi yang relevan atau penjelasan tentang bukti yang belum tersedia. \\
+\formalrowsep
+\mbox{UC-02} & \mbox{AK-01} & Melanjutkan pertanyaan yang merujuk ke percakapan sebelumnya. & \mbox{KF-02}, \mbox{KF-03}, \mbox{KF-04}, \mbox{KF-05} & Jawaban bersumber pada sesi yang sama atau permintaan klarifikasi. \\
+\formalrowsep
+\mbox{UC-03} & \mbox{AK-02} & Menambahkan dokumen publik ke basis pengetahuan. & \mbox{KF-01} & Status per berkas dan identitas sumber yang berhasil diindeks. \\
+\formalrowsep
+\mbox{UC-04} & \mbox{AK-02} & Meninjau dan memperbarui sumber. & \mbox{KF-06} & Daftar sumber, hasil pemrosesan ulang, serta konfirmasi penghapusan dari hasil pencarian. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Skenario \emph{Use Case}}\label{sec-4.05.03}
+
+Skenario \emph{use case} menjelaskan urutan tindakan aktor dan tanggapan sistem. Tabel~\ref{tab-4.7} hingga Tabel~\ref{tab:b4-uc04} memuat prasyarat, pemicu, alur utama, alur alternatif, dan kondisi akhir keempat fungsi. Alur utama berlaku ketika prasyarat terpenuhi, sedangkan alur alternatif menjelaskan penanganan kondisi yang menghambat proses.
+
+\begingroup
+\formaltablesetup{2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\formaltablewidth}>{\raggedright\arraybackslash}p{0.73\formaltablewidth}@{}}
+\caption{Skenario UC-01 mengajukan pertanyaan akademik.}\label{tab-4.7}\\
+\toprule
+\judulkolom{Elemen} & \judulkolom{UC-01 — Mengajukan Pertanyaan Akademik} \\
+\midrule
+\endfirsthead
+\judullanjutan{2}{tab-4.7}
+\toprule
+\judulkolom{Elemen} & \judulkolom{UC-01 — Mengajukan Pertanyaan Akademik} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Aktor dan prasyarat & \mbox{AK-01}. Layanan percakapan dan indeks tersedia. Ketersediaan bukti durasi dan biaya ditetapkan pada kondisi awal setiap kasus uji. \\
+\formalrowsep
+Pemicu & Pengguna menanyakan durasi dan biaya cuti akademik. \\
+\formalrowsep
+Alur utama & 1. Pengguna mengirim pertanyaan melalui kanal percakapan. 2. Sistem memvalidasi masukan dan menentukan kebutuhan pencarian. 3. Sistem mengambil bukti untuk durasi dan biaya cuti. 4. Sistem menampilkan jawaban beserta sitasi dan menyimpan konteks sesi. \\
+\formalrowsep
+Alur alternatif & Masukan tidak valid ditolak. Jika hanya bukti durasi yang ditemukan, keluaran yang diharapkan menyatakan bahwa biaya belum dapat dipastikan. Jika hasil \emph{retrieval} kosong, sistem memberikan respons keterbatasan. \\
+\formalrowsep
+Pascakondisi & Pengguna dapat melihat jawaban serta memeriksa sumber pada aspek yang didukung. \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\formaltablesetup{2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\formaltablewidth}>{\raggedright\arraybackslash}p{0.73\formaltablewidth}@{}}
+\caption{Skenario UC-02 mengajukan pertanyaan lanjutan.}\label{tab-4.8}\\
+\toprule
+\judulkolom{Elemen} & \judulkolom{UC-02 — Mengajukan Pertanyaan Lanjutan} \\
+\midrule
+\endfirsthead
+\judullanjutan{2}{tab-4.8}
+\toprule
+\judulkolom{Elemen} & \judulkolom{UC-02 — Mengajukan Pertanyaan Lanjutan} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Aktor dan prasyarat & \mbox{AK-01}. Giliran sebelumnya membahas kurikulum pada semester tertentu dan pengguna melanjutkan sesi yang sama. \\
+\formalrowsep
+Pemicu & Pengguna bertanya “kalau semester berikutnya?”. \\
+\formalrowsep
+Alur utama & 1. Pengguna mengirim pertanyaan lanjutan pada sesi yang sama. 2. Sistem mengambil konteks percakapan. 3. Sistem mengidentifikasi semester yang dirujuk dan menyusun kueri. 4. Sistem mencari bukti dan menampilkan jawaban sesuai semester tersebut. \\
+\formalrowsep
+Alur alternatif & Jika rujukan semester ambigu atau riwayat sesi tidak tersedia, sistem meminta konteks atau klarifikasi sebelum melanjutkan pencarian. Jika pertanyaan sudah jelas tetapi bukti tidak tersedia, sistem menjelaskan keterbatasan sumber. Jika pengguna beralih ke topik cuti secara lengkap, sistem mencari bukti berdasarkan topik baru. \\
+\formalrowsep
+Pascakondisi & Respons terhubung ke sesi yang sama dan mengacu pada bukti yang sesuai dengan pertanyaan terakhir. \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\formaltablesetup{2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\formaltablewidth}>{\raggedright\arraybackslash}p{0.73\formaltablewidth}@{}}
+\caption{Skenario UC-03 mengunggah dokumen publik.}\label{tab-4.9}\\
+\toprule
+\judulkolom{Elemen} & \judulkolom{UC-03 — Mengunggah Dokumen Publik} \\
+\midrule
+\endfirsthead
+\judullanjutan{2}{tab-4.9}
+\toprule
+\judulkolom{Elemen} & \judulkolom{UC-03 — Mengunggah Dokumen Publik} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Aktor dan prasyarat & \mbox{AK-02}. Dokumen layak dimasukkan ke basis pengetahuan dan layanan pengolahan dokumen tersedia. \\
+\formalrowsep
+Pemicu & Pengelola memilih satu atau beberapa berkas akademik. \\
+\formalrowsep
+Alur utama & 1. Pengelola mengirim berkas melalui fungsi unggah dokumen. 2. Sistem memeriksa jenis dan ukuran berkas. 3. Sistem mengekstrak isi, membentuk \emph{chunk}, serta menyimpan vektor dan metadata sumber. 4. Sistem menampilkan status tiap berkas dan memperbarui daftar dokumen yang berhasil diindeks. \\
+\formalrowsep
+Alur alternatif & Berkas dengan jenis yang tidak didukung atau ukuran melebihi batas ditolak dengan penjelasan. Jika satu berkas gagal diproses setelah validasi, kegagalan dilaporkan pada hasil berkas tersebut dan berkas lain tetap dapat diproses. \\
+\formalrowsep
+Pascakondisi & Dokumen yang berhasil diproses tersedia pada indeks beserta metadata sumber. \\
+\end{longtable}
+\endgroup
+
+\input{b4-skenario-tambahan}
+
+Pada kanal yang mendukung \emph{streaming}, UC-01 dan UC-02 menyampaikan keluaran selama pemrosesan berlangsung. Pengguna dapat membatalkan permintaan yang masih berjalan. Setelah pembatalan diterima, sistem menghentikan pengiriman keluaran berikutnya dan menetapkan status dibatalkan. Keluaran parsial tidak diperlakukan sebagai jawaban selesai. Apabila proses berakhir sebelum pembatalan diterima, status akhirnya tetap selesai atau gagal sesuai hasil proses. Pada kanal tanpa kemampuan tersebut, jawaban disampaikan setelah pemrosesan berakhir sesuai kontrak kanal pada Subbab~\ref{sec:b4-kanal}.
+
+Setiap alur dihubungkan dengan kasus uji dan aturan penilaian pada Subbab~\ref{sec:b4-penerimaan}. Hasil pelaksanaan pengujian dilaporkan pada bab implementasi dan pengujian.
+
+\subsection{\emph{Sequence Diagram}}\label{sec-4.05.04}
+
+\emph{Sequence diagram} menggambarkan urutan pertukaran pesan antara aktor dan komponen sistem. UC-01 dan UC-02 menggunakan jalur percakapan yang sama, dengan identitas sesi untuk menghubungkan pertanyaan lanjutan. UC-03 menggunakan jalur unggah yang memasukkan dokumen ke indeks bersama. Kedua alur tersebut ditunjukkan pada Gambar~\ref{fig-4.3} dan Gambar~\ref{fig-4.4}.
+
+\begin{figure}[H]
+\centering
+\singlespacing
+\input{figures/sequence-percakapan-bab4}
+\par\smallskip
+{\fontsize{9}{11}\selectfont Pencarian dan pengembalian respons diulangi untuk pertanyaan lanjutan.\par}
+\caption{\emph{Sequence diagram} tanya jawab akademik dan pertanyaan lanjutan.}\label{fig-4.3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\singlespacing
+\input{figures/sequence-pengindeksan-bab4}
+\par\smallskip
+{\fontsize{9}{11}\selectfont Penolakan validasi dan kegagalan pengolahan diperinci pada Gambar~\ref{fig:b4-pengolahan}.\par}
+\caption{\emph{Sequence diagram} alur utama pengindeksan dokumen akademik. Pemrosesan berkas valid diulang untuk setiap berkas.}\label{fig-4.4}
+\end{figure}
+
+Kedua diagram merangkum pertukaran pesan pada alur utama. Struktur data yang menghubungkan sumber dengan sitasi dijelaskan pada Subbab~\ref{sec:b4-data}. Rincian pengindeksan, penanganan kegagalan, dan pembaruan sumber dijelaskan pada Subbab~\ref{sec:b4-indeks}, sedangkan alur pencarian bukti dan \emph{answer generation} dijelaskan pada Subbab~\ref{sec:b4-alur}.
+
+\input{b4-rancangan}

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{10}{12}\selectfont]
+\node[b5/note,anchor=west] at (0,.95) {Posisi karakter pada teks OCR: $a<b<c<d$.};
+\draw[fill=black!3,draw=black!65] (0,0) rectangle (6.1,-.75);
+\draw[fill=blue!6,draw=black!65] (6.1,0) rectangle (12.2,-.75);
+\node at (3.05,-.37) {Halaman 1};
+\node at (9.15,-.37) {Halaman 2};
+\draw[dashed,black!60] (6.1,.15) -- (6.1,-2.65);
+\node[b5/note,anchor=south] at (6.1,.18) {batas halaman};
+
+\draw[fill=black!5,draw=black!65] (.4,-1.2) rectangle (5.2,-1.9);
+\draw[pattern=north east lines,pattern color=black!40,draw=none] (4,-1.2) rectangle (5.2,-1.9);
+\node at (2.2,-1.55) {\emph{Chunk} A: $[a,c)$};
+\draw[fill=blue!6,draw=black!65] (4,-2.05) rectangle (11.8,-2.75);
+\draw[pattern=north east lines,pattern color=black!40,draw=none] (4,-2.05) rectangle (5.2,-2.75);
+\node at (8.7,-2.4) {\emph{Chunk} B: $[b,d)$};
+\draw[black!45,densely dotted] (4,-.9) -- (4,-2.8);
+\draw[black!45,densely dotted] (5.2,-.9) -- (5.2,-2.8);
+\node[b5/label,anchor=west] (overlap) at (6.65,-1.55) {\emph{overlap}};
+\draw[b5/arrow] (overlap.west) -- (5.2,-1.55);
+
+\node[b5/box,text width=4.9cm,align=left] (metaA) at (2.75,-4.05) {\textbf{Metadata \emph{chunk} A}\\
+Dokumen: D; rentang: $[a,c)$\\
+Lokasi sumber: halaman \{1\}};
+\node[b5/accent,text width=4.9cm,align=left] (metaB) at (9.45,-4.05) {\textbf{Metadata \emph{chunk} B}\\
+Dokumen: D; rentang: $[b,d)$\\
+Lokasi sumber: halaman \{1, 2\}};
+\draw[b5/arrow] (2.75,-1.9) -- (metaA.north);
+\draw[b5/arrow] (9.45,-2.75) -- (metaB.north);
+\end{tikzpicture}

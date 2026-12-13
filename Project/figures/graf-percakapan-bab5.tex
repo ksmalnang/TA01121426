@@ -1,0 +1,19 @@
+\begin{tikzpicture}[node distance=10mm and 25mm]
+\node[b5/terminal,text width=2cm] (start) {Masuk};
+\node[b5/accent,text width=3cm,below=6mm of start] (router) {\texttt{router\_node}\\Klasifikasi \emph{intent}};
+\node[b5/box,text width=3cm,below=14mm of router] (retrieve) {\texttt{retrieve}\\\emph{Retrieval}};
+\node[b5/accent,text width=3.7cm,right=18mm of retrieve] (response) {\texttt{generate\_response}\\Penyusunan jawaban};
+\node[b5/box,text width=3.7cm,below=14mm of retrieve] (fallback) {\texttt{fallback\_response}\\Draf respons \emph{fallback}};
+\node[b5/box,text width=3.7cm,below=18mm of response] (error) {\texttt{handle\_error}\\Penanganan kesalahan};
+\node[b5/terminal,text width=2cm,below=15mm of fallback,xshift=29mm] (end) {END};
+
+\draw[b5/arrow] (start) -- (router);
+\draw[b5/arrow] (router) -- node[b5/label,left] {\texttt{query\_document}\\atau perlu \emph{retrieval}} (retrieve);
+\draw[b5/arrow] (router.east) -| node[b5/label,pos=.35,above] {lainnya} (response.north);
+\draw[b5/arrow] (retrieve) -- node[b5/label,above] {ada \emph{chunk}} (response);
+\draw[b5/arrow] (retrieve) -- node[b5/label,left] {kosong} (fallback);
+\draw[b5/arrow] (fallback.east) -- ++(8mm,0) |- (response.south west);
+\draw[b5/arrow] (response) -- node[b5/label,right,text width=2.5cm] {ada \emph{error} dan\\\texttt{retry\_count} $<3$} (error);
+\draw[b5/arrow] (error.south) |- (end.east);
+\draw[b5/arrow] (response.east) -- ++(13mm,0) |- node[b5/label,pos=.65,left] {lainnya} (end.east);
+\end{tikzpicture}

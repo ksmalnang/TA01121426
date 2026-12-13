@@ -1,0 +1,16 @@
+\begin{tikzpicture}[
+  node distance=6mm,
+  tahap/.style={draw, text width=7.2cm, minimum height=9mm, align=center, inner sep=4pt, font=\small},
+  alur/.style={->, >=stealth, line width=.7pt}
+]
+\node[tahap] (analisis) {Analisis dokumen dan studi literatur};
+\node[tahap, below=of analisis] (data) {Penyiapan sumber dan data uji};
+\node[tahap, below=of data] (bangun) {Pembangunan perangkat lunak\\\emph{Planning, design, coding, testing}};
+\node[tahap, below=of bangun] (evaluasi) {Pengujian fungsional dan evaluasi kualitas};
+\node[tahap, below=of evaluasi] (simpulan) {Kesimpulan dan saran};
+\draw[alur] (analisis) -- (data);
+\draw[alur] (data) -- (bangun);
+\draw[alur] (bangun) -- (evaluasi);
+\draw[alur] (evaluasi) -- (simpulan);
+\draw[alur] (evaluasi.east) -- ++(12mm,0) |- (bangun.east);
+\end{tikzpicture}

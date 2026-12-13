@@ -1,0 +1,24 @@
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\small,
+  objek/.style={draw, text width=3.1cm, minimum height=1cm, align=center, inner sep=4pt},
+  metrik/.style={align=center, text width=2.6cm, fill=white, inner sep=3pt},
+  alur/.style={->, >=stealth, line width=.7pt}
+]
+\node[font=\small\bfseries] at (5.5,1.1) {Penilaian berbasis klaim};
+\node[objek] (rujukan) at (1.7,0) {Klaim jawaban\\rujukan};
+\node[objek] (konteks) at (9.3,0) {Konteks hasil\\pencarian};
+\node[objek] (jawaban) at (5.5,-3.2) {Klaim jawaban\\sistem};
+\draw[alur] (rujukan.east) -- (konteks.west);
+\node[align=center,text width=4cm] at (5.5,.35) {\emph{Context Recall}};
+\draw[alur,<->] (rujukan.south) |- (jawaban.west);
+\node[metrik] at (.05,-1.75) {\emph{Factual Correctness}\\dua jawaban};
+\draw[alur] (jawaban.east) -| (konteks.south);
+\node[metrik] at (10.95,-1.75) {\emph{Faithfulness}\\jawaban terhadap konteks};
+
+\draw[dashed] (-1,-4.15) -- (12.1,-4.15);
+\node[font=\small\bfseries] at (5.5,-4.55) {Penilaian berbasis rentang bukti};
+\node[objek] (bukti) at (1.7,-5.65) {Rentang bukti\\rujukan};
+\node[objek] (potongan) at (9.3,-5.65) {$k$ potongan utama\\hasil pencarian};
+\draw[alur] (bukti.east) -- (potongan.west);
+\node[align=center,text width=4cm] at (5.5,-5.3) {\emph{Passage Recall}@$k$};
+\end{tikzpicture}

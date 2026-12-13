@@ -1,0 +1,42 @@
+Figure 4.2: sequence-percakapan-bab4
+Created: 2026-11-29
+Mode: built-in image_gen
+Asset: Project/figures/sequence-percakapan-bab4-imagegen.png
+Original source retained: Project/figures/sequence-percakapan-bab4.tex
+Manuscript label: fig-4.3
+Style reference: Project/figures/rag-bab2-imagegen.png
+Authority for participants, messages, edge directions and line styles: original TikZ syntax, read before generation.
+Footer note retained as live LaTeX: Pencarian dan pengembalian respons diulangi untuk pertanyaan lanjutan.
+
+GENERATION PROMPT
+
+Use case: scientific-educational. Create one publication-quality raster figure on opaque white, at native high resolution, with crisp flat 2D line art and very legible text at 15cm printed width. Input image 1 is STYLE REFERENCE ONLY: borrow its restrained scientific pastels, dark slate strokes, clean sans-serif and small flat functional icons. Its content must NOT be copied. Use pale ice-blue, mint and lavender accents, near-white fills, thin dark slate lines, no heavy black outlines, no shadows, no gradients, no 3D, no watermark, no external title or figure number. Use one Arial/Helvetica-like sans-serif family; participant/module headings bold, details regular. Preserve all quoted text VERBATIM, with no invented words, missing letters or extra explanatory content. Accuracy of relationships overrides decoration.
+Asset: Figure 4.2, a strict UML SEQUENCE DIAGRAM for academic questions and follow-up conversation. Compact nearly square landscape canvas about 3200 x 2800 pixels. Retain UML syntax; improve only the visual style.
+
+There are exactly FOUR participant columns, left to right:
+1 "Mahasiswa"
+2 "Klien"
+3 "PASsistant"
+4 "Qdrant".
+Put one rounded pale participant header card at the top of each column. Start a THIN GRAY DASHED VERTICAL LIFELINE under the CENTER of EACH header, extending through the entire diagram. Lifelines have NO arrowheads. Header icons may be tiny and functional only. Do not draw activation bars, actors inside the sequence body, extra participants or process boxes.
+
+TIME runs strictly TOP TO BOTTOM. Draw exactly NINE message arrows, one horizontal arrow per message row. All arrowheads land on the destination lifeline. Keep rows well spaced, labels immediately ABOVE their own arrows and confined to that message span.
+The first SIX messages, in this precise order:
+Row 1. Mahasiswa -> Klien, SOLID arrow pointing RIGHT. Exact label "Pertanyaan teks".
+Row 2. Klien -> PASsistant, SOLID arrow pointing RIGHT. Label on two lines: "POST /chat" then "Pesan dan identitas sesi". Set the HTTP method and path in monospace, with exact slash and lowercase chat.
+Row 3. PASsistant -> Qdrant, SOLID arrow pointing RIGHT. Exact label "Kueri pencarian".
+Row 4. Qdrant -> PASsistant, DASHED response arrow pointing LEFT. Exact label "Potongan dan metadata".
+Row 5. PASsistant -> Klien, DASHED response arrow pointing LEFT. Exact label "Jawaban, sitasi, sesi".
+Row 6. Klien -> Mahasiswa, DASHED response arrow pointing LEFT. Exact label "Tampilkan jawaban".
+
+BELOW row 6, draw ONE UML combined-fragment frame spanning ALL FOUR lifelines. It has a simple thin rectangular border with a tiny header tab at its top left. Header text exactly "opt" in monospace, followed by "pertanyaan lanjutan". A barely tinted cream fill is permitted. The fragment contains ONLY the next THREE messages:
+Row 7. Mahasiswa -> Klien, SOLID arrow pointing RIGHT. Exact label "Pesan lanjutan".
+Row 8. Klien -> PASsistant, SOLID arrow pointing RIGHT. Exact label "Pesan dan sesi yang sama".
+Row 9. PASsistant -> Qdrant, SOLID arrow pointing RIGHT. Exact label "Kueri sesuai konteks".
+The opt frame's bottom lies BELOW row 9. All three optional arrows must be inside the frame and still attach to the correct participant lifelines.
+
+CRITICAL: exactly 9 arrows total, 6 solid requests and 3 dashed responses. No double-headed arrows. Do not reverse the three LEFT-pointing responses. No return arrows inside the opt fragment, because the original source summarizes repetition with a separate note. Do not add a loop frame, numbered message prefixes, generated-answer LLM participant, validation call, citations panel, response-code bubble, streaming route or any invented message.
+Do NOT render any bottom explanatory note, caption or cross-reference; that original note will be preserved as live LaTeX below the image.
+
+Color is restrained: header cards pale blue/mint/lavender/teal. Keep sequence body mostly WHITE, lifelines gray dashed, all message arrows dark slate. Reserve saturation; no colorful arrow gradients. Separate dashed vertical lifelines from dashed horizontal responses by orientation, line weight and clear arrowheads. Every message text must remain readable and avoid any neighboring arrow or label.
+

@@ -1,9 +1,16 @@
 %% DILARANG EDIT BAGIAN INI
 \clearpage
+\setcounter{awalbagian}{\value{page}}
+\renewcommand{\thepage}{%
+  \romannumeral\numexpr\value{jumlahhalamanawal}+\nomorrelatif{awalbagian}\relax}
 \phantomsection
 \addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
 \renewcommand\bibname{DAFTAR PUSTAKA}
-\nocite{*}
+\begingroup
+\singlespacing
+\setlength{\bibsep}{\baselineskip}
+\interlinepenalty=10000
 \bibliography{a7-pustaka}
+\endgroup
 %\printbibliography
 %% DILARANG EDIT BAGIAN INI

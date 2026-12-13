@@ -1,0 +1,120 @@
+{
+  "compile_ok": true,
+  "pdf_pages": 114,
+  "front_matter_order": [
+    {
+      "title": "Sampul depan",
+      "pdf_page": 1
+    },
+    {
+      "title": "Lembar pengesahan",
+      "pdf_page": 2
+    },
+    {
+      "title": "Abstrak",
+      "pdf_page": 3
+    },
+    {
+      "title": "Abstract",
+      "pdf_page": 4
+    },
+    {
+      "title": "Kata pengantar",
+      "pdf_page": 5
+    },
+    {
+      "title": "Daftar isi",
+      "pdf_page": 6
+    },
+    {
+      "title": "Daftar istilah",
+      "pdf_page": 9
+    },
+    {
+      "title": "Daftar tabel",
+      "pdf_page": 12
+    },
+    {
+      "title": "Daftar gambar",
+      "pdf_page": 13
+    },
+    {
+      "title": "Daftar lampiran",
+      "pdf_page": 15
+    },
+    {
+      "title": "Daftar simbol",
+      "pdf_page": 16
+    }
+  ],
+  "single_cover": true,
+  "declaration_removed": true,
+  "glossary_entries": 46,
+  "symbol_entries": 18,
+  "approval_center_x_pt": 318.898,
+  "approval_lines": [
+    {
+      "text": "LEMBARPENGESAHAN",
+      "center_pt": 318.895
+    },
+    {
+      "text": "LAPORANTUGASAKHIR",
+      "center_pt": 318.893
+    },
+    {
+      "text": "TelahdisetujuidandisahkanLaporanTugasAkhir,dari:",
+      "center_pt": 318.915
+    },
+    {
+      "text": "Nama: MuhamadLanangAbidKusuma",
+      "center_pt": 318.903
+    },
+    {
+      "text": "Nrp. : 213040046",
+      "center_pt": 318.894
+    },
+    {
+      "text": "Denganjudul:",
+      "center_pt": 318.902
+    },
+    {
+      "text": "\u201cPenerapanRetrieval-AugmentedGenerationpadaLargeLanguageModeluntuk",
+      "center_pt": 318.918
+    },
+    {
+      "text": "PembangunanChatbotPelayananAkademikdiProgramStudiTeknikInformatika",
+      "center_pt": 318.92
+    },
+    {
+      "text": "UniversitasPasundan\u201d",
+      "center_pt": 318.9
+    }
+  ],
+  "appendix_listing": "Lampiran A, Rincian Pengujian Perangkat Lunak, A-1",
+  "bibliography_entries": 36,
+  "appendix_pages": [
+    "A-1",
+    "A-2",
+    "A-3",
+    "A-4",
+    "A-5",
+    "A-6",
+    "A-7",
+    "A-8",
+    "A-9",
+    "A-10",
+    "A-11",
+    "A-12",
+    "A-13"
+  ],
+  "list_headings_center_x_pt": {
+    "6": 311.811,
+    "9": 311.818,
+    "12": 311.818,
+    "13": 311.818,
+    "15": 311.811,
+    "16": 311.818
+  },
+  "export_path": "C:\\Users\\kusum\\.oleafly\\projects\\tidy-azure-heron\\Project\\laporan.pdf",
+  "final_compile_ok": true
+}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\small,
+  tahap/.style={draw, text width=2.8cm, minimum height=1cm, align=center, inner sep=4pt},
+  alur/.style={->, >=stealth, line width=.7pt}
+]
+\node[font=\small\bfseries] at (5.25,1.05) {Penyiapan dokumen};
+\node[tahap] (dokumen) at (0,0) {Dokumen\\akademik};
+\node[tahap] (ekstraksi) at (3.5,0) {Ekstraksi teks\\atau OCR};
+\node[tahap] (potongan) at (7,0) {\emph{Chunking} dan\\metadata sumber};
+\node[tahap] (indeks) at (10.5,0) {Indeks teks\\dan vektor};
+\draw[alur] (dokumen) -- (ekstraksi);
+\draw[alur] (ekstraksi) -- (potongan);
+\draw[alur] (potongan) -- (indeks);
+
+\node[font=\small\bfseries] at (5.25,-2.05) {Tanya jawab};
+\node[tahap] (pertanyaan) at (0,-3.1) {Pertanyaan\\pengguna};
+\node[tahap] (pencarian) at (3.5,-3.1) {Pencarian bukti\\\emph{retriever}};
+\node[tahap] (konteks) at (7,-3.1) {Konteks terpilih\\dan metadata};
+\node[tahap] (generasi) at (10.5,-3.1) {Penyusunan\\jawaban oleh LLM};
+\node[tahap] (jawaban) at (10.5,-5) {Jawaban dan\\sumber pendukung};
+\draw[alur] (indeks.south) -- ++(0,-.7) -| (pencarian.north);
+\draw[alur] (pertanyaan) -- (pencarian);
+\draw[alur] (pencarian) -- (konteks);
+\draw[alur] (konteks) -- (generasi);
+\draw[alur] (generasi) -- (jawaban);
+\end{tikzpicture}

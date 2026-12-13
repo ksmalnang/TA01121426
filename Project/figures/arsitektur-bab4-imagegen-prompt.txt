@@ -1,0 +1,94 @@
+Figure 4.4: PASsistant system architecture replacement
+Created: 2026-11-29
+Mode: built-in image_gen
+Asset: Project/figures/arsitektur-bab4-imagegen.png
+Original source retained: Project/figures/arsitektur-bab4.tex
+Manuscript label: fig:b4-arsitektur
+Style reference: Project/figures/rag-bab2-imagegen.png
+
+GENERATION PROMPT
+
+Use case: scientific-educational.
+Asset type: replacement Figure 4.4 in an Indonesian undergraduate thesis: PASsistant system architecture.
+Input image 1: STYLE REFERENCE ONLY, the approved pastel Figure 2.1. Create a NEW architecture diagram with the exact content below, borrowing only its soft technical pastel palette, consistent thin dark-slate strokes, flat functional icons, rounded process cards and readable sans-serif labels. Do not reproduce that reference's RAG workflow content.
+
+Create one crisp publication-quality raster diagram on opaque white. Compact landscape or nearly square landscape composition about 3200 x 2800 pixels. The full diagram will be printed 15cm wide; prioritize readable labels, ample connector routing lanes and clear hierarchy. No overall title, figure number, caption, watermark, citations or legend text. No gradients, shadows, gloss or 3D perspective.
+
+Exactly EIGHT logical component nodes with these verbatim texts, using bold headings and regular details:
+A. "Kanal percakapan" / "dan unggah sumber"
+B. "Layanan aplikasi" / "FastAPI dan validasi"
+C. "Alur percakapan" / "LangGraph"
+D. "Pengolah sumber" / "OCR, embedding, indeks"
+E. "Layanan model" / "LLM, embedding, reranker"
+F. "Qdrant" / "teks, vektor, metadata"
+G. "Neo4j (opsional)" / "relasi bukti"
+H. "Redis" / "cache pencarian"
+The slash denotes a line break, not a printed character. Long details may wrap onto two lines, retaining the exact words. Italicize only the foreign terms embedding, reranker and cache if feasible in the same sans-serif font family. Spell FastAPI, LangGraph, Qdrant, Neo4j and Redis exactly with this capitalization.
+
+Scientific graph: exactly NINE relationships; distinguish every arrow's direction and line style:
+1. A -> B, SOLID one-way.
+2. B -> C, SOLID one-way.
+3. B -> D, SOLID one-way.
+4. C <-> E, SOLID two-way with arrowheads at BOTH component endpoints.
+5. C <-> H, SOLID two-way with arrowheads at BOTH endpoints.
+6. C <-> F, SOLID two-way with arrowheads at BOTH endpoints.
+7. D -> F, SOLID one-way into Qdrant.
+8. F -> G, DASHED one-way, arrowhead at Neo4j ONLY.
+9. C <-> G, DASHED two-way with arrowheads at BOTH endpoints.
+There are no other relationships. Source processing D is OUTSIDE the LangGraph conversation route C. Do not connect C directly to D. Do not connect E to D or E to F. Do not add bidirectionality to D->F or F->G.
+
+Suggested organization, to retain the original architecture's hierarchy:
+Top center: A, then B directly beneath it. B branches to C on the left and D on the right.
+Next row: E below C at left; F centered; G at right beneath D.
+Bottom row: H centered beneath F.
+Make the B->C and B->D branches visibly separate. Keep C<->E short and vertical. Connect C<->F via a clean diagonal or elbow into Qdrant's upper-left side; D->F into its upper-right side. F->G is a short dashed horizontal connection.
+Route C<->H through its own left-side elbow lane, avoiding node E. Route the OPTIONAL C<->G connection through a separate OUTER dashed corridor, going around the outside of the other components if necessary. It may wrap around below the Redis row and enter Neo4j from the bottom. Reserve adequate outer margin for this route. Keep it visually separate from the solid C<->Redis connector. These routes MUST NOT pass through any card, icon or label. No intersecting connectors that imply an unintended junction, and no ambiguous shared trunks. Arrowheads must land cleanly on correct node boundaries. Prefer neat right-angle elbows to long diagonals for complicated connections.
+
+Visual encoding:
+- A and B: pale ice-blue process cards, rounded corners.
+- C: pale mint process card, its own distinct module.
+- D: pale cream or peach process card, distinct from conversation.
+- E: pale lavender rounded process card.
+- F Qdrant and H Redis: very pale blue/teal data-store containers; compact cylinders are permitted only for these actual databases/caches.
+- G Neo4j: very pale lavender or neutral datastore card with a DASHED boundary to reinforce "(opsional)". If a cylinder is used, its whole outline should remain subtly dashed.
+Use white space and subtle pastel grouping rather than saturated backgrounds. Every logical component must be individually labeled; use only these eight labels, no added zone headers.
+Small consistent outline pictograms may support labels: conversation/upload for A, gateway/API for B, workflow nodes for LangGraph, scan/document for D, neutral model chip for E, database for Qdrant, graph for Neo4j, memory/cache for Redis. Pictograms are part of their cards, never extra nodes. Avoid training/frozen indicators or flames/snowflakes: training status is not specified.
+
+Typography: dark navy-slate #263445, one Arial/Helvetica-like sans-serif family, restrained bold heading hierarchy, regular details. Consistent font sizes across comparable nodes, comfortable padding and plenty of separation from arrows. All Indonesian labels must be fully accurate, with no stray symbols, invented explanatory text, duplicate nodes or missing words.
+
+Invariants: preserve all eight components and nine relationships above; preserve the two distinct application branches; preserve Qdrant's text/vector/metadata role, Redis search caching, and Neo4j as OPTIONAL graph evidence support. This is an architecture diagram, not a sequence diagram.
+
+CONNECTOR CORRECTION PROMPT
+
+Use case: precise-object-edit.
+Input image 1: EDIT TARGET, the pastel PASsistant architecture diagram.
+Correct ONLY the graph connectors. Keep all eight component cards, their exact text, icons, colors, shapes and positions. You may EXTEND the white canvas at the LEFT and BOTTOM to create a clear external routing lane. Do not crop or remove any card.
+
+There are three incorrect connector groups to REMOVE:
+1. DELETE the short vertical solid TWO-WAY arrow between Qdrant and Redis. The gap between Qdrant and Redis must be EMPTY WHITE with no connecting line.
+2. DELETE the horizontal DASHED arrow between the "Pengolah sumber" card at right and the "Alur percakapan / LangGraph" card at left. These two cards must have NO direct connector.
+3. DELETE the entire incorrect outer dashed network starting at the RIGHT side of Pengolah sumber and going down the RIGHT edge, left into Redis, with a branch upward into Neo4j. Remove ALL of that network. Redis must have NO dashed connectors at all. Pengolah sumber must have NO dashed connectors at all.
+
+Preserve these EIGHT correct relationships exactly as currently rendered:
+- Kanal percakapan -> Layanan aplikasi, solid one-way.
+- Layanan aplikasi -> Alur percakapan/LangGraph, solid one-way.
+- Layanan aplikasi -> Pengolah sumber, solid one-way.
+- LangGraph <-> Layanan model, solid two-way.
+- LangGraph <-> Qdrant, solid two-way.
+- LangGraph <-> Redis through the EXISTING outer LEFT solid elbow, two-way. Keep that correct solid line and its endpoint arrowheads.
+- Pengolah sumber -> Qdrant, solid one-way.
+- Qdrant -> Neo4j through the EXISTING SHORT HORIZONTAL DASHED arrow, one-way pointing RIGHT into Neo4j. Keep this correct dashed arrow.
+
+Then ADD exactly ONE missing relationship:
+LangGraph <-> Neo4j, DASHED two-way with arrowheads at BOTH card endpoints.
+Route it in a NEW OUTER LEFT AND BOTTOM CORRIDOR, OUTSIDE all other connectors:
+- Start on the UPPER part of the LEFT boundary of the LangGraph card, ABOVE the attachment point of the existing solid Redis connector. At this endpoint, the arrowhead points RIGHT into LangGraph.
+- Extend LEFT beyond the existing leftmost solid Redis elbow, into the newly added white margin.
+- Travel DOWN along this outermost left margin, without crossing any card, text, or existing line.
+- At a height BELOW the bottom of the Redis card, turn RIGHT and travel through the newly added BOTTOM margin.
+- Continue right until directly BELOW the center of the Neo4j card, turn UP, and end at the BOTTOM boundary of the Neo4j card, with an arrowhead pointing UP INTO Neo4j.
+This is ONE continuous dashed two-headed connector. It must NOT touch Redis, Qdrant, the source processor, or the model card. Its left vertical segment sits LEFT of the existing solid LangGraph-Redis route; its bottom horizontal segment sits BELOW Redis. Extend the canvas enough to keep these two outer paths clearly separated, with generous visible whitespace. No junction dots or shared trunks.
+
+Final verification requirement: exactly NINE relationships total: seven solid relationships listed above, plus the short dashed Qdrant->Neo4j and the new outer dashed LangGraph<->Neo4j. No Qdrant-Redis edge, no LangGraph-source-processor edge, no source-processor-Neo4j edge, no dashed edge touching Redis.
+Keep Neo4j's dashed card outline unchanged; it marks the optional component. Preserve every visible Indonesian label verbatim with no new text, legend, or title. Maintain the same flat pastel style and dark sans-serif font. Opaque white background.
+

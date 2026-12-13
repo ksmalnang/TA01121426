@@ -1,0 +1,17 @@
+\begin{tikzpicture}[node distance=8mm and 12mm]
+\node[b5/box,text width=4.7cm,align=left] (question) {\textbf{Pertanyaan pada \emph{fixture}}\\Berapa SKS untuk lulus?};
+\node[b5/accent,text width=4.7cm,align=left,below=8mm of question] (answer) {\textbf{Jawaban \emph{mock} LLM}\\Berdasarkan pedoman akademik, mahasiswa wajib menempuh minimal 148 SKS \textbf{[1]}.};
+\node[b5/accent,text width=5.4cm,align=left,right=12mm of question,yshift=-6mm] (cited) {\textbf{Sitasi [1]: digunakan}\\
+\texttt{document\_id}: d1\\
+Berkas: \texttt{Pedoman.pdf}\\
+Kutipan: ``Minimal 148 SKS.''\\
+\texttt{is\_cited}: \texttt{true}};
+\node[b5/box,dashed,text width=5.4cm,align=left,below=9mm of cited] (unused) {\textbf{Sitasi [2]: kandidat lain}\\
+\texttt{document\_id}: d2\\
+Berkas: \texttt{Kurikulum.pdf}\\
+Kutipan: ``Struktur kurikulum.''\\
+\texttt{is\_cited}: \texttt{false}};
+\draw[b5/arrow] (question) -- (answer);
+\draw[b5/arrow] (answer.east) -- ++(5mm,0) |- (cited.west);
+\node[b5/note,text width=11.8cm,below=9mm of unused,xshift=-32mm] {Kedua kandidat tetap tercantum dalam metadata. \emph{Fixture} ini tidak mengisi nomor halaman atau ID \emph{chunk}.};
+\end{tikzpicture}

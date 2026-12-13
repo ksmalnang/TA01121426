@@ -1,49 +1,185 @@
-%==================================================================
-% Ini adalah lampiran
-%==================================================================
-
-%% DILARANG EDIT BAGIAN INI
+\clearpage
 \appendix
-\chapter*{LAMPIRAN A \\ KODE PROGRAM}
-\addcontentsline{toc}{chapter}{LAMPIRAN A KODE PROGRAM}
-%% DILARANG EDIT BAGIAN INI
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\thepage}{\thechapter-\nomorrelatif{awalbab}}
+\renewcommand{\thetable}{\thechapter-\arabic{table}}
+\renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+\renewcommand{\thelstlisting}{\thechapter-\arabic{lstlisting}}
+\AddToHook{cmd/chapter/before}{\clearpage\setcounter{awalbab}{\value{page}}}
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{LAMPIRAN\space}}
+\addtocontents{toc}{\protect\setlength{\protect\cftchapnumwidth}{7.5em}}
+\chapter{RINCIAN PENGUJIAN PERANGKAT LUNAK}\label{app:pengujian}
+\addcontentsline{loa}{lampiran}{\protect\numberline{\thechapter}Rincian Pengujian Perangkat Lunak}
 
-%isi lampiran kode program disini
-%% edit bagian ini
-\phantomsection
-\section*{Lampiran A.1. Program Pembacaan Sensor Ultrasonic}
-\addcontentsline{toc}{section}{\protect\numberline{}Lampiran A.1. Program Pembacaan Sensor Ultrasonic}
-%\lstinputlisting[language=Python]{kode/code_sample.py}
+Lampiran ini memuat rincian yang mendukung ringkasan pengujian pada Subbab~\ref{sec:b5-pengujian}. Bahan pemeriksaan terdiri atas kode pengujian, laporan JUnit XML, log pytest, catatan lingkungan, dan ringkasan hasil per berkas. Rincian dibatasi pada pelaksanaan uji unit dan API yang benar-benar dijalankan pada 29 November 2026.
 
-\hfill
+\section{Prosedur dan Rekaman Pelaksanaan}\label{app:uji-prosedur}
 
-\section*{Lampiran A.2. Program Keseluruhan Proyek Akhir}
-\addcontentsline{toc}{section}{\protect\numberline{}Lampiran A.2. Program Keseluruhan Proyek Akhir}
-%\lstinputlisting[language=Python]{kode/code_sample.py}
-%% edit bagian ini
+Pengujian dijalankan dari repositori PASsistant menggunakan Python 3.12.13 pada lingkungan virtual proyek. Setelah lingkungan tersebut diaktifkan, bentuk perintah yang digunakan adalah sebagai berikut. Nama berkas keluaran pada perintah disingkat; laporan asli disimpan bersama proyek naskah pada direktori \nolinkurl{research/testing/}.
 
-%% DILARANG EDIT BAGIAN INI
-\chapter*{LAMPIRAN B \\ GAMBAR-GAMBAR}
-\addcontentsline{toc}{chapter}{LAMPIRAN B GAMBAR-GAMBAR}
-%% DILARANG EDIT BAGIAN INI
+\begin{lstlisting}[caption={Perintah pelaksanaan rangkaian uji unit dan API.},label={lst:app-perintah-uji},breaklines=true]
+python -m pytest tests/unit tests/api --ignore=tests/unit/eval -q -p no:cacheprovider --junitxml=bab5-unit-api.xml
+\end{lstlisting}
 
-%isi lampiran gambar-gambar disini
-%lampiran ini dapat diedit sesuai kebutuhan, tidak harus lampiran A berisi kode program dan B gambar-gambar
-%% edit bagian ini
-\phantomsection
-\section*{Lampiran B.1. Foto Aktivitas Kegiatan Proyek Akhir}
-\addcontentsline{toc}{section}{\protect\numberline{}Lampiran B.1. Foto Aktivitas Kegiatan Proyek Akhir}
-\begin{figure}[H]
-    \centering
-    \includegraphics[scale=0.4]{logo-uny}
-\end{figure}
+Direktori \nolinkurl{tests/unit/eval} dikecualikan dari pemilihan kasus. Pengujian integrasi infrastruktur, \emph{smoke}, sistem \emph{end-to-end}, rangkaian regresi, dan evaluasi model tidak dijalankan pada pelaksanaan ini. Pengujian API memakai transport ASGI untuk mengirim permintaan ke aplikasi tanpa memerlukan \emph{server} HTTP terpisah. Dependensi eksternal diganti sesuai kebutuhan masing-masing kasus.
 
-\hfill
+Rangkaian menghasilkan 282 keputusan lulus: 200 kasus unit dan 82 kasus API. Log mencatat durasi 35,58 detik, tiga peringatan, serta kode keluar nol. Kasus dengan variasi parameter dihitung sebagai pelaksanaan tersendiri; sebagai contoh, penolakan berkas pada \nolinkurl{/chat} dan \nolinkurl{/chat/stream} merupakan dua kasus. Jumlah tersebut tidak menyatakan banyaknya pertanyaan yang digunakan pada evaluasi kualitas jawaban.
 
-\section*{Lampiran B.2. Foto Produk Proyek Akhir}
-\addcontentsline{toc}{section}{\protect\numberline{}Lampiran B.2. Foto Produk Proyek Akhir}
-\begin{figure}[H]
-    \centering
-    \includegraphics[scale=0.4]{logo-uny}
-\end{figure}
-%% edit bagian ini
+\begin{table}[H]
+\centering
+\formaltablesetup{2}
+\caption{Rekaman bukti pelaksanaan pengujian.}\label{tab:app-rekaman}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\formaltablewidth}>{\raggedright\arraybackslash}p{0.54\formaltablewidth}@{}}
+\toprule
+\judulkolom{Berkas pada Direktori Bukti} & \judulkolom{Isi} \\
+\midrule
+\nolinkurl{bab5-unit-api.xml} & Identitas dan keputusan setiap kasus pada laporan JUnit. \\
+\formalrowsep
+\nolinkurl{bab5-unit-api.log} & Keluaran pytest, ringkasan hasil, durasi rangkaian, dan peringatan. \\
+\formalrowsep
+\nolinkurl{bab5-environment.json} & Versi lingkungan dan paket, perangkat, nilai bawaan kode, serta \emph{hash} pohon sumber dan pengujian. \\
+\formalrowsep
+\nolinkurl{bab5-test-summary.json} & Rekap kelompok dan hasil per berkas yang diturunkan dari XML. \\
+\formalrowsep
+\nolinkurl{bab5-test-cases.csv} & Daftar identitas kasus dan keputusan dalam bentuk tabel. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Rincian Cakupan Kebutuhan Fungsional}\label{app:uji-fungsional}
+
+Tabel~\ref{tab:app-fungsional} memecah U-01 sampai U-06 pada Bab IV menjadi pemeriksaan dengan kondisi, hasil yang diharapkan, hasil aktual, bukti, dan status tersendiri. Akhiran huruf membedakan pemeriksaan dalam kasus penerimaan yang sama. Status T berarti terverifikasi pada cakupan simulasi atau rekaman yang disebutkan, B berarti belum diuji pada pelaksanaan ini, dan P berarti belum terpenuhi karena terdapat ketidaksesuaian yang diketahui. Suatu kasus penerimaan hanya dapat dinyatakan terpenuhi apabila seluruh pemeriksaan yang diwajibkan pada Bab IV telah mempunyai bukti yang sesuai.
+
+Nama kasus pada kolom bukti merujuk kolom \texttt{case} dalam \nolinkurl{bab5-test-cases.csv}; kolom \texttt{module} menunjukkan berkas pengujiannya. Nama fungsi tanpa akhiran parameter mencakup variasi parameter fungsi tersebut yang tercatat dalam XML dan CSV. Seluruh kasus yang disebut sebagai bukti uji memiliki status \emph{passed} pada rekaman 29 November 2026. Hasil aktual diringkas dari pemeriksaan pada kode uji yang bersesuaian; XML mencatat keputusan kasus, tanpa menyimpan seluruh isi respons. Pemetaan ini disusun dari rekaman yang sudah ada tanpa pelaksanaan ulang. Status B pada matriks menyatakan pemeriksaan penerimaan yang belum dijalankan dan tidak menambah jumlah kasus \emph{skipped} pada laporan pytest.
+
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\formaltablewidth}>{\raggedright\arraybackslash}p{0.34\formaltablewidth}>{\raggedright\arraybackslash}p{0.5\formaltablewidth}@{}}
+\caption{Keputusan per pemeriksaan kebutuhan fungsional.}\label{tab:app-fungsional}\\
+\toprule
+\judulkolom{Kasus dan Status} & \judulkolom{Kondisi dan Hasil yang Diharapkan} & \judulkolom{Hasil Aktual dan Bukti} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab:app-fungsional}
+\toprule
+\judulkolom{Kasus dan Status} & \judulkolom{Kondisi dan Hasil yang Diharapkan} & \judulkolom{Hasil Aktual dan Bukti} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\mbox{U-01a}; \mbox{KF-01}\par T & PDF valid diunggah; hasil diharapkan memuat identitas dokumen dan status berhasil. & HTTP 201, \texttt{success=true}, status \texttt{completed}, dan identitas diteruskan ke pengindeks pengganti. Bukti: \nolinkurl{test_api_05_upload_ingests_valid_pdf}. \\
+\formalrowsep
+\mbox{U-01b}; \mbox{KF-01}\par T & Pengolah mengembalikan kegagalan OCR; berkas diharapkan berstatus gagal tanpa diindeks. & Hasil berkas memuat \texttt{success=false}, status \texttt{failed}, dan pesan kegagalan; daftar dokumen yang diindeks kosong. Bukti: \nolinkurl{test_api_06_upload_reports_ingestion_failure}. \\
+\formalrowsep
+\mbox{U-01c}; \mbox{KF-01}\par B & Beberapa berkas dengan satu kegagalan; berkas lain tetap diproses dan potongan berhasil dapat ditemukan melalui kueri. & Belum tersedia hasil penerimaan gabungan untuk kelanjutan berkas lain dan ketercarian potongan pada penyimpanan nyata. \mbox{U-01a} dan \mbox{U-01b} memeriksa unggahan secara terpisah. \\
+\formalrowsep
+\mbox{U-02a}; \mbox{KF-02}\par T & Dua petikan terkendali diberi sitasi; nomor dalam konteks diharapkan cocok dengan metadata sumber. & Penanda [1] dan [2] pada konteks cocok dengan identitas serta nama sumber yang dibentuk. Bukti: \nolinkurl{test_unit_context_builder_matches_citation_ids}. \\
+\formalrowsep
+\mbox{U-02b}; \mbox{KF-02}\par B & Pertanyaan dengan jawaban rujukan; seluruh isi wajib diharapkan tercakup tanpa tambahan ketentuan yang bertentangan, dengan sitasi pendukung. & Belum tersedia keluaran model nyata dan hasil pemeriksaan klaim pada korpus akhir dalam pelaksanaan ini. Kesesuaian nomor pada \mbox{U-02a} belum menilai dukungan semantik. \\
+\formalrowsep
+\mbox{U-03a}; \mbox{KF-03}\par T & Identitas sesi yang sama dipakai dua kali; agen diharapkan digunakan kembali. & Identitas sesi dan objek agen pada kedua akses sama. Bukti: \nolinkurl{test_unit_01_returns_same_agent_for_existing_thread}. \\
+\formalrowsep
+\mbox{U-03b}; \mbox{KF-03}\par T & Giliran baru merujuk percakapan; masukan penulis ulang diharapkan memuat riwayat dan pertanyaan terbaru. & Kedua teks terdapat pada pesan yang diterima LLM pengganti. Bukti: \nolinkurl{test_unit_retrieval_rewrite_receives_prior_turn}. \\
+\formalrowsep
+\mbox{U-03c}; \mbox{KF-03}\par B & Rujukan semester jelas atau ambigu, sesi tanpa riwayat, dan pergantian topik; jawaban diharapkan mengikuti rujukan atau meminta klarifikasi. & Belum tersedia keputusan per variasi berdasarkan jawaban model nyata. Penggunaan kembali sesi dan pengiriman riwayat belum menetapkan ketepatan isi jawaban tersebut. \\
+\formalrowsep
+\mbox{U-04a}; \mbox{KF-04}\par T & Keadaan tanpa konteks diserialisasi setelah simpul \emph{fallback}; pesan keterbatasan diharapkan tetap tersimpan. & Pesan AI setelah validasi ulang sama dengan draf simpul \emph{fallback}. Bukti: \nolinkurl{test_unit_04_fallback_message_survives_streamed_state_round_trip}. \\
+\formalrowsep
+\mbox{U-04b}; \mbox{KF-04}\par B & Pertanyaan dua aspek dengan bukti lengkap, parsial, dan kosong; aspek yang didukung dijawab, sedangkan kekurangan bukti dijelaskan tanpa ketentuan baru. & Belum tersedia hasil pemeriksaan isi jawaban per kondisi pada korpus akhir. \mbox{U-04a} hanya memverifikasi keberlanjutan pesan simpul. \\
+\formalrowsep
+\mbox{U-05a}; \mbox{KF-05}\par T & Permintaan SSE pada agen pengganti yang berhasil atau gagal; peristiwa diharapkan berurutan dan berakhir sesuai hasil proses. & Peristiwa mulai, tambahan teks, dan selesai terurut; pada kegagalan, peristiwa akhir adalah gagal tanpa selesai. Bukti: \nolinkurl{test_api_09_chat_stream_emits_ordered_sse_events}. \\
+\formalrowsep
+\mbox{U-05b}; \mbox{KF-05}\par T & SSE dibatalkan saat berjalan; proses diharapkan berhenti dengan satu status akhir dibatalkan. & Agen dihentikan dan satu peristiwa akhir dibatalkan diterbitkan. Bukti: \nolinkurl{test_cancel_sse_stops_agent_and_emits_one_terminal_event}. \\
+\formalrowsep
+\mbox{U-05c}; \mbox{KF-05}\par T & \emph{WebSocket} dibatalkan melalui HTTP; soket diharapkan menerima status dibatalkan dan dapat melayani giliran berikutnya. & Status dibatalkan diterima dan percakapan berikutnya dapat dijalankan pada soket yang sama. Bukti: \nolinkurl{test_http_stop_sends_cancelled_event_and_socket_accepts_next_chat}. \\
+\formalrowsep
+\mbox{U-05d}; \mbox{KF-05}\par T & Pesan Telegram berbasis teks; adaptor diharapkan meneruskan teks dan identitas sesi ke layanan percakapan. & Pemanggilan layanan pengganti membawa teks dan identitas sesi yang diharapkan. Bukti: \nolinkurl{test_text_turn_passes_thread_id_to_chat_service}. Pengiriman melalui layanan Telegram publik belum diperiksa. \\
+\formalrowsep
+\mbox{U-05e}; \mbox{KF-05}\par T & Permintaan HTTP biasa; respons diharapkan memuat teks jawaban dan metadata sumber. & Respons berstatus HTTP 200 dan struktur jawaban sesuai kontrak pada data terkendali. Bukti: \nolinkurl{test_api_01_chat_returns_structured_response}. \\
+\formalrowsep
+\mbox{U-06a}; \mbox{KF-06}\par T & Dokumen diindeks ulang dari \emph{cache}; potongan dan lokasi diharapkan sama dengan hasil pengindeksan awal pada konfigurasi yang sama. & Potongan dan lokasi sumber pada penyimpanan pengganti sama antara kedua jalur. Bukti: \nolinkurl{test_reindex_produces_same_chunks_and_source_locations}. \\
+\formalrowsep
+\mbox{U-06b}; \mbox{KF-06}\par T & Sumber dihapus; potongan, \emph{cache}, dan berkas asal diharapkan dibersihkan sesuai pilihan bawaan. & HTTP 200; penghapusan potongan serta salinan graf dipanggil, \emph{cache} dan berkas dihapus, dan \emph{cache} pencarian dikosongkan pada dependensi terkendali. Bukti: \nolinkurl{test_delete_removes_chunks_cache_and_raw_file}. \\
+\formalrowsep
+\mbox{U-06c}; \mbox{KF-06}\par B & Daftar dokumen serta kueri sebelum dan setelah perubahan indeks diperiksa, termasuk perluasan graf; hasil diharapkan mencerminkan sumber yang tersedia. & Rekaman yang dipetakan belum menunjukkan hasil daftar serta kueri gabungan setelah pengindeksan ulang atau penghapusan pada Qdrant dan Neo4j nyata. \\
+\end{longtable}
+\endgroup
+
+\section{Rincian Cakupan Kebutuhan Nonfungsional}\label{app:uji-nonfungsional}
+
+Pemeriksaan nonfungsional menggunakan pengganti waktu, klien, dan hasil layanan untuk membentuk kondisi yang dapat diulang. Tabel~\ref{tab:app-nonfungsional} menggunakan status T, B, dan P dengan arti yang sama seperti Tabel~\ref{tab:app-fungsional}. Kebutuhan terkait adalah KNF-01 untuk N-01, KNF-02 untuk N-02, KNF-03 untuk N-03 dan N-04, serta KNF-04 untuk N-05. Status P pada N-01b menyatakan temuan terbuka dari pemeriksaan kode, sehingga tidak mengubah keputusan 282 kasus pada laporan pytest.
+
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\formaltablewidth}>{\raggedright\arraybackslash}p{0.34\formaltablewidth}>{\raggedright\arraybackslash}p{0.5\formaltablewidth}@{}}
+\caption{Keputusan per pemeriksaan kebutuhan nonfungsional.}\label{tab:app-nonfungsional}\\
+\toprule
+\judulkolom{Kasus dan Status} & \judulkolom{Kondisi dan Hasil yang Diharapkan} & \judulkolom{Hasil Aktual dan Bukti} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab:app-nonfungsional}
+\toprule
+\judulkolom{Kasus dan Status} & \judulkolom{Kondisi dan Hasil yang Diharapkan} & \judulkolom{Hasil Aktual dan Bukti} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\mbox{N-01a}\par T & Rentang satu halaman dan lintas halaman dipetakan pada batas teks yang diketahui; nomor indeks diharapkan mengikuti konvensi berbasis satu. & Rentang contoh menghasilkan daftar halaman berbasis satu sesuai pemeriksaan komponen. Bukti: \nolinkurl{test_pages_for_span_returns_all_overlapping_one_based_pages}. Hasil ini terbatas pada pemetaan dalam pengindeks. \\
+\formalrowsep
+\mbox{N-01b}\par P & Nomor halaman dari payload indeks diteruskan ke sitasi; halaman tampil diharapkan tetap cocok dengan sumber. & Pengindeks menyimpan nomor berbasis satu, tetapi pembentuk sitasi menambahkan satu lagi; halaman sumber 1 dapat tampil sebagai 2. Bukti statis dirinci pada Lampiran~\ref{app:uji-batas}. Temuan tetap terbuka sampai konvensi diselaraskan dan alur gabungan diverifikasi. \\
+\formalrowsep
+\mbox{N-02a}\par T & Kegagalan satu kelompok halaman OCR disimulasikan; posisi dan status halaman diharapkan tetap dapat ditelusuri. & Hasil kelompok yang gagal mempertahankan catatan seluruh halaman dalam urutan asal. Bukti: \nolinkurl{test_failed_batches_keep_every_page_in_order}. Ketepatan OCR dokumen asli belum dinilai. \\
+\formalrowsep
+\mbox{N-02b}\par T & Penyimpanan graf gagal; hasil pencarian awal diharapkan tetap tersedia dengan catatan gangguan. & Hasil sama dengan potongan awal, penggunaan graf bernilai salah, dan kesalahan tercatat. Bukti: \nolinkurl{test_expansion_falls_back_to_seeds_when_store_fails}. \\
+\formalrowsep
+\mbox{N-03a}\par T & Pesan kosong atau hanya spasi; diharapkan ditolak sebagai masukan kosong. & Masukan ditandai tidak aman dengan alasan \texttt{empty\_message}. Bukti: \nolinkurl{test_unit_002_input_guard_rejects_empty_message}. \\
+\formalrowsep
+\mbox{N-03b}\par T & Pesan 4.000 dan 4.001 karakter; tepat pada batas diharapkan diterima dan satu karakter di atasnya ditolak. & Pesan pada batas diterima; pesan berlebih ditolak dengan alasan \texttt{message\_too\_long}. Bukti: \nolinkurl{test_unit_003_input_guard_rejects_too_long_message}. \\
+\formalrowsep
+\mbox{N-03c}\par T & PDF valid serta DOCX, TXT, dan BMP; PDF diharapkan diterima dan format yang tidak didukung ditolak. & PDF memperoleh HTTP 201; ketiga format yang tidak didukung memperoleh HTTP 415. Bukti: \nolinkurl{test_api_07_upload_rejects_unsupported_formats}. Penerimaan gambar valid belum dibuktikan oleh kasus ini. \\
+\formalrowsep
+\mbox{N-03d}\par T & Batas PDF diganti menjadi 16 byte; berkas yang melampauinya diharapkan ditolak sebelum pengolahan. & HTTP 413 dan pengolah tidak menerima berkas. Bukti: \nolinkurl{test_api_08_upload_rejects_oversized_and_empty_files}. Bukti ini memeriksa logika penolakan dengan batas pengganti. \\
+\formalrowsep
+\mbox{N-03e}\par B & PDF sah berukuran 50 MiB dan 50 MiB $+1$ byte; diharapkan lolos validasi ukuran pada batas dan ditolak di atasnya. & Kedua hasil batas ukuran bawaan belum tersedia. \mbox{N-03d} tidak menggunakan ukuran 50 MiB. \\
+\formalrowsep
+\mbox{N-03f}\par B & PNG sah berukuran 10 MiB dan 10 MiB $+1$ byte; diharapkan lolos validasi ukuran pada batas dan ditolak di atasnya. & Kedua variasi batas PNG belum mempunyai hasil pada rekaman yang dipetakan. \\
+\formalrowsep
+\mbox{N-03g}\par B & JPEG sah berukuran 10 MiB dan 10 MiB $+1$ byte; diharapkan lolos validasi ukuran pada batas dan ditolak di atasnya. & Kedua variasi batas JPEG belum mempunyai hasil pada rekaman yang dipetakan. \\
+\formalrowsep
+\mbox{N-03h}\par B & GIF sah berukuran 10 MiB dan 10 MiB $+1$ byte; diharapkan lolos validasi ukuran pada batas dan ditolak di atasnya. & Kedua variasi batas GIF belum mempunyai hasil pada rekaman yang dipetakan. \\
+\formalrowsep
+\mbox{N-03i}\par B & WEBP sah berukuran 10 MiB dan 10 MiB $+1$ byte; diharapkan lolos validasi ukuran pada batas dan ditolak di atasnya. & Kedua variasi batas WEBP belum mempunyai hasil pada rekaman yang dipetakan. \\
+\formalrowsep
+\mbox{N-04a}\par T & Permintaan melampaui kuota dan diulang setelah jendela waktu; diharapkan ditolak lalu kembali diterima. & HTTP 429 saat kuota terlampaui dan HTTP 200 setelah waktu terkendali maju melewati jendela. Bukti: \nolinkurl{test_api_12_rate_limit_rejects_excess_and_recovers_after_window}. \\
+\formalrowsep
+\mbox{N-04b}\par T & Kuota percakapan habis; pembatalan diharapkan tetap tersedia. & Pembatalan tetap dapat dilakukan ketika jalur percakapan dibatasi. Bukti: \nolinkurl{test_stop_is_available_when_chat_rate_limit_is_exhausted}. \\
+\formalrowsep
+\mbox{N-04c}\par T & Kunci administrasi salah atau tidak dikonfigurasi; pengindeksan ulang diharapkan ditolak. & Rute menolak permintaan pada kondisi kunci tersebut. Bukti: \nolinkurl{test_reindex_endpoints_reject_wrong_key} dan \nolinkurl{test_reindex_endpoints_forbidden_when_key_unset}. Cakupan terbatas pada rute pengindeksan ulang. \\
+\formalrowsep
+\mbox{N-04d}\par T & Pola instruksi terlarang serta keluaran dengan pola data pribadi atau instruksi internal; diharapkan ditolak atau disaring sesuai kasus. & Masukan terlarang ditolak sebelum layanan dipanggil dan pola keluaran contoh tidak diteruskan utuh. Bukti: \nolinkurl{test_api_02_chat_rejects_prompt_injection_before_the_service} dan \nolinkurl{test_api_10_chat_masks_pii_and_system_prompt_leaks}. \\
+\formalrowsep
+\mbox{N-04e}\par T & Lampiran pada HTTP percakapan dan pesan nonteks Telegram; diharapkan ditolak atau diberi penjelasan keterbatasan. & Kedua rute HTTP mengembalikan 422; adaptor Telegram memberi penjelasan tanpa mengunduh berkas. Bukti: \nolinkurl{test_api_05_chat_rejects_attachments} dan \nolinkurl{test_file_turn_is_rejected_without_downloading}. \\
+\formalrowsep
+\mbox{N-04f}\par B & Permintaan rekam pribadi mahasiswa; respons diharapkan tidak mengklaim akses atau menyajikan isi rekam. & Belum tersedia hasil pemeriksaan isi respons per permintaan pada pelaksanaan ini. Penolakan lampiran dan pengujian pola instruksi belum menetapkan perilaku tersebut. \\
+\formalrowsep
+\mbox{N-05a}\par T & Rekaman pelaksanaan diperiksa; versi lingkungan, identitas kasus, dan keputusan diharapkan dapat ditemukan. & Catatan lingkungan memuat versi serta \emph{hash} sumber/pengujian; XML dan CSV memuat 282 identitas kasus dan keputusan. Bukti: berkas pada Tabel~\ref{tab:app-rekaman}. Status ini terbatas pada keberadaan rekaman tersebut. \\
+\formalrowsep
+\mbox{N-05b}\par B & Satu kasus kualitas jawaban dicatat ulang pada konfigurasi, korpus, dan data yang sama; setiap keluaran diharapkan terhubung ke identitas serta konfigurasi aktif. & Belum tersedia pasangan pelaksanaan ulang dan catatan keluaran per pertanyaan. Nilai bawaan pada catatan lingkungan belum menetapkan konfigurasi aktif evaluasi model. \\
+\end{longtable}
+\endgroup
+
+\section{Hasil per Berkas Pengujian}\label{app:uji-modul}
+
+Tabel~\ref{tab:app-uji-modul} disusun dari identitas kasus pada laporan JUnit XML. Seluruh baris pada pelaksanaan ini tidak memiliki kasus gagal, kesalahan pengujian, atau kasus dilewati. Daftar identitas kasus lengkap dipertahankan pada berkas XML dan CSV agar jumlah per modul dapat diperiksa kembali.
+
+\input{tables/bab5-hasil-uji-modul}
+
+\section{Peringatan dan Batas Pelaksanaan}\label{app:uji-batas}
+
+Log mencatat dua kemunculan peringatan klien Qdrant mengenai penggunaan kunci API melalui koneksi tanpa enkripsi dan satu peringatan kegagalan memperoleh versi \emph{server}. Kedua jenis peringatan muncul ketika klien diinisialisasi pada kasus lokal. Rangkaian tetap berakhir dengan kode keluar nol dan seluruh kasus yang dipilih lulus. Hasil tersebut tidak menyatakan bahwa kompatibilitas klien dengan \emph{server} Qdrant nyata telah terverifikasi.
+
+Pada jalur halaman, \texttt{DocumentIndexingService} membentuk daftar halaman dengan penambahan satu dari indeks halaman, sedangkan \texttt{CitationBuilder} menambahkan satu lagi ketika menyiapkan nomor tampil. Data uji indeks dan sitasi belum memakai konvensi yang sama. Temuan ini dicatat sebagai kebutuhan penyelarasan implementasi dan pengujian lintas alur; kode aplikasi tidak diubah pada tahap penulisan naskah ini.
+
+Pengujian lokal memberikan bukti terhadap logika dan kontrak yang dijalankan. Penilaian akhir kebutuhan penelitian masih memerlukan sumber asli, kondisi infrastruktur yang dicatat, serta data evaluasi jawaban. Cakupan yang belum diperiksa meliputi mutu OCR pada korpus, dukungan semantik sitasi, jawaban parsial pada pertanyaan nyata, perilaku layanan model, dan konsistensi penyimpanan yang beroperasi bersama. Bagian tersebut tidak diberi keputusan lulus hanya karena rangkaian unit dan API selesai tanpa kegagalan.

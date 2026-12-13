@@ -1,0 +1,39 @@
+Figure 4.1: conventional UML symbols revision
+Created: 2026-11-29
+Mode: built-in image_gen edit
+Asset: Project/figures/use-case-bab4-uml-imagegen.png
+Edit target retained: Project/figures/use-case-bab4-imagegen.png
+Content and relationship source retained: Project/figures/use-case-bab4.tex
+User instruction: use the UML diagram symbols generally used for UML diagrams. Standard notation shapes override the earlier pictogram/card treatment.
+Reference: https://www.omg.org/spec/UML/2.5.1/
+Reply arrowhead reference: https://issues.omg.org/issues/UMLR-317
+Message/relationship ordering, endpoint identities, role names and fragment scope verified visually against the source before insertion.
+
+EDIT PROMPT
+
+Use case: precise-object-edit.
+Input image 1 is the EDIT TARGET: PASsistant use-case diagram.
+Change ONLY the UML symbols to conventional textbook UML notation. Preserve all six role/use-case labels and identifiers, the PASsistant system name, the four associations, their meaning, the general two-actor/four-use-case layout, and the clean pastel publication style.
+
+REQUIRED CHANGES:
+1. Remove both colored actor CARDS and the bust/avatar illustrations inside them. Replace EACH with a true UML STICK-FIGURE ACTOR: small unfilled circular head, a SINGLE vertical body line, TWO diagonal/straight arm lines and TWO separate leg lines. Full body with legs, not an avatar, silhouette, portrait, person icon or pictogram. Draw both actors OUTSIDE the LEFT of the system boundary.
+2. Put actor text BELOW its stick figure, without any enclosing rectangle:
+upper actor "AK-01" then "Mahasiswa".
+lower actor "AK-02" then "Pengelola basis pengetahuan", balanced over two or three lines.
+3. Change the large system boundary to a standard sharp-corner RECTANGLE, thin dark outline and barely tinted pale blue interior. Keep "PASsistant" inside the top of this boundary. No rounded system panel.
+4. Keep the FOUR use-case nodes as genuine horizontal UML ELLIPSES/OVALS, not rounded rectangular process cards. White or extremely pale pastel fills, thin dark outlines. Their exact labels remain:
+"UC-01" / "Mengajukan pertanyaan akademik"
+"UC-02" / "Melanjutkan percakapan"
+"UC-03" / "Mengunggah dokumen"
+"UC-04" / "Mengelola sumber".
+The slash means line break, do not print it.
+5. Draw exactly FOUR SOLID UNDIRECTED association lines, no arrowheads:
+AK-01 stick figure -- UC-01 ellipse
+AK-01 stick figure -- UC-02 ellipse
+AK-02 stick figure -- UC-03 ellipse
+AK-02 stick figure -- UC-04 ellipse.
+Attach them to the actor torso/shoulder and the ellipse boundary. Do not attach to the actor text. Keep the four lines and labels readable and uncrossed.
+
+There must be exactly TWO full-body stick figures, FOUR labeled ellipses and ONE rectangular system boundary. Do not add include/extend/generalization arrows, actor cards, decorative icons, faces, clothing, hats, extra labels or a legend. Keep all Indonesian spelling EXACT and PASsistant capitalization unchanged.
+Use restrained light pastel fills only on the UML system/ellipses, dark thin strokes, clean sans-serif labels, opaque white background, no gradients/shadows. Compact landscape composition, high native resolution, comfortable legibility at 15cm print width, no caption or figure number. Conventional UML shape semantics take precedence over the previous rounded-card style.
+

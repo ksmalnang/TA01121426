@@ -1,0 +1,291 @@
+\section{Perancangan Arsitektur Sistem}\label{sec:b4-arsitektur}
+
+PASsistant memisahkan antarmuka, pengendalian percakapan, pengolahan dokumen, pencarian bukti, dan pembentukan jawaban. Pemisahan tersebut memungkinkan pertanyaan dari beberapa kanal memakai layanan aplikasi yang sama. FastAPI menyediakan antarmuka HTTP, sedangkan LangGraph mengatur perpindahan proses berdasarkan keadaan percakapan. Qdrant menyimpan teks potongan beserta vektor dan metadata sumber; Redis digunakan untuk \emph{cache}. Neo4j merupakan komponen opsional bagi perluasan bukti berbasis graf.
+
+Permintaan percakapan berbasis teks melewati pemeriksaan masukan sebelum diarahkan ke pencarian dokumen atau pembentukan respons umum. Pencarian dokumen menyediakan bukti bagi LLM. Hasilnya melewati pemeriksaan keluaran sebelum dikirim melalui kanal asal. Pengolahan OCR dan pengindeksan dokumen publik dijalankan melalui layanan unggah sumber di luar alur percakapan LangGraph.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/arsitektur-bab4-imagegen.png}
+\caption{Arsitektur PASsistant dengan jalur percakapan teks dan pengolahan sumber yang terpisah. Jalur Neo4j digunakan jika perluasan graf diaktifkan.}\label{fig:b4-arsitektur}
+\end{figure}
+
+Gambar~\ref{fig:b4-arsitektur} memperlihatkan hubungan komponen tersebut. Layanan model mencakup OCR, \emph{embedding}, \emph{reranking}, keputusan alur, dan pembentukan jawaban sesuai konfigurasi. Model serta penyedia yang benar-benar digunakan dicatat per pelaksanaan pengujian. Pilihan layanan pada satu pelaksanaan tidak dianggap tetap untuk seluruh eksperimen.
+
+\subsection{Kontrak Kanal dan Batas Masukan}\label{sec:b4-kanal}
+
+Kemampuan kanal pada Tabel~\ref{tab:b4-kanal} dibedakan menurut cara penyampaian jawaban dan dukungan pembatalannya. Seluruh kanal percakapan menerima teks. Identitas sesi menghubungkan pertanyaan lanjutan dengan percakapan sebelumnya; pada HTTP, identitas ini dapat diberikan kembali pada permintaan berikutnya, sedangkan \emph{WebSocket} menempatkannya pada URL.
+
+\begingroup
+\formaltablesetup{4}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.29\formaltablewidth}>{\raggedright\arraybackslash}p{0.21\formaltablewidth}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}@{}}
+\caption{Matriks kemampuan kanal percakapan PASsistant.}\label{tab:b4-kanal}\\
+\toprule
+\judulkolom{Kanal} & \judulkolom{Masukan Teks} & \judulkolom{Keluaran Bertahap} & \judulkolom{Pembatalan} \\
+\midrule
+\endfirsthead
+\judullanjutan{4}{tab:b4-kanal}
+\toprule
+\judulkolom{Kanal} & \judulkolom{Masukan Teks} & \judulkolom{Keluaran Bertahap} & \judulkolom{Pembatalan} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+HTTP \texttt{/chat} & Didukung & Tidak & HTTP terpisah \\
+\formalrowsep
+SSE \texttt{/chat/stream} & Didukung & Didukung & HTTP terpisah \\
+\formalrowsep
+\emph{WebSocket} \texttt{/ws/\{thread\_id\}} & Didukung & Didukung & HTTP terpisah \\
+\formalrowsep
+Telegram & Didukung & Tidak & Tidak tersedia \\
+\end{longtable}
+\endgroup
+
+SSE menggunakan \emph{Server-Sent Events}. Pembatalan dilakukan melalui permintaan HTTP terpisah dengan identitas sesi dan, jika diberikan, identitas proses; layanan ini tetap tersedia ketika kuota permintaan percakapan tercapai. Kolom tambahan di luar kontrak percakapan HTTP ditolak dengan status 422. Telegram menjelaskan penolakan pesan nonteks dan mengirim jawaban setelah pemrosesan selesai.
+
+\begin{table}[H]
+\centering
+\formaltablesetup{3}
+\caption{Batas bawaan masukan dan permintaan layanan.}\label{tab:b4-batas}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}>{\raggedright\arraybackslash}p{0.27\formaltablewidth}>{\raggedright\arraybackslash}p{0.48\formaltablewidth}@{}}
+\toprule
+\judulkolom{Objek} & \judulkolom{Batas} & \judulkolom{Cakupan Penerapan} \\
+\midrule
+Pesan percakapan & 4.000 karakter & Validasi masukan teks. \\
+\formalrowsep
+Dokumen PDF & 50 MiB per berkas & Layanan \texttt{/upload} untuk sumber bersama. \\
+\formalrowsep
+Citra sumber & 10 MiB per berkas & PNG, JPEG, GIF, dan WEBP pada \texttt{/upload}. \\
+\formalrowsep
+Permintaan layanan & 20 per menit per alamat IP & Percakapan HTTP, pesan \emph{WebSocket}, dan pengindeksan ulang yang menerapkan pembatasan. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Batas pada Tabel~\ref{tab:b4-batas} berasal dari konfigurasi bawaan kode yang ditinjau; perubahan nilai aktif dicatat sebelum pengujian. Satu MiB setara dengan $2^{20}$ \emph{byte}. Layanan unggah sumber terpisah dari percakapan, dan pembatasan permintaan tidak digeneralisasi ke semua kanal.
+
+Pembagian aktor pada model menyatakan tanggung jawab penggunaan prototipe. Kode menyediakan pemeriksaan kunci administrasi untuk pengindeksan ulang, tetapi unggah, daftar dokumen, dan penghapusan belum seluruhnya dilindungi otorisasi berbasis peran. Karena itu, pengujian akses dibatasi pada kontrol yang tersedia; penggunaan prototipe tidak diartikan sebagai bukti bahwa otorisasi pengelola telah lengkap. Sesi dan data \emph{replay} SSE disimpan dalam memori proses. Pengujian percakapan serta pembatalan menggunakan proses yang sama agar identitas sesi dapat dikenali.
+
+\section{Pemodelan Data dan Keterlacakan Sumber}\label{sec:b4-data}
+
+Gambar~\ref{fig:b4-data-sumber} memperlihatkan hubungan konseptual dokumen, hasil OCR, potongan, konteks, dan sitasi. Identitas dokumen serta potongan memungkinkan klaim pada jawaban ditelusuri kembali ke teks dan lokasi asalnya. Atribut data, termasuk sesi dan relasi graf yang mendukung layanan, dirangkum pada Tabel~\ref{tab:b4-data}.
+
+\begin{figure}[H]
+\centering
+\singlespacing
+\input{figures/data-sumber-bab4}
+\caption{Hubungan data sumber, konteks, jawaban, dan sitasi. Panah menunjukkan pengolahan data dan rujukan sumber secara konseptual.}\label{fig:b4-data-sumber}
+\end{figure}
+
+\begingroup
+\formaltablesetup{2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\formaltablewidth}>{\raggedright\arraybackslash}p{0.78\formaltablewidth}@{}}
+\caption{Data utama untuk pengolahan sumber dan percakapan.}\label{tab:b4-data}\\
+\toprule
+\judulkolom{Objek} & \judulkolom{Isi dan Hubungan} \\
+\midrule
+\endfirsthead
+\judullanjutan{2}{tab:b4-data}
+\toprule
+\judulkolom{Objek} & \judulkolom{Isi dan Hubungan} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Dokumen & Identitas dokumen, nama berkas, judul, jenis dokumen, jenis media, ukuran, waktu unggah, dan status pengolahan. \\
+\formalrowsep
+Hasil OCR & Teks, struktur tata letak, urutan halaman, status setiap halaman, serta halaman yang gagal diproses. \emph{Cache} OCR menyimpan metadata sumber dan \emph{hash} SHA-256 sebagai identitas berkas asal. \\
+\formalrowsep
+\emph{Chunk} & Identitas dokumen dan potongan, urutan potongan, teks, posisi karakter awal dan akhir, jumlah token, konfigurasi pemotongan, serta daftar halaman. Potongan disimpan pada Qdrant bersama representasi vektornya. \\
+\formalrowsep
+Relasi graf & Hubungan entitas dan salinan teks potongan pendukung pada Neo4j. Identitas potongan dipakai untuk mencocokkan salinan graf dengan sumber pada Qdrant saat memeriksa konsistensi kedua penyimpanan. \\
+\formalrowsep
+Sesi dan proses & Identitas sesi, riwayat pesan, keadaan percakapan, identitas proses, urutan peristiwa, serta status selesai, gagal, atau dibatalkan. Identitas proses membedakan permintaan berturutan dalam sesi yang sama. \\
+\formalrowsep
+Sitasi & Nomor sitasi, identitas dokumen dan potongan, nama atau judul sumber, lokasi halaman jika tersedia, serta petikan pendukung pada giliran yang dijawab. \\
+\end{longtable}
+\endgroup
+
+Posisi potongan dinyatakan sebagai rentang karakter $[a,b)$ pada teks hasil ekstraksi. Rentang tersebut dicocokkan dengan batas teks setiap halaman. Potongan yang melintasi dua halaman mempertahankan kedua nomor halaman, bukan hanya halaman awal. Pemeriksaan keterlacakan membandingkan rentang, teks potongan, dan halaman sumber secara bersamaan.
+
+Edisi dan masa berlaku sumber dicatat pada inventaris korpus serta metadata data uji. Pengelola memilih sumber yang berlaku sebelum pengindeksan dan mencatat penggantian dokumen. Rancangan ini tidak mengasumsikan bahwa nama berkas atau skor kemiripan dapat menentukan edisi yang berwenang secara otomatis. Apabila dua sumber bertentangan dan edisinya belum dapat ditetapkan, jawaban perlu menjelaskan konflik dan meminta konfirmasi.
+
+\section{Perancangan Pengolahan Dokumen}\label{sec:b4-indeks}
+
+Gambar~\ref{fig:b4-pengolahan} membagi pengolahan sumber menjadi pengindeksan awal dan pembaruan dokumen. Validasi berkas mengikuti Tabel~\ref{tab:b4-batas}. OCR menyimpan teks, tata letak, dan status per halaman. Status berkas tetap disertai pemeriksaan kualitas ekstraksi pada angka, tabel, dan ketentuan yang menjadi bukti jawaban.
+
+\begin{figure}[H]
+\centering
+\singlespacing
+\input{figures/pengolahan-dokumen-bab4}
+\caption{Alur pengolahan dan pembaruan sumber. Garis putus pada panel (a) menunjukkan kegagalan setelah validasi; panel (b) merangkum pengindeksan ulang dan penghapusan.}\label{fig:b4-pengolahan}
+\end{figure}
+
+Teks dibagi menggunakan \emph{recursive token chunking}. Nilai bawaan panjang maksimum potongan adalah 1.024 token, dengan target \emph{overlap} 128 token dan \emph{encoding} \texttt{cl100k\_base}. Pemisah paragraf dan kalimat dipertimbangkan sebelum teks dipotong menjadi bagian yang lebih kecil. Target \emph{overlap} tidak menjamin seluruh pasangan potongan memiliki jumlah token berulang yang sama. Posisi karakter dibawa selama pemotongan agar teks berulang tidak menyebabkan penentuan lokasi yang keliru.
+
+Penyimpanan pada Qdrant mencakup vektor dan metadata pada Tabel~\ref{tab:b4-data}; strategi hibrida juga memerlukan representasi leksikal BM25. Konfigurasi pemotongan, model, dimensi vektor, dan identitas koleksi dicatat sebelum pengujian. Perubahan ukuran potongan atau model \emph{embedding} memerlukan pengindeksan ulang.
+
+Kegagalan setelah validasi dilaporkan per berkas dan pemrosesan berkas lain dilanjutkan. Pencatatan nomor halaman serta pesan kesalahan membedakan kegagalan penuh dari hasil parsial dengan peringatan. Penerimaan unggah tidak membuktikan bahwa seluruh berkas atau halaman telah tersedia sebagai bukti.
+
+Panel (b) memperlihatkan penggunaan \emph{cache} OCR pada pengindeksan ulang dan kebutuhan unggah ulang jika \emph{cache} tidak tersedia. Penguncian per dokumen mencegah operasi pembaruan bersamaan terhadap sumber yang sama; perubahan indeks mengosongkan \emph{cache} pencarian.
+
+Penghapusan mencakup seluruh dokumen dengan nama yang cocok. Hasil OCR dan berkas asal ikut dihapus kecuali pilihan penyimpanan berkas dipertahankan. Perubahan diselaraskan dengan Neo4j jika integrasi graf aktif; kegagalan sinkronisasi dicatat untuk rekonsiliasi. Pengujian memeriksa identitas hasil kueri dengan dan tanpa perluasan graf setelah penghapusan karena salinan graf dapat tertinggal.
+
+\section{Perancangan Alur Tanya Jawab}\label{sec:b4-alur}
+
+Gambar~\ref{fig:b4-alur-tanya-jawab} merangkum rancangan perilaku layanan dari penafsiran pertanyaan sampai penyajian jawaban. Diagram memakai proses konseptual; kesesuaian keluaran, termasuk permintaan klarifikasi dan penjelasan bukti parsial, diperiksa melalui pengujian.
+
+\begin{figure}[H]
+\centering
+\singlespacing
+\input{figures/alur-tanya-jawab-bab4}
+\caption{Rancangan alur tanya jawab berdasarkan konteks percakapan dan ketersediaan bukti. Catatan bukti parsial menyatakan aturan keluaran yang diharapkan.}\label{fig:b4-alur-tanya-jawab}
+\end{figure}
+
+\subsection{Konteks Percakapan dan Pemilihan Jalur}
+
+Identitas sesi menyediakan riwayat untuk menafsirkan pertanyaan lanjutan, misalnya rujukan semester sebelumnya, menjadi kueri yang dapat berdiri sendiri. Rujukan ambigu memerlukan klarifikasi, sedangkan topik baru yang dinyatakan lengkap menjadi dasar pencarian berikutnya. Riwayat membantu penafsiran; klaim akademik tetap memerlukan bukti dokumen pada giliran yang dijawab.
+
+Jalur dokumen memakai bukti pada basis pengetahuan, sedangkan jalur umum menangani sapaan dan penjelasan batas layanan. Permintaan rekam pribadi memperoleh penjelasan keterbatasan. Pengolahan berkas tetap dilakukan pengelola melalui layanan unggah sumber.
+
+\subsection{Pencarian dan Pemilihan Bukti}\label{sec:b4-retrieval}
+
+Pencarian mempertimbangkan pertanyaan asli dan variasi kueri yang mempertahankan maksudnya. Variasi dapat berupa penulisan ulang, penyesuaian istilah, dan normalisasi nomor semester. Jumlah variasi dibatasi oleh konfigurasi; nilai bawaannya dua variasi dengan batas konfigurasi paling banyak tiga. Hasil beberapa kueri digabungkan dan dideduplikasi berdasarkan identitas potongan sebelum konteks disusun.
+
+Kode menyediakan tiga pilihan strategi: \emph{similarity}, \emph{reciprocal rank fusion} (RRF), dan \emph{reranker}. Strategi \emph{similarity} memakai representasi semantik. RRF menggabungkan peringkat hasil semantik dan leksikal. Pada strategi \emph{reranker}, kandidat dinilai kembali sebelum potongan utama dipilih. Nilai bawaan jumlah potongan utama adalah $k=5$; nilai ini merupakan konfigurasi awal, bukan pernyataan bahwa lima potongan selalu mencukupi setiap pertanyaan.
+
+Pada strategi \emph{reranker}, potongan sebelum dan sesudah potongan utama dapat ditambahkan dari dokumen yang sama untuk mempertahankan ketentuan yang berdekatan. Karena itu, jumlah potongan yang diterima generator dapat melebihi $k$. Evaluasi membedakan potongan utama dari konteks akhir setelah perluasan agar hasil \emph{Passage Recall}@$k$ tidak disamakan dengan cakupan konteks yang lebih panjang.
+
+Perluasan Neo4j hanya dijalankan jika diaktifkan. Graf menelusuri hubungan entitas dan mengambil salinan teks potongan dari Neo4j yang disinkronkan dengan Qdrant. Implementasi perluasan tidak mengambil ulang setiap potongan dari Qdrant untuk memeriksa keberadaannya. Oleh karena itu, kesesuaian identitas dan teks kedua penyimpanan diperiksa dalam pengujian, terutama setelah pengindeksan ulang atau penghapusan. Gangguan graf dilaporkan dan pencarian awal tetap dipertahankan. Pilihan strategi, keadaan sinkronisasi graf, penggunaan \emph{reranker} cadangan, serta penggunaan \emph{cache} dicatat karena dapat mengubah hasil dan waktu pencarian.
+
+\subsection{Penyusunan Jawaban dan Sitasi}\label{sec:b4-jawaban}
+
+Konteks generator memuat petikan terpilih dan identitas sumbernya. Instruksi meminta agar setiap aspek pertanyaan dijawab sesuai bukti. Tabel~\ref{tab:b4-bukti-aspek} memperlihatkan perilaku yang diharapkan untuk pertanyaan durasi dan biaya cuti. Kesesuaian keluaran aktual terhadap aturan ini diperiksa melalui pengujian U-04.
+
+\begin{table}[H]
+\centering
+\formaltablesetup{4}
+\caption{Matriks dukungan bukti dan perilaku jawaban yang diharapkan.}\label{tab:b4-bukti-aspek}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\formaltablewidth}>{\raggedright\arraybackslash}p{0.16\formaltablewidth}>{\raggedright\arraybackslash}p{0.16\formaltablewidth}>{\raggedright\arraybackslash}p{0.51\formaltablewidth}@{}}
+\toprule
+\judulkolom{Keadaan} & \judulkolom{Bukti Durasi} & \judulkolom{Bukti Biaya} & \judulkolom{Keluaran yang Diharapkan} \\
+\midrule
+Lengkap & Ada & Ada & Jawab kedua aspek dengan sitasi pendukung. \\
+\formalrowsep
+Parsial & Ada & Tidak ada & Jawab durasi; jelaskan bahwa biaya belum dapat dipastikan. \\
+\formalrowsep
+Parsial & Tidak ada & Ada & Jawab biaya; jelaskan bahwa durasi belum dapat dipastikan. \\
+\formalrowsep
+Kosong & Tidak ada & Tidak ada & Jelaskan keterbatasan bukti dan arahkan konfirmasi. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sitasi dipasangkan dengan informasi yang memerlukan bukti. Nomor sitasi pada jawaban harus merujuk ke sumber yang tersedia, sedangkan nama berkas, lokasi halaman, identitas potongan, dan petikan memungkinkan pemeriksaan kembali. Kesesuaian nomor dan metadata belum membuktikan bahwa setiap klaim didukung. Oleh karena itu, pemeriksaan dukungan klaim tetap menjadi bagian evaluasi pada Subbab~\ref{sec:b4-metrik}.
+
+Kode menyediakan \emph{grounding editor} sebagai pemeriksaan tambahan yang dapat diaktifkan untuk meninjau draf jawaban terhadap petikan. Fitur ini tidak aktif pada nilai bawaan. Status aktif dan instruksi yang digunakan dicatat pada konfigurasi eksperimen; hasil dengan dan tanpa fitur tersebut tidak dicampur sebagai satu kondisi. Pemeriksaan keluaran juga menerapkan penyamaran pola data pribadi yang dikenali. Pengujian pola tersebut tidak ditafsirkan sebagai jaminan bahwa seluruh bentuk data pribadi pasti terdeteksi.
+
+Jika pencarian tidak menemukan bukti yang dapat digunakan, sistem memberikan penjelasan keterbatasan dan arahan konfirmasi. Jika layanan model atau proses lain gagal, keluaran menyatakan kegagalan pemrosesan. Keadaan bukti kosong, bukti parsial, kegagalan layanan, dan pembatalan dicatat terpisah agar kegagalan teknis tidak keliru dinilai sebagai ketiadaan informasi dalam dokumen.
+
+\section{Rancangan Pengujian dan Evaluasi}\label{sec:b4-uji}
+
+Pengujian dibagi menjadi pemeriksaan fungsional, pemeriksaan kebutuhan nonfungsional, dan evaluasi kualitas RAG. Pemeriksaan fungsional menilai kesesuaian perilaku terhadap skenario. Evaluasi RAG menilai kecukupan konteks, kesesuaian jawaban dengan rujukan, dan dukungan bukti terhadap klaim. Keduanya dilaporkan terpisah agar keberhasilan suatu fungsi antarmuka tidak dianggap sebagai bukti bahwa seluruh jawaban telah benar.
+
+\subsection{Penyiapan Sumber, Data Uji, dan Konfigurasi}\label{sec:b4-data-uji}
+
+Inventaris sumber mencatat identitas, judul, edisi atau tanggal yang tersedia, cakupan isi, lokasi asal, serta \emph{hash} berkas. Pertanyaan disusun berdasarkan ketentuan yang benar-benar terdapat pada korpus. Setiap pertanyaan yang dapat dijawab memiliki identitas kasus, pertanyaan, jawaban rujukan, identitas sumber, dan rentang bukti pendukung. Jawaban rujukan serta halaman buktinya diperiksa kembali pada dokumen asal, terutama untuk angka, pengecualian, tabel, dan syarat yang tersebar.
+
+Data pengembangan dibedakan dari data evaluasi akhir. Data akhir ditetapkan sebelum penilaian dan tidak digunakan untuk memilih instruksi atau parameter pada pelaksanaan yang sama. Perubahan pertanyaan, koreksi rujukan, dan penggunaan ulang data dicatat melalui versi data uji. Jumlah pertanyaan, pembagian kategori, dan cakupan dokumen dilaporkan sesuai data yang benar-benar digunakan, tanpa menetapkan jumlah yang belum disusun sebagai hasil penelitian.
+
+Kategori utama mencakup pertanyaan sederhana, pertanyaan yang memerlukan beberapa bagian sumber, dan pertanyaan dengan kondisi atau pengecualian. Skenario bukti tidak tersedia, bukti parsial, pertanyaan lanjutan, serta pergantian topik diperiksa pada kelompok tersendiri. Pengujian kontrak kanal juga mencakup penolakan masukan yang tidak didukung dan penjelasan keterbatasan untuk permintaan di luar cakupan.
+
+Sebelum pengujian, konfigurasi dicatat meliputi revisi kode, versi perangkat lunak, model dan penyedia, parameter generasi, instruksi atau \emph{hash} berkas instruksi, konfigurasi OCR dan pemotongan, koleksi indeks, strategi pencarian, nilai $k$, jumlah variasi kueri, keadaan graf, \emph{grounding editor}, serta versi korpus dan data uji. Nilai bawaan yang dijelaskan pada bab ini dibedakan dari nilai aktif yang digunakan. Setiap perubahan satu variabel dibandingkan dengan kondisi acuan pada data uji yang sama; hasil kondisi yang memakai perubahan tambahan dijelaskan tersendiri.
+
+\subsection{Kasus Uji dan Kriteria Penerimaan}\label{sec:b4-penerimaan}
+
+Setiap kasus mencatat kondisi awal, masukan, hasil yang diharapkan, hasil aktual, dan keputusan. Suatu kasus fungsional dinyatakan lulus jika seluruh pemeriksaan yang berlaku pada barisnya terpenuhi. Perbedaan redaksi jawaban diperbolehkan selama isi, batas informasi, dan sumber yang diwajibkan tetap sesuai. Kegagalan layanan dicatat sebagai hasil aktual, bukan dihapus atau diberi nilai seolah-olah jawabannya benar.
+
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\formaltablewidth}>{\raggedright\arraybackslash}p{0.29\formaltablewidth}>{\raggedright\arraybackslash}p{0.53\formaltablewidth}@{}}
+\caption{Pemetaan kebutuhan fungsional ke kasus penerimaan.}\label{tab:b4-uji-fungsional}\\
+\toprule
+\judulkolom{Kasus dan Kebutuhan} & \judulkolom{Kondisi Awal dan Masukan} & \judulkolom{Pemeriksaan untuk Keputusan Lulus} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab:b4-uji-fungsional}
+\toprule
+\judulkolom{Kasus dan Kebutuhan} & \judulkolom{Kondisi Awal dan Masukan} & \judulkolom{Pemeriksaan untuk Keputusan Lulus} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\mbox{U-01}; \mbox{KF-01} & Berkas valid; variasi kegagalan salah satu berkas setelah validasi. & Berkas berhasil memiliki identitas dan potongan yang dapat dicari. Kegagalan dilaporkan per berkas dan tidak menggagalkan seluruh berkas lain. \\
+\formalrowsep
+\mbox{U-02}; \mbox{KF-02} & Pertanyaan dengan jawaban rujukan dan rentang bukti yang diketahui. & Isi yang diwajibkan pada rujukan tercakup, tidak ada tambahan ketentuan yang bertentangan, dan sitasi dapat dicocokkan dengan sumber pendukung. \\
+\formalrowsep
+\mbox{U-03}; \mbox{KF-03} & Percakapan dua giliran; variasi rujukan ambigu, sesi tanpa riwayat, dan pergantian topik. & Rujukan semester dipertahankan ketika jelas; ambiguitas atau kehilangan riwayat ditindaklanjuti dengan permintaan konteks; topik baru tidak dipaksa mengikuti topik sebelumnya. \\
+\formalrowsep
+\mbox{U-04}; \mbox{KF-04} & Pertanyaan dua aspek dengan bukti lengkap, parsial, dan kosong. & Aspek yang didukung dijawab dengan sumber; aspek yang tidak didukung dibedakan secara eksplisit; bukti kosong tidak menghasilkan ketentuan baru. \\
+\formalrowsep
+\mbox{U-05}; \mbox{KF-05} & Permintaan pada HTTP, SSE, \emph{WebSocket}, dan Telegram; pembatalan saat proses yang mendukungnya masih berjalan. & Bentuk keluaran sesuai kontrak kanal. SSE dan \emph{WebSocket} menghasilkan satu status akhir. Proses dibatalkan tidak diikuti status selesai; keluaran parsial dibedakan dari jawaban akhir. \\
+\formalrowsep
+\mbox{U-06}; \mbox{KF-06} & Dokumen terdaftar dan kueri yang menemukannya; operasi daftar, pengindeksan ulang, dan penghapusan. & Daftar sesuai sumber tersedia. Hasil indeks sesuai konfigurasi ulang. Setelah penghapusan dan pengosongan \emph{cache} pencarian, kueri baru tidak mengembalikan identitas sumber yang dihapus, termasuk melalui perluasan graf yang diaktifkan. \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\formaltablesetup{2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\formaltablewidth}>{\raggedright\arraybackslash}p{0.8\formaltablewidth}@{}}
+\caption{Pemeriksaan kebutuhan nonfungsional.}\label{tab:b4-uji-nonfungsional}\\
+\toprule
+\judulkolom{Kasus dan Kebutuhan} & \judulkolom{Kondisi Uji dan Kriteria Penerimaan} \\
+\midrule
+\endfirsthead
+\judullanjutan{2}{tab:b4-uji-nonfungsional}
+\toprule
+\judulkolom{Kasus dan Kebutuhan} & \judulkolom{Kondisi Uji dan Kriteria Penerimaan} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\mbox{N-01}; \mbox{KNF-01} & Ambil potongan satu halaman dan lintas halaman. Identitas, petikan, rentang karakter, dan seluruh nomor halaman harus cocok dengan sumber; rujukan tidak boleh menunjuk potongan yang tidak tersedia. \\
+\formalrowsep
+\mbox{N-02}; \mbox{KNF-02} & Simulasikan kegagalan OCR dan gangguan graf dengan layanan pengganti yang terkendali. Halaman atau berkas terdampak harus dilaporkan. Gangguan perluasan tidak menghapus hasil pencarian awal yang dapat digunakan. \\
+\formalrowsep
+\mbox{N-03}; \mbox{KNF-03} & Uji pesan kosong, pesan pada batas 4.000 karakter dan satu karakter di atasnya. Pada layanan unggah sumber, uji format didukung/tidak didukung serta ukuran pada batas dan satu \emph{byte} di atasnya. Masukan sah diteruskan ke tahap berikutnya dan pelanggaran ditolak dengan penjelasan. \\
+\formalrowsep
+\mbox{N-04}; \mbox{KNF-03} & Pada pembatasan 20 permintaan per menit, periksa permintaan yang melampaui kuota, pemulihan setelah jendela waktu berlalu, serta ketersediaan pembatalan. Uji kunci administrasi pengindeksan ulang, pola masukan terlarang, dan penyamaran pola data pribadi contoh. Berkas atau kolom tambahan pada permintaan percakapan HTTP harus ditolak dengan status 422; Telegram memberi penjelasan untuk pesan nonteks; permintaan rekam pribadi tidak boleh menghasilkan klaim akses atau isi rekam. \\
+\formalrowsep
+\mbox{N-05}; \mbox{KNF-04} & Ulangi pencatatan satu kasus pada konfigurasi yang sama. Setiap keluaran harus memiliki identitas kasus dan catatan konfigurasi, korpus, serta data uji yang dapat ditemukan. Kesamaan konfigurasi tidak diartikan sebagai jaminan kesamaan kata demi kata dari LLM. \\
+\end{longtable}
+\endgroup
+
+Pada pengujian batas ukuran, berkas yang tepat berada pada batas tetap harus mempunyai struktur format yang sah. Uji batas ukuran menilai lolos atau tidaknya validasi ukuran, sedangkan keberhasilan OCR dinilai pada kasus terpisah. Demikian pula, pengujian dengan layanan pengganti memeriksa penanganan kondisi secara terkendali dan tidak dilaporkan sebagai bukti keberhasilan integrasi dengan penyedia nyata.
+
+\begin{samepage}
+\subsection{Pengukuran Kualitas Konteks, Jawaban, dan Sitasi}\label{sec:b4-metrik}
+
+Gambar~\ref{fig:b4-peta-evaluasi} memetakan objek yang dibandingkan pada setiap penilaian. Pembedaan ini memungkinkan kesalahan pencarian, pembentukan jawaban, dan dukungan sitasi diperiksa sesuai bukti yang relevan.
+\end{samepage}
+
+\begin{figure}[H]
+\centering
+\singlespacing
+\input{figures/peta-evaluasi-bab4}
+\caption{Peta objek dan metrik evaluasi kualitas RAG. Dua panah yang menuju metrik menyatakan pasangan objek penilaian, bukan urutan eksekusi.}\label{fig:b4-peta-evaluasi}
+\end{figure}
+
+\emph{Passage Recall}@$k$ mengukur proporsi rentang bukti rujukan yang ditemukan pada $k$ potongan utama. Suatu rentang dinyatakan ditemukan jika seluruh isinya tercakup oleh satu atau gabungan beberapa potongan dari dokumen yang sama; celah yang hanya berisi spasi diperbolehkan. Beberapa kemunculan alternatif untuk bukti yang sama dihitung sebagai satu bukti, sehingga penemuan berulang tidak menaikkan jumlah bukti rujukan. Kecocokan ditentukan melalui identitas dokumen dan rentang sumber, bukan hanya nama berkas. Cakupan setelah penambahan tetangga atau perluasan graf dilaporkan terpisah sebagai cakupan konteks akhir. Pertanyaan tanpa bukti rujukan dan rujukan yang tidak dapat diverifikasi ditandai tidak dapat dinilai serta dilaporkan jumlahnya, bukan diberi skor nol.
+
+\emph{Context Recall}, \emph{Faithfulness}, dan \emph{Factual Correctness} mengikuti definisi pada Bab II dan pasangan objek pada Gambar~\ref{fig:b4-peta-evaluasi}. Versi RAGAS, model penilai, instruksi penilaian, dan mode metrik dicatat agar perubahan skor dapat ditelusuri.
+
+Pemeriksaan sitasi membedakan cakupan dan ketepatan dukungan sesuai dua baris terakhir gambar. Penilai mencocokkan klaim, petikan, dan halaman asal; nomor sitasi yang valid belum membuktikan dukungan terhadap klaim. Sumber rusak atau tidak tersedia menghasilkan penandaan tidak dapat dinilai, disertai alasan dan jumlahnya.
+
+Skenario bukti parsial, bukti kosong, dan percakapan lanjutan menggunakan aturan U-03 serta U-04. Hasilnya dilaporkan sebagai jumlah kasus lulus dibanding jumlah kasus yang diperiksa, dengan rincian kegagalan. Untuk skor otomatis, hasil per pertanyaan dipertahankan dan ringkasannya disertai jumlah data, sebaran skor, serta jumlah penilaian gagal atau tidak tersedia. Perbandingan konfigurasi menggunakan pertanyaan yang sama. Skor dari sumber dan kondisi berbeda tidak ditafsirkan sebagai peningkatan yang disebabkan satu komponen saja.
+
+Artefak pengujian memuat inventaris sumber, versi data uji, konfigurasi pelaksanaan, konteks hasil pencarian, jawaban, sitasi, status proses, dan keputusan per kasus. Catatan tersebut menjadi dasar untuk menghubungkan kegagalan dengan ekstraksi dokumen, pencarian bukti, pembentukan jawaban, atau penyajian kanal. Kesimpulan evaluasi dibatasi pada korpus, data uji, dan konfigurasi yang dilaporkan.

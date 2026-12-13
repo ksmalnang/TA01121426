@@ -3,91 +3,213 @@
 % Silahkan edit sesuai kebutuhan, baik menambah atau mengurangi \section, \subsection
 %==================================================================
 
-\chapter[TINJAUAN PUSTAKA]{\\ TINJAUAN PUSTAKA}
+\chapter{LANDASAN TEORI}
 
-\section{Teori Dasar Komponen Elektronika}
-Bagian ini membahas teori dasar mengenai komponen elektronika yang digunakan dalam perancangan sistem. Setiap komponen memiliki karakteristik khusus yang mempengaruhi kinerja keseluruhan sistem. Pemahaman tentang karakteristik komponen-komponen ini sangat penting dalam mengoptimalkan fungsi dan stabilitas rangkaian.
+Bab ini menguraikan landasan teori dan penelitian terdahulu yang mendasari pembangunan serta evaluasi PASsistant sebagai \emph{chatbot} pelayanan informasi akademik berbasis \emph{Retrieval-Augmented Generation} (RAG).
 
-\subsection{Jenis dan Karakteristik Komponen Pasif}
-Komponen pasif seperti resistor, kapasitor, dan induktor memiliki fungsi dasar dalam pengaturan arus dan tegangan dalam sirkuit. Bagian ini menguraikan jenis-jenis komponen pasif serta karakteristik utama yang mempengaruhi performa dan fungsi komponen tersebut dalam sirkuit elektronika.
+\section{Teori yang Digunakan}
+Pembahasan mengikuti hubungan antara pengolahan dokumen, pencarian bukti, pengelolaan konteks percakapan, dan penyusunan jawaban bersitasi. Hubungan tersebut menjadi dasar untuk menilai kecukupan bukti, kesesuaian jawaban, serta keterlacakan sumber. Kajian penelitian terdahulu digunakan untuk merumuskan fokus evaluasi pada dokumen akademik Program Studi Teknik Informatika Universitas Pasundan.
 
-\subsection{Jenis dan Karakteristik Komponen Aktif}
-Komponen aktif, seperti transistor, dioda, dan IC, memainkan peran penting dalam penguatan dan pengaturan sinyal. Bagian ini menjelaskan berbagai jenis komponen aktif yang digunakan dalam proyek serta karakteristik utamanya, yang menentukan efektivitas dan efisiensi sistem elektronika.
+Landasan teori disusun berdasarkan peran setiap konsep dalam alur tanya jawab berbasis dokumen. Konsep \emph{chatbot}, LLM, dan RAG menjelaskan cara sistem menanggapi pertanyaan; pengolahan dokumen dan \emph{retrieval} menjelaskan penyiapan serta pemilihan bukti; sedangkan \emph{grounding}, sitasi, dan evaluasi menjelaskan pemeriksaan dasar jawaban. Metode pengembangan perangkat lunak dan teknologi pendukung melengkapi pembahasan sebagai acuan penerapan konsep tersebut pada rancangan sistem.
 
-\subsection{Peran dan Fungsi Modul dalam Sistem Elektronika}
-Modul-modul elektronika memberikan fungsionalitas tambahan yang membantu dalam memperkuat performa sistem. Bagian ini mengulas modul-modul yang sering digunakan, seperti modul daya atau komunikasi, serta peran masing-masing dalam mendukung integrasi sistem yang lebih efisien.
+\subsection{\emph{Chatbot} Pelayanan Akademik}
+\emph{Chatbot} pelayanan akademik merupakan antarmuka percakapan yang membantu pengguna memperoleh informasi tentang layanan pendidikan. Melalui antarmuka tersebut, mahasiswa dapat mengajukan pertanyaan dalam bentuk kalimat sehari-hari, misalnya mengenai persyaratan atau urutan suatu prosedur. Page dan Gehlbach \cite{ref-2} meneliti pemanfaatan asisten virtual untuk membantu calon mahasiswa menyelesaikan proses administrasi menuju perkuliahan. Studi itu memberi contoh penggunaan percakapan sebagai kanal bantuan ketika informasi yang dibutuhkan berkaitan dengan beberapa tahapan administratif.
 
-\subsection{Analisis Daya dan Efisiensi Komponen}
-Analisis daya dan efisiensi komponen adalah aspek penting dalam desain sistem yang hemat energi. Bagian ini membahas cara-cara mengevaluasi dan mengoptimalkan daya yang dikonsumsi oleh komponen, yang berperan dalam meningkatkan efisiensi energi dari sistem secara keseluruhan.
+Kebutuhan informasi akademik dapat dibedakan menurut jenis bukti yang diperlukan untuk menjawabnya. Pertanyaan mengenai persyaratan atau prosedur umum dapat dijawab apabila ketentuannya tersedia di dokumen. Pertanyaan mengenai status permohonan seorang mahasiswa memerlukan data transaksi atau konfirmasi petugas. Perbedaan tersebut menentukan batas kewenangan \emph{chatbot} berbasis dokumen. Dalam penelitian ini, pelayanan akademik dibatasi pada bantuan menemukan dan memahami informasi tertulis yang relevan dengan Program Studi Teknik Informatika Universitas Pasundan.
 
-\section{Sistem dan Teknik Rangkaian Elektronika}
-Bagian ini membahas berbagai sistem dan teknik yang digunakan dalam perancangan rangkaian elektronika, baik analog maupun digital. Setiap teknik ini memungkinkan sistem berfungsi dengan lebih efektif sesuai dengan kebutuhan aplikasi.
+Trienes \emph{et al.} \cite{ref-3} menerapkan RAG pada Marcel untuk menjawab pertanyaan calon mahasiswa mengenai penerimaan di perguruan tinggi. Contoh ini menunjukkan pentingnya menghubungkan pertanyaan dalam bahasa pengguna dengan dokumen yang memuat ketentuan. Pada konteks program studi, tantangannya antara lain membedakan prosedur yang menggunakan istilah serupa dan mempertahankan rincian seperti pihak yang berwenang, syarat, atau urutan langkah. Jawaban dapat singkat selama rincian yang menentukan keberlakuan ketentuan tetap dipertahankan.
 
-\subsection{Konsep Dasar Rangkaian Analog}
-Rangkaian analog digunakan untuk memproses sinyal kontinu dan memainkan peran penting dalam berbagai aplikasi. Bagian ini menjelaskan prinsip-prinsip dasar yang digunakan dalam rangkaian analog, termasuk elemen-elemen utamanya dan penggunaannya.
+\subsection{\emph{Large Language Model}}
+\emph{Large language model} (LLM) merupakan model bahasa berskala besar yang mempelajari pola dari korpus teks untuk memproses dan menghasilkan bahasa. Vaswani \emph{et al.} \cite{ref-11} memperkenalkan arsitektur Transformer yang menggunakan mekanisme \emph{attention} untuk membentuk representasi \emph{token} dengan mempertimbangkan \emph{token} lain pada urutan masukan. Pada model generatif autoregresif seperti GPT-3, teks dibentuk dengan memprediksi \emph{token} berikutnya berdasarkan masukan dan \emph{token} yang telah dihasilkan \cite{ref-12}.
 
-\subsection{Konsep Dasar Rangkaian Digital}
-Rangkaian digital beroperasi dengan sinyal diskrit, cocok untuk pemrosesan informasi digital. Bagian ini menguraikan prinsip dasar rangkaian digital serta komponen-komponen utama yang mendukung fungsi-fungsi digital dalam proyek ini.
+Instruksi, pertanyaan, dan kutipan sumber dapat diberikan melalui \emph{prompt}. Brown \emph{et al.} \cite{ref-12} menunjukkan bahwa model dapat menyesuaikan keluarannya dengan tugas yang dinyatakan dalam masukan, termasuk melalui beberapa contoh, tanpa memperbarui parameter saat inferensi. Dalam \emph{chatbot} akademik, kemampuan tersebut berguna untuk merangkum ketentuan, menyusun langkah berurutan, dan menyesuaikan redaksi jawaban dengan pertanyaan mahasiswa.
 
-\subsection{Teknik Pengolahan Sinyal pada Sistem Elektronika}
-Pengolahan sinyal adalah proses penting untuk interpretasi informasi dari lingkungan. Bagian ini membahas metode umum dalam pengolahan sinyal yang diterapkan pada sistem elektronika, termasuk teknik yang digunakan dalam pemfilteran atau pemrosesan data.
+Kelancaran bahasa dan dukungan bukti merupakan dua aspek yang perlu diperiksa secara terpisah. Sebuah jawaban dapat terbaca jelas meskipun angka, pengecualian, atau pihak yang disebutkan berbeda dari ketentuan. Pengetahuan yang tersimpan dalam parameter juga mengikuti data yang dipakai untuk melatih model. Lewis \emph{et al.} \cite{ref-4} memasangkan model generatif dengan memori eksternal berupa indeks dokumen agar informasi yang digunakan dalam menjawab pertanyaan dapat diambil dari sumber terpisah. Dalam layanan akademik, susunan tersebut memungkinkan dokumen yang berlaku dipilih sebagai konteks bagi LLM.
 
-\subsection{Pengkabelan dan Pengaturan Sirkuit untuk Keandalan Sistem}
-Pengkabelan dan tata letak yang baik meningkatkan keandalan sistem secara keseluruhan. Bagian ini menguraikan teknik pengkabelan dan pengaturan sirkuit yang efektif, serta bagaimana hal ini dapat mempengaruhi performa sistem.
+\subsection{\emph{Retrieval-Augmented Generation}}
+\emph{Retrieval-augmented generation} (RAG) adalah pendekatan yang menggabungkan pencarian informasi dengan model generatif. Lewis \emph{et al.} \cite{ref-4} memperkenalkan model yang memadukan pengetahuan parametrik pada \emph{sequence-to-sequence model} dengan memori nonparametrik berupa indeks bagian dokumen. Pada rancangan tersebut, bagian dokumen yang ditemukan menjadi kondisi tambahan bagi model saat menghasilkan teks. Prinsip ini dapat diterapkan dengan memisahkan \emph{retriever} dan LLM sebagai komponen yang dihubungkan melalui konteks masukan.
 
-\subsection{Pengendalian dan Penggerak (Motor Driver, Relay, dsb.)}
-Bagian ini menjelaskan penggunaan penggerak seperti motor driver dan relay untuk menggerakkan komponen mekanis. Diperlukan teknik pengendalian khusus untuk memastikan bahwa setiap penggerak bekerja sesuai dengan tujuan sistem.
+Terdapat dua alur utama. Pada alur penyiapan, dokumen diolah menjadi bagian teks yang dapat dicari, kemudian diindeks bersama metadata sumber. Pada alur tanya jawab, \emph{retriever} memilih bagian teks berdasarkan pertanyaan. Bagian yang terpilih disusun menjadi konteks untuk LLM, disertai metadata yang memungkinkan sumber jawaban ditelusuri. Gambar~\ref{fig-2.1} memperlihatkan hubungan kedua alur tersebut. Tahap ekstraksi atau OCR dan pencatatan metadata pada gambar menunjukkan penyesuaian pengolahan sumber untuk kebutuhan pelayanan informasi akademik.
 
-\section{Teknologi yang Digunakan}
-Bagian ini mengulas teknologi yang umum digunakan dalam proyek berbasis elektronika, seperti mikrokontroler, sensor, aktor, dan teknologi komunikasi nirkabel. Teknologi ini memungkinkan sistem untuk merespons lingkungan dan berinteraksi dengan pengguna.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/rag-bab2-imagegen.png}
+\caption{Alur konseptual penyiapan dokumen dan tanya jawab berbasis RAG. Disusun berdasarkan prinsip RAG dari Lewis \emph{et al.} \cite{ref-4}, dengan penambahan pengolahan dokumen dan metadata sumber untuk pelayanan informasi akademik.}\label{fig-2.1}
+\end{figure}
+\FloatBarrier
 
-\subsection{Mikrokontroler dan Mikroprosesor}
-Mikrokontroler dan mikroprosesor berfungsi sebagai unit pemrosesan utama dalam sistem elektronika. Bagian ini menguraikan arsitektur dasar, bahasa pemrograman yang relevan, serta protokol komunikasi yang sering digunakan dalam proyek ini.
 
-\subsection{Sensor dan Aktuator}
-Sensor dan aktuator memungkinkan interaksi sistem dengan lingkungannya. Bagian ini membahas jenis-jenis sensor yang digunakan, cara kerja, dan integrasinya ke dalam sistem agar sistem dapat mengumpulkan data dan merespons secara aktif.
+Pertanyaan mengenai tahapan suatu prosedur dapat memerlukan potongan teks dari dua halaman. Misalnya, satu halaman memuat persyaratan dan halaman berikutnya memuat langkah pengajuan. Apabila hanya halaman kedua yang ditemukan, model menerima konteks yang cukup untuk menjelaskan langkah, tetapi belum cukup untuk menjelaskan persyaratan. Apabila kedua halaman ditemukan, model masih perlu menafsirkan hubungan keduanya dan menghubungkan setiap klaim dengan sumber yang sesuai \cite{ref-5}. Karena itu, mutu RAG bergantung pada ketersediaan bukti, pemilihan konteks, dan penggunaan konteks dalam jawaban.
 
-\subsection{Teknologi Nirkabel}
-Teknologi nirkabel seperti Bluetooth dan Wi-Fi memungkinkan komunikasi jarak jauh dalam sistem IoT. Bagian ini menguraikan jenis teknologi nirkabel yang relevan, termasuk protokol komunikasi dan aspek keamanan yang perlu dipertimbangkan.
+\subsection{\emph{Optical Character Recognition} dan \emph{Chunking}}
+\textbf{\emph{Optical character recognition}} (OCR) merupakan proses mengenali karakter dari citra sehingga isinya dapat diproses sebagai teks. Pada dokumen akademik, kebutuhan OCR muncul terutama ketika isi halaman tersedia sebagai hasil pemindaian atau ketika ekstraksi langsung gagal memperoleh susunan teks yang dapat digunakan. Dalam dokumen bertabel, urutan pembacaan turut menentukan makna. Sebagai contoh, pemisahan judul kolom dari nilai yang berada di bawahnya dapat membuat angka kredit terbaca sebagai syarat untuk kegiatan yang berbeda. GLM-OCR merupakan salah satu model yang menggabungkan analisis tata letak dengan pengenalan isi per wilayah halaman \cite{ref-13}.
 
-\section{Metode Kontrol dan Kecerdasan Buatan}
-Bagian ini membahas metode kontrol dan kecerdasan buatan yang diterapkan dalam sistem elektronika untuk mencapai pengendalian yang lebih cerdas dan otomatis, seperti kontrol PID, logika fuzzy, dan deep learning.
+Teks hasil ekstraksi dibagi menjadi unit pencarian yang disebut \textbf{\emph{chunk}}. Batas panjang dapat dinyatakan dalam karakter atau \emph{token}, sedangkan struktur paragraf dan kalimat membantu menentukan tempat pemotongan. \textbf{\emph{Overlap}} mengulang sebagian teks pada potongan berdekatan. Gambar~\ref{fig:b2-chunking} memperlihatkan hubungan antara batas halaman, potongan, dan bagian yang diulang. Metadata sumber perlu mengikuti seluruh halaman yang dicakup oleh potongan.
 
-\subsection{Pengendalian PID (Proportional-Integral-Derivative)}
-PID adalah metode kontrol yang efektif dalam mengatur respons sistem. Bagian ini menjelaskan prinsip dasar PID, aplikasinya dalam pengaturan sistem elektronika, serta teknik tuning yang dapat meningkatkan stabilitas dan respons sistem.
+\begin{figure}[htbp]
+\centering
+\begingroup
+\singlespacing
+\includegraphics[width=\linewidth]{figures/chunking-bab2-imagegen.png}
+\endgroup
+\caption{Ilustrasi \emph{chunking} dan \emph{overlap} lintas halaman. Unit A--F bersifat skematis; bagian C--D diulang pada kedua potongan.}\label{fig:b2-chunking}
+\end{figure}
 
-\subsection{Fuzzy Logic Control}
-Logika fuzzy adalah metode kontrol fleksibel yang sering digunakan dalam sistem nonlinear. Bagian ini menjelaskan konsep dasar logika fuzzy, serta cara implementasi dan manfaatnya dalam pengendalian sistem yang kompleks.
+Bennani dan Moslonka \cite{ref-14} menemukan bahwa \emph{overlap} menambah biaya pengindeksan tanpa peningkatan kualitas yang terukur pada konfigurasi pencari dan generator mereka di \emph{Natural Questions}. Hasil tersebut menjadi alasan untuk menguji ukuran dan batas potongan pada korpus yang digunakan. Pemotongan yang memisahkan ketentuan dari pengecualiannya dapat mengurangi kecukupan bukti. Kesalahan OCR pada angka atau syarat juga perlu diperiksa terhadap halaman asli karena pencarian dan LLM menggunakan teks hasil ekstraksi.
+\FloatBarrier
 
-\subsection{Deep Learning}
-Deep learning memungkinkan sistem untuk belajar dari data, yang sangat berguna dalam aplikasi otomatisasi. Bagian ini menguraikan algoritma dasar dalam deep learning, seperti CNN dan RNN, serta penerapannya dalam pengembangan sistem IoT.
+\subsection{\emph{Information Retrieval}}
+\textbf{\emph{Information retrieval}} adalah proses memilih informasi yang relevan terhadap suatu kebutuhan pengguna. Pada RAG berbasis dokumen, satuan pencarian dapat berupa \emph{chunk}. Pencarian menghasilkan daftar potongan beserta urutan relevansinya. Daftar tersebut kemudian dibatasi sesuai jumlah bukti yang dapat diproses oleh LLM.
 
-\subsection{Perbandingan dan Pemilihan Metode yang Sesuai}
-Bagian ini membahas perbandingan antara berbagai metode kontrol yang tersedia, menjelaskan kelebihan dan kekurangannya masing-masing, serta bagaimana memilih metode yang paling sesuai untuk aplikasi proyek ini.
+\textbf{Pencarian leksikal.} \textbf{BM25} memberi bobot kecocokan istilah berdasarkan kelangkaannya dalam koleksi, frekuensi kemunculannya, dan panjang teks. Pengaruh pengulangan istilah dibatasi melalui kejenuhan frekuensi \cite{ref-15}. Pendekatan ini berguna untuk singkatan, kode, dan istilah administratif yang sesuai dengan dokumen.
 
-\section{Konsep Engineering Design Process}
-Engineering Design Process adalah metodologi sistematis yang digunakan untuk merancang sistem secara efektif. Bagian ini menguraikan prinsip utama dan langkah-langkah dari Engineering Design Process dalam konteks pengembangan sistem elektronika.
+\textbf{Pencarian semantik.} \textbf{\emph{Dense retrieval}} merepresentasikan pertanyaan dan bagian dokumen sebagai vektor atau \textbf{\emph{embedding}}. Karpukhin \emph{et al.} \cite{ref-16} menggunakan \emph{encoder} terpisah dan \emph{dot product} untuk menentukan relevansi. Ukuran lain adalah \emph{cosine similarity}, yaitu \emph{dot product} yang dinormalisasi dengan norma kedua vektor. Representasi semantik membantu menghubungkan ungkapan seperti “berhenti kuliah sementara” dengan istilah “cuti akademik”.
 
-\subsection{Pengertian dan Langkah-langkah Engineering Design Process}
-Engineering Design Process adalah proses desain iteratif yang mencakup beberapa tahapan untuk mencapai desain yang optimal. Bagian ini menjelaskan langkah-langkah dasar yang terlibat dan bagaimana proses ini diadaptasi dalam proyek ini.
+\textbf{Pencarian hibrida dan \emph{reranking}.} \textbf{\emph{Reciprocal rank fusion}} (RRF) menggabungkan daftar leksikal dan semantik berdasarkan peringkat, sehingga perbedaan skala skor tidak menghalangi penggabungan \cite{ref-17}. Skornya dinyatakan sebagai $\operatorname{RRF}(d)=\sum_i 1/(c+r_i(d))$, dengan $r_i(d)$ sebagai peringkat potongan $d$ pada daftar ke-$i$ dan $c$ sebagai konstanta positif. Daftar yang tidak memuat $d$ tidak memberi kontribusi. \emph{Reranker} kemudian dapat menilai kembali pasangan pertanyaan dan kandidat; contoh penggunaan BERT dijelaskan oleh Nogueira dan Cho \cite{ref-18}. Tahap ini terbatas pada kandidat yang telah ditemukan. Gambar~\ref{fig:b2-retrieval} merangkum salah satu alur konseptual yang menggabungkan teknik-teknik tersebut.
 
-\subsection{Aplikasi Engineering Design Process pada Proyek Elektronika}
-Bagian ini membahas penerapan Engineering Design Process dalam proyek elektronika untuk mencapai hasil desain yang optimal. Diuraikan langkah-langkah praktis dalam menerapkan metodologi ini.
+\begin{figure}[htbp]
+\centering
+\begingroup
+\singlespacing
+\includegraphics[width=\linewidth]{figures/retrieval-bab2-imagegen.png}
+\endgroup
+\caption{Ilustrasi pencarian hibrida melalui RRF dengan pilihan menggunakan \emph{reranking}. Prinsip penggabungan peringkat dan penilaian ulang kandidat mengacu pada \cite{ref-17,ref-18}.}\label{fig:b2-retrieval}
+\end{figure}
+\FloatBarrier
 
-\subsection{Studi Kasus Implementasi Engineering Design Process dalam Desain Elektronika}
-Studi kasus ini menunjukkan contoh penerapan Engineering Design Process dalam desain sistem yang relevan dengan proyek. Dengan studi kasus ini, pembaca dapat memahami implementasi proses desain secara nyata.
+\textbf{Pencarian dengan graf.} Graf dapat mewakili hubungan antara entitas, misalnya hubungan antara suatu kegiatan akademik, dokumen persyaratan, dan prosedur yang terkait. Edge \emph{et al.} \cite{ref-19} menggunakan graf entitas dan ringkasan komunitas untuk menjawab pertanyaan yang menuntut rangkuman lintas koleksi. Graf juga dapat digunakan untuk memperluas bukti dari hasil pencarian awal. Dalam pola perluasan tersebut, hubungan pada graf membantu mengusulkan potongan lain, sedangkan bukti yang diteruskan ke model tetap berupa teks dokumen. Kegunaannya bergantung pada ketepatan hubungan yang direkam dan relevansi tambahan bukti terhadap pertanyaan.
+\FloatBarrier
 
-\subsection{Teknik Evaluasi dan Optimasi Desain}
-Teknik evaluasi dan optimasi desain merupakan langkah penting dalam proses desain yang berkelanjutan. Bagian ini menjelaskan metode yang digunakan untuk mengevaluasi dan menyempurnakan desain agar mencapai hasil terbaik.
+\subsection{Konteks Percakapan dan \emph{Query Rewriting}}
+Pertanyaan lanjutan dalam percakapan sering menghilangkan subjek yang sudah disebut. Setelah pengguna bertanya tentang prosedur cuti akademik, misalnya, “Siapa yang harus menyetujui pengajuannya?” mengandung rujukan yang dapat dipahami dari giliran sebelumnya. Jika hanya kalimat terakhir yang digunakan untuk pencarian, kata “pengajuannya” dapat mengarah pada prosedur lain. Elgohary \emph{et al.} \cite{ref-20} mendefinisikan tugas penulisan ulang pertanyaan dalam konteks sebagai penyusunan pertanyaan mandiri yang tetap mempertahankan maksud dan jawaban dari pertanyaan semula.
 
-\section{Penelitian Terdahulu yang Relevan}
-Bagian ini berisi ulasan terhadap penelitian terdahulu yang relevan dengan proyek ini. Tujuannya adalah untuk melihat pendekatan yang telah digunakan, menemukan kelebihan dan kekurangannya, serta mengidentifikasi inovasi yang dapat dikembangkan.
+Pada contoh tersebut, pertanyaan dapat ditulis ulang menjadi “Siapa yang harus menyetujui pengajuan cuti akademik?” Perubahan ini membawa nama prosedur dari percakapan ke kueri pencarian. Riwayat berfungsi untuk menafsirkan rujukan pengguna, sedangkan isi dokumen berfungsi sebagai bukti untuk menentukan pihak yang memberi persetujuan. Dengan pembagian fungsi tersebut, klaim dari jawaban sebelumnya tetap perlu diperiksa terhadap dokumen ketika dipakai untuk menjawab pertanyaan lanjutan.
 
-\subsection{Tinjauan Penelitian Terdahulu tentang Proyek Serupa}
-Bagian ini membahas penelitian terdahulu yang serupa dengan proyek ini. Tinjauan ini bertujuan untuk memahami bagaimana proyek ini dapat memberikan kontribusi yang berbeda atau lebih baik.
+Keputusan menggunakan riwayat bergantung pada hubungan antarpertanyaan. Topik sebelumnya dapat membantu saat pengguna melanjutkan pertanyaan yang sama, sedangkan pergantian topik memerlukan kueri berdasarkan topik yang baru. Jika pengguna merujuk pada salah satu dari beberapa prosedur yang telah disebut, penulisan ulang membutuhkan konteks yang cukup untuk menentukan rujukannya. Dalam keadaan ambigu, pertanyaan klarifikasi dapat membantu menetapkan prosedur yang dimaksud sebelum pencarian dilakukan.
 
-\subsection{Analisis Kekurangan dan Kelebihan Metode pada Penelitian Terdahulu}
-Setiap metode yang digunakan dalam penelitian terdahulu memiliki kelebihan dan kekurangan. Bagian ini mengidentifikasi aspek yang perlu diperbaiki atau dikembangkan lebih lanjut berdasarkan analisis metode-metode tersebut.
+\subsection{\emph{Grounding} dan Sitasi}
+\textbf{\emph{Grounding}} menghubungkan klaim pada jawaban dengan informasi yang tersedia dalam konteks. Pada layanan akademik, klaim mengenai batas waktu, jumlah kredit, atau syarat pendaftaran perlu diperiksa terhadap dokumen sumber. Sitasi memberikan petunjuk kepada pengguna untuk memeriksa klaim tersebut melalui identitas dokumen dan, jika tersedia, nomor halaman. Ketika satu jawaban berisi beberapa ketentuan, halaman yang mendukung tiap ketentuan dapat berbeda.
 
-\subsection{Inovasi dan Kontribusi yang Dibawa dalam Penelitian Ini}
-Penelitian ini membawa inovasi tertentu yang berkontribusi dalam memperkaya hasil penelitian sebelumnya. Bagian ini menjelaskan kontribusi utama proyek ini terhadap bidang elektronika, serta perbedaan yang ditawarkan.
+Gao \emph{et al.} \cite{ref-5} membedakan \emph{citation recall} dan \emph{citation precision} dalam evaluasi sitasi. Pertama, apakah pernyataan yang membutuhkan bukti memiliki sitasi yang mendukungnya. Kedua, apakah setiap sitasi yang diberikan benar-benar berkontribusi pada dukungan atas pernyataan terkait. Sebagai contoh, halaman yang menjelaskan persyaratan dapat mendukung daftar berkas. Klaim tentang tanggal pengumpulan membutuhkan halaman yang memuat jadwal, meskipun kedua halaman berasal dari dokumen yang sama. Perbedaan tersebut penting karena pemeriksaan nama dokumen saja belum memastikan dukungan terhadap rincian jawaban.
+
+Apabila konteks hanya mendukung sebagian pertanyaan, sistem dapat memberikan bagian jawaban yang didukung dan menyebutkan informasi yang masih belum dapat dikonfirmasi. Budiasto \emph{et al.} \cite{ref-21} menguji pendekatan \emph{adaptive refusal} pada \emph{chatbot} layanan akademik ketika bukti tidak memadai. Dalam konteks ini, respons yang menyatakan keterbatasan bukti membantu pengguna membedakan ketentuan yang dapat dirujuk dari hal yang masih memerlukan konfirmasi.
+
+\subsection{Evaluasi RAG}\label{sec:b2-evaluasi}
+Evaluasi RAG memisahkan kecukupan bukti dari mutu jawaban sebagaimana pendekatan RAGAS \cite{ref-10}. Gambar~\ref{fig:b2-metrik} menunjukkan objek yang dibandingkan oleh setiap metrik. Pemisahan tersebut membantu membedakan bukti yang tidak ditemukan dari bukti yang tersedia tetapi tidak digunakan dalam jawaban.
+
+\begin{figure}[htbp]
+\centering
+\begingroup
+\singlespacing
+\input{figures/metrik-bab2}
+\endgroup
+\caption{Peta perbandingan metrik evaluasi. Panah satu arah menunjukkan pemeriksaan dukungan atau cakupan; panah dua arah menunjukkan perbandingan dua jawaban melalui presisi dan \emph{recall}. Definisi metrik berbasis klaim mengacu pada \cite{ref-22,ref-23,ref-24}.}\label{fig:b2-metrik}
+\end{figure}
+
+Dalam penelitian ini, \textbf{\emph{Context Recall}} menggunakan varian berbasis LLM. Model penilai menguraikan jawaban rujukan menjadi klaim dan menghitung proporsi klaim yang didukung oleh konteks \cite{ref-22}. \textbf{\emph{Faithfulness}} menggunakan klaim jawaban sistem sebagai unit penilaian dukungan konteks \cite{ref-23}. Karena itu, jawaban yang hanya menyebut satu dari tiga syarat dapat memiliki \emph{Faithfulness} yang tinggi apabila syarat tersebut didukung.
+
+\textbf{\emph{Factual Correctness}} memakai \emph{natural language inference} untuk memeriksa kesesuaian klaim kedua jawaban. Dalam mode F1, skor menggabungkan presisi klaim jawaban sistem yang didukung rujukan dan \emph{recall} klaim rujukan yang tercakup dalam jawaban sistem \cite{ref-24}. Dengan demikian, jawaban parsial yang didukung konteks tetap dapat memperoleh skor lebih rendah karena cakupannya terbatas.
+
+Karpukhin \emph{et al.} \cite{ref-16} menilai kemampuan pencarian dengan memeriksa apakah setidaknya satu dari $k$ hasil teratas mengandung jawaban. Pada penelitian ini, \textbf{\emph{Passage Recall}@$k$} didefinisikan untuk mengukur proporsi rentang bukti rujukan yang tercakup dalam $k$ potongan utama. Satu pertanyaan dapat mempunyai beberapa rentang bukti, misalnya kutipan yang memuat persyaratan dan kutipan lain yang memuat pengecualian. Untuk pertanyaan $q$ dengan himpunan bukti rujukan $E_q$ yang tidak kosong, pengukurannya dinyatakan sebagai
+\begin{equation}
+\mathrm{PR}_{k}(q)=\frac{\sum_{e\in E_q} I(e,C_k(q))}{|E_q|},
+\label{eq:b2-passage-recall}
+\end{equation}
+dengan $C_k(q)$ sebagai himpunan $k$ potongan utama hasil pencarian. Fungsi $I(e,C_k(q))$ bernilai satu apabila seluruh rentang bukti $e$ tercakup oleh satu atau gabungan potongan dari dokumen yang sama, dan bernilai nol apabila tidak tercakup. Bukti yang ditemukan berulang tetap dihitung satu kali. Dengan demikian, ukuran ini menilai cakupan bukti rujukan pada setiap pertanyaan, sedangkan ukuran yang digunakan Karpukhin \emph{et al.} menilai keberhasilan menemukan setidaknya satu bagian yang mengandung jawaban. Aturan pencocokan rentang dan pelaporan konteks setelah perluasan dijelaskan pada Subbab~\ref{sec:b4-metrik}.
+
+Skor ketiga metrik berbasis LLM merupakan hasil penilaian model terhadap masukan yang disediakan. Model penilai dapat keliru dalam memisahkan klaim atau menentukan dukungan, sedangkan jawaban rujukan yang tidak lengkap dapat memengaruhi penilaian cakupan jawaban. Oleh karena itu, versi RAGAS, model penilai, instruksi, mode metrik, serta pengaturan penguraian klaim yang digunakan perlu dicatat. Pengaturan tersebut menentukan cara skor diperoleh dan menjadi bagian dari informasi yang diperlukan untuk menafsirkan serta mengulangi penilaian.
+
+Dukungan konteks juga perlu dibedakan dari kesesuaian dengan dokumen asli. Apabila OCR salah mengenali angka dan jawaban sistem mengikuti angka tersebut, \emph{Faithfulness} dapat tetap tinggi meskipun jawaban berbeda dari ketentuan pada halaman sumber. Demikian pula, kesesuaian dengan jawaban rujukan belum memastikan bahwa rujukan memakai edisi dokumen yang berlaku. Karena itu, evaluasi mencakup pemeriksaan manual terhadap jawaban rujukan, angka, syarat, pengecualian, serta kecocokan klaim dan sitasinya dengan dokumen asal. Rancangan pemeriksaan tersebut, pencatatan konfigurasi, dan penanganan kasus yang tidak dapat dinilai dijelaskan pada Subbab~\ref{sec:b4-uji}.
+\FloatBarrier
+
+\subsection{\emph{Extreme Programming}}
+\emph{Extreme Programming} (XP) merupakan metode pengembangan perangkat lunak yang menekankan komunikasi, kesederhanaan, umpan balik, keberanian, dan rasa hormat. Pressman \cite[hlm. 72–77]{ref-9} menjabarkan XP melalui empat aktivitas, yaitu \emph{planning}, \emph{design}, \emph{coding}, dan \emph{testing}. Keempat aktivitas tersebut saling memberi masukan. Skenario penggunaan memberi dasar bagi rancangan dan pengujian, sementara temuan dari pengujian dapat mengarahkan perbaikan.
+
+Pada \emph{planning}, kebutuhan dinyatakan melalui \emph{user story} yang menggambarkan kemampuan sistem dari sudut pandang pengguna. Pada \emph{design}, rancangan dibuat sesederhana mungkin untuk memenuhi kebutuhan yang sedang dikerjakan. Pada \emph{coding}, rancangan diwujudkan dan struktur internal dapat diperbaiki melalui \emph{refactoring}. Pada \emph{testing}, pengujian unit memeriksa perilaku komponen, sedangkan pengujian penerimaan mengacu pada kemampuan yang diharapkan pengguna \cite[hlm. 73–77]{ref-9}.
+
+Dalam penelitian ini, XP menjadi acuan kegiatan pengembangan perangkat lunak. RAG menyediakan pendekatan teknis untuk menjawab pertanyaan berdasarkan dokumen. Sebagai contoh, kebutuhan agar mahasiswa dapat memeriksa sumber jawaban dapat dinyatakan sebagai \emph{user story}. Kebutuhan tersebut menuntun rancangan penelusuran bukti dan menghasilkan skenario penerimaan berupa jawaban yang menyertakan sumber yang sesuai. Rincian penerapan aktivitas XP dibahas pada Subbab 3.1.1.
+
+\subsection{Teknologi Pendukung}
+Teknologi pendukung dikelompokkan menurut fungsinya pada Tabel~\ref{tab:b2-teknologi}. Pengelompokan ini menghubungkan perangkat pengembangan, layanan aplikasi, pencarian bukti, dan pengujian dengan konsep yang telah dibahas. Rancangan hubungan antarkomponen dijelaskan pada Bab IV.
+
+\input{tables/teknologi-bab2}
+
+Pada lingkungan pengembangan, Python menyediakan bahasa dan pustaka untuk pengolahan dokumen serta komunikasi antarkomponen \cite{ref-25}. uv mengelola dependensi melalui \texttt{pyproject.toml} dan \texttt{uv.lock}; berkas kunci mencatat versi paket yang dipilih beserta dependensi tidak langsung \cite{ref-26}. Versi lingkungan aktual perlu dicatat bersama konfigurasi pengujian agar perubahan hasil dapat ditelusuri.
+
+Pada layanan aplikasi, FastAPI mendefinisikan kontrak API, Uvicorn menjalankan server ASGI, dan Pydantic memvalidasi struktur data berdasarkan anotasi tipe \cite{ref-27,ref-28,ref-29}. Validasi dapat memastikan bahwa respons memiliki teks dan daftar sumber. Dukungan sumber terhadap isi jawaban tetap memerlukan pemeriksaan klaim.
+
+LangGraph mengatur alur melalui \emph{node}, \emph{edge}, dan \emph{state} bersama. Jalur bersyarat menentukan tahap berikutnya, sedangkan mekanisme \emph{checkpoint} dan \emph{streaming} mendukung penyimpanan keadaan serta penyampaian pembaruan proses \cite{ref-30}. LangChain Core menyediakan antarmuka dasar bagi pesan, model, dan komponen lain \cite{ref-31}. Penerapan alur percakapan dibahas pada Subbab~\ref{sec:b4-alur}.
+
+Qdrant menyimpan data dalam \emph{collection}; setiap \emph{point} dapat membawa vektor dan \emph{payload} berisi teks serta metadata sumber \cite{ref-34}. FastEmbed BM25 menyediakan representasi leksikal berupa \emph{sparse embedding} untuk melengkapi pencarian semantik \cite{ref-35}. Pengaitan identitas potongan, teks, dan halaman mendukung penelusuran hasil pencarian ke dokumen asal.
+
+Neo4j menggunakan \emph{property graph} yang terdiri atas simpul, relasi berarah, dan atribut \cite{ref-41}. Dalam perluasan bukti, relasi antarkonsep perlu dihubungkan dengan teks pendukung agar hasilnya dapat diperiksa. Rancangan penggunaan graf sebagai komponen opsional dijelaskan pada Subbab~\ref{sec:b4-data} dan~\ref{sec:b4-retrieval}.
+
+TypeSafe Jev menghasilkan keputusan terstruktur berdasarkan \emph{state} dan pertanyaan bertipe tertentu. Dokumentasinya menyebut pendekatan ini sebagai \emph{System One model} \cite{ref-38}. Tabel~\ref{tab-2.1} merangkum tiga tipe pertanyaan yang dapat digunakan untuk memilih jalur atau menilai konteks.
+
+\begin{table}[htbp]
+\centering
+\caption{Tipe pertanyaan pada TypeSafe Jev.}\label{tab-2.1}
+\begingroup
+\formaltablesetup{3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\formaltablewidth}>{\raggedright\arraybackslash}p{0.36\formaltablewidth}>{\raggedright\arraybackslash}p{0.41\formaltablewidth}@{}}
+\toprule
+\judulkolom{Tipe Pertanyaan} & \judulkolom{Fungsi} & \judulkolom{Bentuk Keluaran} \\
+\midrule
+\emph{Choice} & Memilih satu opsi dari himpunan yang sudah ditentukan & Opsi terpilih, distribusi probabilitas, dan nilai \emph{confidence} \cite{ref-39} \\
+\formalrowsep
+\emph{Score} & Menilai konteks berdasarkan tingkat pada suatu skala & Skor dan informasi penilaian menurut skala yang ditentukan \cite{ref-38} \\
+\formalrowsep
+\emph{Noul} & Menilai pertanyaan ya atau tidak & Nilai 0–1 yang menyatakan probabilitas jawaban “ya” \cite{ref-40} \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+\FloatBarrier
+
+Nilai probabilitas atau \emph{confidence} digunakan bersama ambang penerimaan untuk menetapkan tindakan berikutnya. Opsi, deskripsi pertanyaan, dan aturan penanganan keluaran menentukan bagaimana keputusan model diterapkan oleh aplikasi.
+
+Pengujian perilaku perangkat lunak menggunakan pytest, termasuk \emph{fixture} dan \emph{test double} untuk mengendalikan keadaan serta respons dependensi \cite{ref-43}. RAGAS mendukung penilaian konteks dan jawaban sesuai metrik pada Subbab~\ref{sec:b2-evaluasi}. Hasil kedua pemeriksaan dihubungkan dengan kebutuhan dan protokol evaluasi pada Subbab~\ref{sec:b4-uji}.
+
+\section{Penelitian Terdahulu}\label{sec-2.02}
+Kajian penelitian terdahulu difokuskan pada tiga hal, yaitu pemanfaatan \emph{chatbot} dalam layanan perguruan tinggi, pencarian bukti pada sistem RAG, serta pemeriksaan dukungan sumber terhadap jawaban. Studi yang dibahas dipilih berdasarkan keterkaitannya dengan kebutuhan PASsistant, khususnya penelusuran ketentuan, penyajian sitasi, dan penanganan bukti yang tidak memadai. \Tabref{tab-2.2} merangkum objek, pendekatan, dan evaluasi setiap studi sebagai dasar untuk membahas kesesuaian temuan serta fokus pengujian pada penelitian ini.
+
+\begingroup
+\formaltablesetup{4}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.06\formaltablewidth}>{\raggedright\arraybackslash}p{0.2\formaltablewidth}>{\raggedright\arraybackslash}p{0.32\formaltablewidth}>{\raggedright\arraybackslash}p{0.42\formaltablewidth}@{}}
+\caption{Perbandingan penelitian terdahulu.}\label{tab-2.2}\\
+\toprule
+\judulkolom{No.} & \judulkolom{Penelitian} & \judulkolom{Objek dan Pendekatan} & \judulkolom{Evaluasi dan Relevansi} \\
+\midrule
+\endfirsthead
+\judullanjutan{4}{tab-2.2}
+\toprule
+\judulkolom{No.} & \judulkolom{Penelitian} & \judulkolom{Objek dan Pendekatan} & \judulkolom{Evaluasi dan Relevansi} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+1 & Page dan Gehlbach \cite{ref-2} & Asisten virtual untuk membantu calon mahasiswa menyelesaikan tahapan administrasi sebelum mulai kuliah. & Studi eksperimental menilai penyelesaian proses administrasi dan pendaftaran. Kajian ini berkaitan dengan penggunaan kanal percakapan pada layanan perguruan tinggi. \\
+\formalrowsep
+2 & Lewis \emph{et al.} \cite{ref-4} & RAG yang memasangkan pencarian bagian dokumen dengan model generatif pada tugas yang membutuhkan pengetahuan eksternal. & Eksperimen pada beberapa tugas NLP, termasuk tanya jawab domain terbuka. Studi ini menjadi dasar pemisahan pencarian bukti dari penyusunan jawaban. \\
+\formalrowsep
+3 & Gao \emph{et al.} \cite{ref-5} & ALCE, \emph{benchmark} untuk evaluasi teks yang dihasilkan LLM beserta sitasinya. & Menguji kelancaran, ketepatan jawaban, dan dukungan sitasi. Prinsip penilaian sitasinya relevan untuk memeriksa klaim akademik yang merujuk ke dokumen. \\
+\formalrowsep
+4 & Trienes \emph{et al.} \cite{ref-3} & Marcel, asisten penerimaan mahasiswa berbasis RAG dengan \emph{retriever} yang memetakan pertanyaan ke entri FAQ. & Pada set uji 95 pertanyaan, konfigurasi FAQ dengan MiniLM memperoleh MRR 0,70, dibandingkan 0,40 pada \emph{baseline} BM25 dan \emph{dense retrieval} yang dipakai penulis. Evaluasi generasi turut membedakan pertanyaan yang dapat dan tidak dapat dijawab dari dokumen. \\
+\formalrowsep
+5 & Yafie \emph{et al.} \cite{ref-44} & \emph{Chatbot} informasi kampus berbasis RAG dengan \emph{embedding} multibahasa dan rujukan ke halaman dokumen. & Mengevaluasi pencarian dan jawaban pada 100 pertanyaan, dengan akurasi jawaban 84\% pada set uji tersebut. Kegunaan dinilai dengan melibatkan 30 partisipan. Rujukan halaman dan pemisahan evaluasi pencarian dari evaluasi jawaban relevan dengan penelitian ini. \\
+\formalrowsep
+6 & Budiasto \emph{et al.} \cite{ref-21} & \emph{Chatbot} layanan akademik berbahasa Indonesia yang memakai RAG dan \emph{adaptive refusal}. & Eksperimen menggunakan 12 dokumen resmi dan 160 pertanyaan. Pada konfigurasi akhir, sistem menolak 16 pertanyaan yang memang diharapkan ditolak. Cakupan uji penolakan terbatas pada skenario yang disiapkan penulis. \\
+\end{longtable}
+\endgroup
+
+
+Konteks pelayanan menentukan bentuk keberhasilan yang dapat diukur. Page dan Gehlbach \cite{ref-2} menilai dampak bantuan percakapan terhadap proses administrasi calon mahasiswa. Trienes \emph{et al.} \cite{ref-3} menilai penggunaan RAG untuk menjawab pertanyaan penerimaan. Penelitian ini berfokus pada akses terhadap informasi tertulis di tingkat program studi, sehingga penilaiannya diarahkan pada bukti yang ditemukan, jawaban yang dihasilkan, dan keterlacakan sumber. Pengaruh terhadap penyelesaian transaksi administrasi berada di luar lingkup pengukuran.
+
+Penelitian Yafie \emph{et al.} \cite{ref-44} dan Budiasto \emph{et al.} \cite{ref-21} menjadi pembanding terdekat karena menggunakan RAG untuk layanan informasi akademik di Indonesia. Yafie \emph{et al.} menggabungkan rujukan halaman dengan evaluasi pencarian dan jawaban, sedangkan Budiasto \emph{et al.} menilai kemampuan sistem menolak pertanyaan yang tidak didukung dokumen. Kedua pendekatan tersebut memberi dasar bagi penyajian sumber dan pemisahan skenario bukti yang tidak memadai pada PASsistant. Sementara itu, evaluasi teknis Marcel berfokus pada pertanyaan satu giliran; penerapan kepada pengguna menunjukkan kesulitan ketika pertanyaan lanjutan bergantung pada konteks sebelumnya \cite[hlm.~184--186]{ref-3}. Temuan ini mendasari pemeriksaan percakapan lanjutan sebagai kelompok skenario tersendiri.
+
+Unit evaluasi pada studi-studi tersebut berbeda. Marcel menilai peringkat dokumen dan kualitas jawaban \cite{ref-3}; Yafie \emph{et al.} menilai pencarian, jawaban, dan kegunaan sistem \cite{ref-44}; sedangkan Budiasto \emph{et al.} turut menilai ketepatan keputusan penolakan \cite{ref-21}. Perbedaan korpus, pertanyaan, dan ukuran evaluasi membatasi perbandingan langsung antarskor. Hasil tersebut juga belum dapat digunakan untuk menyimpulkan kecukupan bukti pada korpus Program Studi Teknik Informatika Universitas Pasundan. Pada korpus yang dipilih, persyaratan dan pengecualian dapat tersebar di beberapa bagian, sehingga penemuan satu potongan yang relevan belum memastikan bahwa seluruh bukti untuk menjawab pertanyaan telah tersedia.
+
+Berdasarkan kebutuhan tersebut, penelitian ini mengkaji bagaimana perubahan strategi \emph{chunking} dan \emph{retrieval} memengaruhi cakupan bukti, kelengkapan jawaban, dan dukungan sumber terhadap klaim. \emph{Passage Recall}@$k$ memeriksa rentang bukti yang ditemukan, sedangkan \emph{Context Recall}, \emph{Faithfulness}, dan \emph{Factual Correctness} menilai kecukupan konteks, dukungan terhadap klaim, dan kesesuaian jawaban dengan rujukan. Pemeriksaan metadata dan sitasi menghubungkan penilaian dengan petikan serta halaman asli, termasuk hasil OCR. Skenario bukti parsial, bukti kosong, dan pertanyaan lanjutan dievaluasi secara terpisah sesuai Subbab~\ref{sec:b4-uji}.
+
+Kontribusi penelitian ini berupa penerapan PASsistant dan evaluasi teknis untuk menelusuri kegagalan pada pengolahan sumber, pencarian bukti, atau penyusunan jawaban. Hasilnya dibatasi pada dokumen, pertanyaan, dan konfigurasi yang digunakan dalam konteks program studi.

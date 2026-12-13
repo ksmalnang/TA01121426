@@ -1,0 +1,106 @@
+[
+  {
+    "id": "22b8d2af71a76161e18dd432d2cee0eefa66e412",
+    "title": "Update README.md",
+    "message": "",
+    "authors": [
+      {
+        "user": "kanungle",
+        "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6629571db5cbf5d3a3f57c6a/JIR8haxgP9Jf2cKa3dxBf.png"
+      }
+    ],
+    "date": "2026-08-20T23:23:38.000Z"
+  },
+  {
+    "id": "e499a1f8d6bec960aab5533a0941bf914e70faf9",
+    "title": "Add empty config.json in order to enable model download tracker",
+    "message": "",
+    "authors": [
+      {
+        "user": "jmzzomg",
+        "avatar": "/avatars/d46c6fe9ba6d4dac606f646a3d4accc7.svg"
+      }
+    ],
+    "date": "2025-01-20T17:35:08.000Z"
+  },
+  {
+    "id": "aa198963f12b54c80758d0e00022c8bb0feae808",
+    "title": "File extentions added",
+    "message": "\n",
+    "authors": [
+      {
+        "user": "AndrewOgn",
+        "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1666290374003-noauth.jpeg"
+      }
+    ],
+    "date": "2024-08-08T08:27:42.000Z"
+  },
+  {
+    "id": "72b414af34c445717ca2b605e2d3c526c64af8e3",
+    "title": "Extended list of stopwords",
+    "message": "\n",
+    "authors": [
+      {
+        "user": "AndrewOgn",
+        "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1666290374003-noauth.jpeg"
+      }
+    ],
+    "date": "2024-08-03T12:05:41.000Z"
+  },
+  {
+    "id": "b96634164573a71a362c944cb1fd210a03cfd17e",
+    "title": "Add a note about modifier.idf (#2)",
+    "message": "\n\n\n- Add a note about modifier.idf (834549f0352bfb722582b3fcd9c7776b0fc69b37)\n\n\nCo-authored-by: George <jmzzomg@users.noreply.huggingface.co>\n",
+    "authors": [
+      {
+        "user": "generall93",
+        "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/GEL1rwg94mG2oQL6yUg6G.jpeg"
+      },
+      {
+        "user": "jmzzomg",
+        "avatar": "/avatars/d46c6fe9ba6d4dac606f646a3d4accc7.svg"
+      }
+    ],
+    "date": "2024-07-15T14:30:26.000Z"
+  },
+  {
+    "id": "cfff50d7bf1efe2b94fcfd34bb57256aeb038950",
+    "title": "Added a model card. (#1)",
+    "message": "\n\n\n- Added a model card. (be9738f6bd7665c97fc9386a05c16ecffb8b6cee)\n- Update README.md (1d8655a6fa49e9f492196a05bedd55b636a12dfc)\n\n\nCo-authored-by: Anush Shetty  <Anush008@users.noreply.huggingface.co>\n",
+    "authors": [
+      {
+        "user": "generall93",
+        "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/GEL1rwg94mG2oQL6yUg6G.jpeg"
+      },
+      {
+        "user": "anush008",
+        "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/bTayTryq_-qM9tLAnQ4MP.png"
+      }
+    ],
+    "date": "2024-07-15T12:51:02.000Z"
+  },
+  {
+    "id": "7ae3a4f436af2849dfa49da9aec5132caac38f0c",
+    "title": "Upload stopwords.txt",
+    "message": "",
+    "authors": [
+      {
+        "user": "jmzzomg",
+        "avatar": "/avatars/d46c6fe9ba6d4dac606f646a3d4accc7.svg"
+      }
+    ],
+    "date": "2024-06-13T17:51:05.000Z"
+  },
+  {
+    "id": "53b2e0332c15c8755ae250a9b962e1747543bbc6",
+    "title": "initial commit",
+    "message": "",
+    "authors": [
+      {
+        "user": "jmzzomg",
+        "avatar": "/avatars/d46c6fe9ba6d4dac606f646a3d4accc7.svg"
+      }
+    ],
+    "date": "2024-06-13T17:47:41.000Z"
+  }
+]

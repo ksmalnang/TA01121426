@@ -1,0 +1,38 @@
+\begin{tikzpicture}[node distance=7mm and 18mm]
+\node[b4/note,font=\fontsize{10}{12}\selectfont\bfseries] at (3.2,.9) {(a) Pengindeksan awal, diulang untuk setiap berkas};
+\node[b4/accent,text width=4.1cm] (validate) at (0,0) {Validasi format dan ukuran berkas};
+\node[b4/terminal,text width=3.8cm,right=18mm of validate] (reject) {Tolak berkas dan\\jelaskan pelanggaran};
+\node[b4/box,text width=4.1cm,below=9mm of validate] (ocr) {OCR per halaman\\Simpan teks, status, dan \emph{cache}};
+\node[b4/box,text width=4.1cm,below=9mm of ocr] (chunk) {Bentuk \emph{chunk}\\Pertahankan lokasi sumber};
+\node[b4/box,text width=4.1cm,below=9mm of chunk] (index) {Bentuk \emph{embedding}\\Simpan vektor dan metadata};
+\node[b4/terminal,text width=4.1cm,below=9mm of index] (ready) {Laporkan keberhasilan\\Bukti tersedia pada indeks};
+\node[b4/terminal,text width=3.8cm] (fail) at (reject.center |- chunk.center) {Gagal setelah validasi\\Catat berkas terdampak;\\lanjutkan berkas lain};
+\node[b4/note,text width=3.9cm] at (reject.center |- index.center) {Status tiap halaman dipertahankan.\\Halaman tidak terbaca dilaporkan\\sebagai peringatan jika hasil parsial tersedia.};
+\draw[b4/arrow] (validate) -- node[b4/label,above] {tidak valid} (reject);
+\draw[b4/arrow] (validate) -- node[b4/label,left] {valid} (ocr);
+\draw[b4/arrow] (ocr) -- (chunk);
+\draw[b4/arrow] (chunk) -- (index);
+\draw[b4/arrow] (index) -- (ready);
+\draw[b4/return] (ocr.east) -| node[b4/label,pos=.45,above] {gagal penuh} (fail.north);
+\draw[b4/return] (chunk) -- node[b4/label,above] {gagal} (fail);
+\draw[b4/return] (index.east) -- ++(5mm,0) |- (fail.south west);
+\end{tikzpicture}
+
+\par\medskip
+
+\begin{tikzpicture}[node distance=6mm and 7mm]
+\node[b4/note,font=\fontsize{10}{12}\selectfont\bfseries] at (4.6,.8) {(b) Pembaruan sumber};
+\node[b4/accent,text width=2.6cm] (reindex) {Pengindeksan ulang};
+\node[b4/box,text width=3.7cm,right=7mm of reindex] (cache) {Periksa \emph{cache} OCR};
+\node[b4/box,text width=3.5cm,right=7mm of cache] (rebuild) {Potong dan indeks kembali};
+\node[b4/terminal,text width=3.7cm,below=7mm of cache] (missing) {Unggah ulang diperlukan};
+\node[b4/accent,text width=2.6cm,below=24mm of reindex] (delete) {Penghapusan sumber};
+\node[b4/box,text width=3.7cm,right=7mm of delete] (match) {Temukan seluruh dokumen dengan nama yang cocok};
+\node[b4/box,text width=3.5cm,right=7mm of match] (remove) {Hapus potongan sumber\\dan data terkait};
+\draw[b4/arrow] (reindex) -- (cache);
+\draw[b4/arrow] (cache) -- node[b4/label,above] {ada} (rebuild);
+\draw[b4/arrow] (cache) -- node[b4/label,right] {tidak ada} (missing);
+\draw[b4/arrow] (delete) -- (match);
+\draw[b4/arrow] (match) -- (remove);
+\node[b4/note,text width=12.3cm,below=7mm of match] {Kontrol pembaruan: penguncian per dokumen, pengosongan \emph{cache} pencarian,\\serta sinkronisasi Neo4j jika integrasi graf diaktifkan.};
+\end{tikzpicture}

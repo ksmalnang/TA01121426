@@ -1,0 +1,35 @@
+\begin{sequencediagram}
+  \tikzset{
+    every node/.append style={font=\fontsize{8.5}{10.5}\selectfont},
+    inststyle/.style={
+      rectangle, draw=black!75, line width=.6pt, anchor=west,
+      minimum height=0.75cm, minimum width=2.0cm, fill=black!3,
+      rounded corners=1.5pt, font=\fontsize{9.5}{11.5}\selectfont\bfseries
+    },
+    threadstyle/.style={draw=black!65, line width=.5pt, fill=blue!8},
+    blockstyle/.style={anchor=north west, font=\fontsize{8.5}{10.5}\selectfont\bfseries},
+    blockcommentstyle/.style={anchor=north west, font=\fontsize{8.5}{10.5}\selectfont}
+  }
+  \def\unitfactor{0.75}
+
+  \newthread[blue!10]{user}{Mahasiswa}
+  \newinst[1.7]{client}{Klien}
+  \newinst[2.2]{app}{PASsistant}
+  \newinst[1.8]{db}{Qdrant}
+
+  \begin{call}{user}{Pertanyaan teks}{client}{Tampilkan jawaban}
+    \begin{call}{client}{\shortstack{\texttt{POST /chat}\\Pesan dan identitas sesi}}{app}{Jawaban, sitasi, sesi}
+      \begin{call}{app}{Kueri pencarian}{db}{Potongan dan metadata}
+      \end{call}
+    \end{call}
+  \end{call}
+
+  \begin{sdblock}[blue!6]{opt}{[pertanyaan lanjutan]}
+    \begin{messcall}{user}{Pesan lanjutan}{client}
+      \begin{messcall}{client}{Pesan dan sesi yang sama}{app}
+        \begin{messcall}{app}{Kueri sesuai konteks}{db}
+        \end{messcall}
+      \end{messcall}
+    \end{messcall}
+  \end{sdblock}
+\end{sequencediagram}

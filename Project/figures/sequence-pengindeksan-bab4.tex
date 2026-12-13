@@ -1,0 +1,35 @@
+\begin{sequencediagram}
+  \tikzset{
+    every node/.append style={font=\fontsize{8.5}{10.5}\selectfont},
+    inststyle/.style={
+      rectangle, draw=black!75, line width=.6pt, anchor=west,
+      minimum height=0.75cm, minimum width=2.0cm, fill=black!3,
+      rounded corners=1.5pt, font=\fontsize{9.5}{11.5}\selectfont\bfseries
+    },
+    threadstyle/.style={draw=black!65, line width=.5pt, fill=blue!8},
+    blockstyle/.style={anchor=north west, font=\fontsize{8.5}{10.5}\selectfont\bfseries},
+    blockcommentstyle/.style={anchor=north west, font=\fontsize{8.5}{10.5}\selectfont}
+  }
+  \def\unitfactor{0.75}
+  \setlength{\fboxsep}{1.5pt}
+
+  \newthread[blue!10]{user}{Pengelola}
+  \newinst[1.8]{app}{PASsistant}
+  \newinst[2.2]{ocr}{Layanan OCR}
+  \newinst[1.6]{db}{Qdrant}
+
+  \begin{call}{user}{\shortstack{Berkas sumber\\\texttt{POST /upload}}}{app}{Status setiap berkas}
+    \postlevel
+    \begin{callself}{app}{\shortstack[l]{Validasi format\\dan ukuran}}{}
+    \end{callself}
+    \begin{sdblock}[blue!6]{loop}{[setiap berkas valid]}
+      \begin{call}{app}{Ekstraksi per halaman}{ocr}{Teks dan status halaman}
+      \end{call}
+      \postlevel
+      \begin{callself}{app}{\shortstack[l]{Potongan teks\\dan \emph{embedding}}}{}
+      \end{callself}
+      \begin{call}{app}{\colorbox{white}{Simpan teks, vektor, dan metadata}}{db}{\colorbox{white}{Hasil pengindeksan}}
+      \end{call}
+    \end{sdblock}
+  \end{call}
+\end{sequencediagram}

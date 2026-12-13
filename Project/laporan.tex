@@ -3,16 +3,33 @@
 %==================================================================
 
 %% DILARANG EDIT BAGIAN INI
-\documentclass[12pt, a4paper, onecolumn, oneside, final]{report}
+\documentclass[11pt, a4paper, onecolumn, twoside, final]{report}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{longtable,booktabs,array}
+\usepackage{seqsplit}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks,hyperfootnotes=false,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
 
 \input{a0-identitas}
 \input{untouch/xx-preambles}
 \input{a1-database.hyphenate}
+\input{tables/formal-styles}
 
 %\newcommand{\Jenis}{Proposal} %Pilih salah satu antara Proposal atau Laporan
 \newcommand{\Jenis}{Laporan} %Pilih salah satu antara Proposal atau Laporan
 
 \begin{document}
+\setstretch{1.5}
 \ifthenelse{\equal{\Jenis}{Proposal}}{
 	\include{untouch/xx-sampul-proposal}
 	\pagenumbering{roman}
@@ -23,48 +40,48 @@
 		\include{untouch/xx-daftar}
 	\end{spacing}
 
+	\setcounter{jumlahhalamanawal}{\numexpr\value{page}-1\relax}
 	\pagenumbering{arabic}
 
 	\begin{spacing}{1.5}
 		\include{b1-bab1}
 		\include{b2-bab2}
 		\include{b3-bab3}
-		\include{b6-bab6} %HANYA TUTORIAL HAPUS SAAT PENULISAN
+		\include{tutorial-latex} %HANYA TUTORIAL HAPUS SAAT PENULISAN
 	\end{spacing}
 }{
 
-	\include{untouch/xx-sampul-laporan}
-	\pagenumbering{roman}
-	\include{untouch/xx-sampuldalam-laporan}
+	\begingroup
+		\renewcommand{\thepage}{}
+		\include{untouch/xx-sampul-laporan}
+		\include{untouch/xx-pengesahan}
+	\endgroup
 
-	\begin{spacing}{1.2}
+	\setcounter{awalbagian}{\value{page}}
+	\renewcommand{\thepage}{\romannumeral\nomorrelatif{awalbagian}\relax}
+	\pagestyle{plain}
+	\begin{spacing}{1}
 		\include{a2-abstrak}
 		\include{a3-abstract}
 	\end{spacing}
 
-	\begin{spacing}{1.5}
-		\include{untouch/xx-pernyataan}
-	\end{spacing}
+	\include{a5-katapengantar}
+	\include{untouch/xx-daftar}
+	\setcounter{jumlahhalamanawal}{\numexpr\value{page}-\value{awalbagian}\relax}
 
-	\include{untouch/xx-persetujuan-ujian}
-	\include{untouch/xx-pengesahan}
-
-	\begin{spacing}{1.2}
-		\include{a4-persembahan}
-		\include{a5-katapengantar}
-		\include{untouch/xx-daftar}
-	\end{spacing}
-
-	\pagenumbering{arabic}
-
-	\begin{spacing}{1.5}
-		\include{b1-bab1}
-		\include{b2-bab2}
-		\include{b3-bab3}
-		\include{b4-bab4}
-		\include{b5-bab5}
-		\include{b6-bab6} %HANYA TUTORIAL HAPUS SAAT PENULISAN
-	\end{spacing}
+	\renewcommand{\thepage}{}
+	\cleardoublepage
+	\renewcommand{\thepage}{\thechapter-\nomorrelatif{awalbab}}
+	\pagestyle{halamanbab}
+	\AddToHook{cmd/chapter/before}[babutama]{\cleardoublepage\setcounter{awalbab}{\value{page}}}
+	\include{b1-bab1}
+	\include{b2-bab2}
+	\include{b3-bab3}
+	\include{b4-bab4}
+	\include{b5-bab5}
+	\include{b6-bab6}
+	\RemoveFromHook{cmd/chapter/before}[babutama]
+	\pagestyle{plain}
 }
 \input{untouch/xx-daftarpustaka}
 \input{a8-lampiran}

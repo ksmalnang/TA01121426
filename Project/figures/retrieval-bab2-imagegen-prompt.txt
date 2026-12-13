@@ -1,0 +1,39 @@
+Figure 2.3: retrieval replacement
+Created: 2026-11-29
+Mode: built-in image_gen
+Asset: Project/figures/retrieval-bab2-imagegen.png
+Original source retained: Project/figures/retrieval-bab2.tex
+Style reference: Project/figures/rag-bab2-imagegen.png
+
+GENERATION PROMPT
+
+Use case: scientific-educational.
+Asset type: replacement Figure 2.3 in an Indonesian undergraduate thesis, illustrating hybrid retrieval with optional reranking.
+Input image 1: STYLE REFERENCE ONLY, the approved pastel Figure 2.1. Generate a completely NEW diagram of the graph described below, retaining the reference's flat technical pictograms, softly rounded process cards, soft blue/mint/lavender grouping, thin slate outlines, and highly legible dark sans-serif. Do not reproduce its document ingestion flow or answer-generation nodes.
+
+Create a crisp high-resolution scientific infographic on opaque white, a compact nearly square landscape canvas about 3000 x 2600 pixels. The graphic should fit at 15cm printed width, with no figure number, external title, caption, citations, footer or watermark.
+
+Exactly SIX logical nodes and SEVEN directed edges:
+1. Question at top center.
+2. Lexical retrieval beneath it at left.
+3. Semantic retrieval beneath it at right.
+4. RRF at center below the two retrieval branches.
+5. Optional reranking at center below RRF.
+6. Selected passages at bottom center below reranking.
+Edges: 1->2, 1->3, 2->4, 3->4, 4->5, 5->6, and a distinct BYPASS 4->6 around the right of node 5. Every arrow points downstream. No other edges. Two retrieval branches are parallel; RRF merges them.
+
+Exact visible labels inside the six nodes:
+Node 1: "Pertanyaan"
+Node 2: bold heading "Pencarian leksikal: BM25", regular second line "daftar peringkat leksikal"
+Node 3: bold heading "Pencarian semantik", regular second line "daftar peringkat semantik"
+Node 4: bold heading "RRF", regular second line "daftar kandidat gabungan"
+Node 5: bold heading "Reranking (opsional)", regular second line "penilaian ulang kandidat"
+Node 6: bold heading "Potongan terpilih", regular second line "konteks untuk LLM"
+On the bypass path, put the exact label "Tanpa reranking" in a neat white-backed tag. Italicize Reranking/reranking where possible without changing the font family.
+
+Layout and arrow semantics: place nodes 2 and 3 at the same vertical height, separated by a comfortable gap. Branch the question with clean orthogonal connectors to these two nodes. Converge both retrieval results into RRF using balanced connectors. Main pipeline arrows are solid dark slate. Node 5 MUST have a DASHED outline, visually signaling an optional operation. The bypass 4->6 MUST be a thin DASHED dark slate elbow arrow: exit RRF's right edge, travel well to the right of the reranking card, descend, then point LEFT into node 6's right edge. Place the "Tanpa reranking" tag beside the vertical bypass section, without covering a line or arrowhead. Keep the entire bypass inside the canvas and ensure it does not run through ANY card, icon or label. The bypass is a valid alternate route; do not let it accidentally touch node 5. Reserve an explicit right-side routing lane.
+Style: a very pale blue logical container may group nodes 2 and 3, without adding another header or new scientific text. RRF in pale mint, optional reranking in pale lavender, final context card with subtle pale gold accent, white or pale blue question card. All process cards rounded, solid thin slate outlines except optional reranking. Small simple functional icons: speech bubble for question, keyword/document magnifier for lexical, vector-dot cluster for semantic, merging lists for RRF, a reordered list for reranking, selected document stack with a tiny check for context. Icons are supporting symbols WITHIN the six cards, not new graph nodes.
+Typography: one dark Arial/Helvetica-like sans-serif, bold headings and regular details, moderate font hierarchy. Spell every Indonesian label exactly, with no duplicate labels, translations, misspellings, invented candidate IDs, scores, formulas or extra explanatory sentences.
+Scientific invariants: RRF combines RANKED candidate lists; reranking re-evaluates existing candidates and is OPTIONAL. Both the reranked route and the route without reranking end at selected passages serving as LLM context. Do not portray reranking as obligatory or add an LLM generation/answer step.
+Avoid: saturated backgrounds, thick black borders, 3D, gradient or shadow effects, decorative mascots, crossing arrows, ambiguous bidirectionality, training symbols or loss labels.
+

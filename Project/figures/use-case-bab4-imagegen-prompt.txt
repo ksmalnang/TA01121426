@@ -1,0 +1,38 @@
+Figure 4.1: use-case-bab4
+Created: 2026-11-29
+Mode: built-in image_gen
+Asset: Project/figures/use-case-bab4-imagegen.png
+Original source retained: Project/figures/use-case-bab4.tex
+Manuscript label: fig-4.2
+Style reference: Project/figures/rag-bab2-imagegen.png
+Authority for participants, messages, edge directions and line styles: original TikZ syntax, read before generation.
+
+GENERATION PROMPT
+
+Use case: scientific-educational. Create one publication-quality raster figure on opaque white, at native high resolution, with crisp flat 2D line art and very legible text at 15cm printed width. Input image 1 is STYLE REFERENCE ONLY: borrow its restrained scientific pastels, dark slate strokes, clean sans-serif and small flat functional icons. Its content must NOT be copied. Use pale ice-blue, mint and lavender accents, near-white fills, thin dark slate lines, no heavy black outlines, no shadows, no gradients, no 3D, no watermark, no external title or figure number. Use one Arial/Helvetica-like sans-serif family; participant/module headings bold, details regular. Preserve all quoted text VERBATIM, with no invented words, missing letters or extra explanatory content. Accuracy of relationships overrides decoration.
+Asset: Figure 4.1, a USE-CASE DIAGRAM of PASsistant. Compact landscape canvas, about 3000 x 2200 pixels.
+
+The authoritative original TikZ has TWO actor cards OUTSIDE the LEFT of one system boundary, FOUR use-case nodes INSIDE the system boundary, and exactly FOUR plain SOLID UNDIRECTED association lines. There must be NO ARROWHEADS anywhere.
+
+Exact layout and text:
+A large, softly rounded, pale ice-blue system boundary occupies the right two-thirds of the canvas. Its top centered label reads "PASsistant". Inside, arrange four large evenly spaced horizontal pill/oval use-case nodes in ONE vertical column:
+top: bold "UC-01", then "Mengajukan pertanyaan akademik"
+second: bold "UC-02", then "Melanjutkan percakapan"
+third: bold "UC-03", then "Mengunggah dokumen"
+bottom: bold "UC-04", then "Mengelola sumber".
+Keep every use-case label entirely inside its own node and preserve the hyphens in IDs.
+
+At left OUTSIDE the boundary, place two distinct actor cards:
+upper actor: "AK-01" and "Mahasiswa", vertically centered between UC-01 and UC-02.
+lower actor: "AK-02" and "Pengelola basis pengetahuan", vertically centered between UC-03 and UC-04.
+A small flat human outline/avatar may sit above each role label, consistently styled. The labels identify roles, not specific people. Keep actors entirely outside the system boundary.
+
+Exactly these associations, all thin solid slate lines WITHOUT arrowheads:
+AK-01 Mahasiswa -- UC-01
+AK-01 Mahasiswa -- UC-02
+AK-02 Pengelola basis pengetahuan -- UC-03
+AK-02 Pengelola basis pengetahuan -- UC-04.
+Each line runs from the RIGHT boundary of the relevant actor card to the LEFT boundary of its use-case node. Make four separate, tidy diagonal or elbow lines. No associations between actors; no actor-to-system-boundary-only line; no connections between use cases; no include/extend arrows; no dashed lines; no extra functions, roles or icons that imply another node.
+
+Style the two actor cards pale mint and pale lavender respectively, with dark clear labels. Use white or barely tinted use-case nodes inside the pale blue boundary. Keep generous room between actors, lines and use-case labels. This diagram expresses WHO can use WHICH function, with undirected association lines. Do NOT turn it into a process flowchart. Exactly two actors, four use cases, one system boundary and four undirected solid associations.
+

@@ -1,0 +1,118 @@
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DAFTAR ISTILAH}
+\begin{center}
+\bfseries DAFTAR ISTILAH
+\end{center}
+\vspace{1em}
+
+\begingroup
+\formaltablesetup{2}
+\setlength{\aboverulesep}{4pt}
+\setlength{\belowrulesep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\formaltablewidth}>{\raggedright\arraybackslash}p{0.76\formaltablewidth}@{}}
+\toprule
+\judulkolom{Istilah} & \judulkolom{Pengertian}\\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}c@{}}{{\normalfont\rmfamily\fontsize{11bp}{13.2bp}\selectfont\textbf{DAFTAR ISTILAH (lanjutan)}}}\\[6pt]
+\toprule
+\judulkolom{Istilah} & \judulkolom{Pengertian}\\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+API & \emph{Application Programming Interface}; antarmuka yang mengatur pertukaran permintaan dan respons antarkomponen aplikasi.\\
+\formalrowsep
+ASGI & \emph{Asynchronous Server Gateway Interface}; antarmuka antara aplikasi Python asinkron dan \emph{server}, yang juga digunakan dalam pengujian API lokal.\\
+\formalrowsep
+BM25 & Fungsi pemeringkatan leksikal berdasarkan kecocokan istilah, frekuensi kemunculan, dan panjang teks.\\
+\formalrowsep
+\emph{Cache} & Penyimpanan sementara untuk menggunakan kembali hasil pemrosesan, seperti hasil \emph{retrieval}, pada permintaan yang sesuai.\\
+\formalrowsep
+\emph{Chatbot} & Aplikasi percakapan yang menerima pertanyaan pengguna dan memberikan respons dalam bahasa alami.\\
+\formalrowsep
+\emph{Checkpoint} & Rekaman keadaan alur percakapan yang dapat dipakai untuk mempertahankan atau melanjutkan proses.\\
+\formalrowsep
+\emph{Chunk} & Potongan teks dokumen yang menjadi satuan pengindeksan dan pencarian bukti.\\
+\formalrowsep
+\emph{Chunking} & Proses membagi teks menjadi potongan dengan mempertimbangkan panjang dan batas struktur teks.\\
+\formalrowsep
+\emph{Context Recall} & Metrik yang menilai proporsi klaim jawaban rujukan yang didukung oleh konteks hasil pencarian.\\
+\formalrowsep
+\emph{Dense retrieval} & Pencarian menggunakan representasi vektor padat untuk menilai hubungan semantik pertanyaan dan potongan dokumen.\\
+\formalrowsep
+\emph{Embedding} & Representasi numerik suatu teks dalam bentuk vektor untuk pemrosesan dan pencarian.\\
+\formalrowsep
+\emph{Factual Correctness} & Metrik kesesuaian klaim jawaban sistem terhadap jawaban rujukan; mode F1 mempertimbangkan presisi dan cakupan klaim.\\
+\formalrowsep
+\emph{Faithfulness} & Metrik yang menilai dukungan konteks terhadap klaim dalam jawaban sistem.\\
+\formalrowsep
+\emph{Fallback} & Jalur atau keluaran cadangan ketika jalur utama tidak dapat memberikan hasil yang diperlukan.\\
+\formalrowsep
+\emph{Fixture} & Penyiapan data, objek, atau kondisi yang digunakan oleh kasus pengujian.\\
+\formalrowsep
+\emph{Grounding} & Pengaitan klaim jawaban dengan bukti yang tersedia dalam konteks sumber.\\
+\formalrowsep
+HTTP & \emph{Hypertext Transfer Protocol}; protokol pertukaran permintaan dan respons pada layanan aplikasi.\\
+\formalrowsep
+\emph{Indexing} & Proses menyiapkan dan menyimpan representasi potongan dokumen beserta metadata agar dapat dicari.\\
+\formalrowsep
+Korpus & Kumpulan dokumen sumber yang dipakai sebagai basis informasi dalam penelitian.\\
+\formalrowsep
+LLM & \emph{Large Language Model}; model bahasa berskala besar yang memproses masukan dan menghasilkan teks.\\
+\formalrowsep
+Metadata & Informasi pendamping sumber, seperti identitas dokumen, nama berkas, rentang karakter, dan nomor halaman.\\
+\formalrowsep
+MiB & \emph{Mebibyte}; satuan ukuran data yang setara dengan $2^{20}$ \emph{byte}.\\
+\formalrowsep
+\emph{Neighbor chunk} & Potongan sebelum atau sesudah potongan utama dari dokumen yang sama untuk memperluas konteks.\\
+\formalrowsep
+OCR & \emph{Optical Character Recognition}; proses mengenali karakter pada citra agar isinya dapat diproses sebagai teks.\\
+\formalrowsep
+\emph{Overlap} & Bagian teks yang diulang pada potongan berdekatan ketika dokumen dibagi menjadi \emph{chunk}.\\
+\formalrowsep
+\emph{Passage Recall}@$k$ & Proporsi rentang bukti rujukan yang tercakup dalam $k$ potongan utama hasil pencarian, sesuai definisi penelitian ini.\\
+\formalrowsep
+\emph{Payload} & Data pendamping suatu \emph{point} pada Qdrant, termasuk teks dan metadata sumber.\\
+\formalrowsep
+Pencarian hibrida & Pencarian yang menggabungkan hasil berdasarkan kecocokan leksikal dan hubungan semantik.\\
+\formalrowsep
+\emph{Prompt} & Masukan untuk model yang dapat memuat instruksi, pertanyaan, riwayat percakapan, dan petikan sumber.\\
+\formalrowsep
+\emph{Prompt injection} & Upaya menyisipkan instruksi yang mengarahkan model untuk mengabaikan atau menyimpangi aturan aplikasi.\\
+\formalrowsep
+\emph{Query rewriting} & Penulisan ulang pertanyaan menjadi kueri mandiri dengan mempertahankan maksud dan konteks yang relevan.\\
+\formalrowsep
+RAG & \emph{Retrieval-Augmented Generation}; pendekatan yang menggabungkan pencarian bukti eksternal dengan pembentukan jawaban oleh model generatif.\\
+\formalrowsep
+\emph{Reranker} & Komponen yang menilai ulang kandidat hasil pencarian untuk menentukan urutan relevansinya.\\
+\formalrowsep
+\emph{Retrieval} & Proses mencari dan memilih potongan informasi yang relevan terhadap pertanyaan.\\
+\formalrowsep
+RRF & \emph{Reciprocal Rank Fusion}; metode penggabungan beberapa daftar hasil pencarian berdasarkan peringkat kandidat.\\
+\formalrowsep
+Sitasi & Penanda sumber yang menghubungkan pernyataan dengan dokumen dan lokasi bukti pendukungnya.\\
+\formalrowsep
+\emph{Sparse embedding} & Representasi vektor jarang dengan banyak komponen bernilai nol, yang digunakan untuk pencarian leksikal.\\
+\formalrowsep
+SSE & \emph{Server-Sent Events}; mekanisme pengiriman pembaruan proses dari \emph{server} ke klien melalui aliran kejadian HTTP.\\
+\formalrowsep
+\emph{State} & Keadaan proses yang menyimpan informasi kerja bersama, seperti pesan, hasil pencarian, dan status alur.\\
+\formalrowsep
+\emph{Streaming} & Pengiriman keluaran atau pembaruan secara bertahap selama proses berlangsung.\\
+\formalrowsep
+\emph{Test double} & Komponen pengganti dependensi nyata untuk mengendalikan masukan dan respons dalam pengujian.\\
+\formalrowsep
+\emph{Token} & Unit teks yang digunakan oleh model atau pemotong teks; batasnya tidak selalu sama dengan batas kata.\\
+\formalrowsep
+\emph{Top-$k$} & Sebanyak $k$ hasil utama pada urutan hasil pencarian, sebelum perluasan konteks jika diterapkan.\\
+\formalrowsep
+\emph{Unit test} & Pengujian bagian perangkat lunak dengan masukan dan kondisi yang dikendalikan.\\
+\formalrowsep
+\emph{WebSocket} & Kanal komunikasi dua arah antara klien dan \emph{server} yang digunakan untuk pertukaran pesan proses.\\
+\formalrowsep
+XP & \emph{Extreme Programming}; metode pengembangan iteratif dengan umpan balik, pengujian, dan perbaikan berkelanjutan.\\
+\end{longtable}
+\endgroup

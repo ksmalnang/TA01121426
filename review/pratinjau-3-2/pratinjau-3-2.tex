@@ -1,0 +1,303 @@
+\documentclass[11pt, a4paper, onecolumn, twoside, final]{report}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{longtable,booktabs,array}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usepackage{placeins}
+\usepackage{url}
+\usepackage{etoolbox}
+\usepackage[raggedrightboxes]{ragged2e}
+\usepackage{float}
+\usepackage{indentfirst}
+\setlength\parindent{1.2cm}
+
+\usepackage{fontspec}
+\setmainfont[Path=fonts/,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,
+  BoldItalicFont=timesbi.ttf,Ligatures=TeX]{times.ttf}
+\newfontfamily\fonttabel[Path=fonts/,BoldFont=ARIALNB.TTF,ItalicFont=ARIALNI.TTF,
+  BoldItalicFont=ARIALNBI.TTF,Ligatures=TeX]{ARIALN.TTF}
+\setmonofont[Path=fonts/,BoldFont=courbd.ttf,ItalicFont=couri.ttf,
+  BoldItalicFont=courbi.ttf]{cour.ttf}
+\urlstyle{same}
+\makeatletter
+\let\ukuranbaku\normalsize
+\renewcommand{\normalsize}{\ukuranbaku\@setfontsize\normalsize{11bp}{13.2bp}}
+\makeatother
+
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+
+\titleformat{\section}{\normalfont\normalsize\bfseries\raggedright}{\thesection}{0.4cm}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\raggedright}{\thesubsection}{0.675cm}{}
+\titlespacing{\section}{0pt}{10pt}{0pt}
+\titlespacing{\subsection}{0pt}{10pt}{0pt}
+
+\usepackage[format=plain,labelfont=bf,justification=centering]{caption}
+\DeclareCaptionFont{naskah}{\rmfamily\setstretch{1}\fontsize{11bp}{13.2bp}\selectfont}
+\captionsetup{font=naskah,labelsep=space}
+\captionsetup[figure]{position=bottom,belowskip=13.2bp}
+\captionsetup[table]{position=top,skip=13.2bp}
+
+\tolerance=1
+\emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\hbadness=10000
+
+\usepackage{geometry}
+\geometry{
+    inner=3cm,
+    outer=2cm,
+    top=2.5cm,
+    bottom=2cm,
+    headheight=14pt,
+}
+\raggedbottom
+
+\usepackage[numbers,square]{natbib}
+\bibliographystyle{unpas}
+\usepackage[unicode,hidelinks,hyperfootnotes=false,hypertexnames=false]{hyperref}
+\usetikzlibrary{shapes.geometric, arrows, arrows.meta, positioning, calc, shapes}
+
+\input{tables/formal-styles}
+
+\begin{document}
+\setstretch{1.5}
+\setcounter{chapter}{3}
+\setcounter{section}{1}
+\setcounter{figure}{0}
+\setcounter{table}{1}
+\pagestyle{plain}
+
+\section{Perumusan Masalah}
+Perumusan masalah bertujuan mengidentifikasi isu-isu utama yang terkait dengan permasalahan dalam penelitian tugas akhir.
+
+\subsection{Analisis Sebab-Akibat}\label{3.2.1}
+
+Analisis sebab-akibat ini merupakan pemetaan analitis atas risiko teknis saat menelusuri dokumen untuk menjawab pertanyaan akademik, bukan hasil survei atau wawancara pengguna. Perumusan faktor mengacu pada telaah karakteristik dokumen akademik dalam konteks Program Studi Teknik Informatika Universitas Pasundan serta studi literatur mengenai keterbatasan cakupan basis pengetahuan dan pertanyaan lanjutan \cite{ref-3,ref-20,ref-21}, serta keterlacakan dukungan sitasi terhadap klaim jawaban \cite{ref-5}.
+
+\begin{samepage}
+Diagram \emph{fishbone} pada Gambar~\ref{fig-3.3} merangkum kondisi pada penelusuran dokumen tanpa pengelolaan konteks dan rujukan otomatis yang dapat menyebabkan jawaban akademik tidak lengkap atau sulit ditelusuri sumbernya. Kondisi tersebut dikelompokkan menjadi tiga faktor, yaitu informasi akademik, metode penelusuran, serta bahasa dan konteks pertanyaan.
+\par\nobreak
+\begin{figure}[H]
+\centering
+\begingroup
+\singlespacing
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily\fontsize{9}{11}\selectfont,
+  faktor/.style={
+    draw, fill=black!5, line width=0.6pt,
+    text width=3.5cm, minimum height=0.95cm,
+    inner sep=3pt, align=center,
+    font=\sffamily\fontsize{9.5}{11.5}\selectfont\bfseries
+  },
+  sebab/.style={
+    text width=3.1cm, inner sep=0pt, align=left
+  },
+  tulang/.style={-{Latex[length=2mm,width=1.5mm]}, line width=0.7pt},
+  cabang/.style={-{Latex[length=1.5mm,width=1.2mm]}, line width=0.5pt}
+]
+  \coordinate (kiri) at (4.9,0);
+  \coordinate (tengah) at (7.5,0);
+  \coordinate (kanan) at (10.1,0);
+
+  \node[faktor] (dokumen) at (2.3,3.6) {Informasi akademik};
+  \node[faktor] (bahasa) at (7.5,3.6) {Bahasa dan konteks\\pertanyaan};
+  \node[faktor] (metode) at (4.9,-3.6) {Metode penelusuran};
+  \node[
+    draw, fill=black!5, line width=0.8pt,
+    text width=2.85cm, inner sep=4pt, align=center,
+    font=\sffamily\fontsize{9}{11}\selectfont\bfseries
+  ] (akibat) at (13.3,0) {
+    Risiko jawaban\\akademik tidak\\lengkap atau sulit\\ditelusuri\\sumbernya
+  };
+
+  \draw[tulang, line width=0.9pt] (-0.3,0) -- (akibat.west);
+  \draw[tulang] (dokumen.south) -- (kiri);
+  \draw[tulang] (bahasa.south) -- (kanan);
+  \draw[tulang] (metode.north) -- (tengah);
+
+  \coordinate (dokumen-1) at ($(dokumen.south)!0.18!(kiri)$);
+  \coordinate (dokumen-2) at ($(dokumen.south)!0.56!(kiri)$);
+  \draw[cabang] ($(dokumen-1)+(-2.95,0)$) -- (dokumen-1)
+    node[sebab, pos=0, anchor=north west, yshift=-1.5mm]
+    {Aturan tersebar di\\paragraf dan tabel};
+  \draw[cabang] ($(dokumen-2)+(-2.95,0)$) -- (dokumen-2)
+    node[sebab, pos=0, anchor=north west, yshift=-1.5mm]
+    {Cakupan dan edisi\\dokumen terbatas};
+
+  \coordinate (bahasa-1) at ($(bahasa.south)!0.18!(kanan)$);
+  \coordinate (bahasa-2) at ($(bahasa.south)!0.56!(kanan)$);
+  \draw[cabang] ($(bahasa-1)+(-2.95,0)$) -- (bahasa-1)
+    node[sebab, pos=0, anchor=north west, yshift=-1.5mm]
+    {Bahasa sehari-hari\\beda dari dokumen};
+  \draw[cabang] ($(bahasa-2)+(-2.95,0)$) -- (bahasa-2)
+    node[sebab, pos=0, anchor=north west, yshift=-1.5mm]
+    {Pertanyaan lanjutan\\butuh konteks sesi};
+
+  \coordinate (metode-1) at ($(metode.north)!0.18!(tengah)$);
+  \coordinate (metode-2) at ($(metode.north)!0.56!(tengah)$);
+  \draw[cabang] ($(metode-1)+(-2.95,0)$) -- (metode-1)
+    node[sebab, pos=0, anchor=south west, yshift=1.5mm]
+    {Pencarian kata kunci\\hanya per bagian};
+  \draw[cabang] ($(metode-2)+(-2.95,0)$) -- (metode-2)
+    node[sebab, pos=0, anchor=south west, yshift=1.5mm]
+    {Lokasi sumber harus\\dicari terpisah};
+\end{tikzpicture}
+\endgroup
+\caption{Diagram \emph{fishbone} analisis sebab-akibat risiko penelusuran informasi akademik.}
+\label{fig-3.3}
+\end{figure}
+\end{samepage}
+
+Tabel~\ref{tab-3.3} menjelaskan kondisi penelusuran dan risiko teknis yang dapat timbul pada setiap faktor.
+
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\formaltablewidth}>{\raggedright\arraybackslash}p{0.39\formaltablewidth}>{\raggedright\arraybackslash}p{0.39\formaltablewidth}@{}}
+\caption{Analisis sebab-akibat risiko penelusuran informasi akademik.}\label{tab-3.3}\\
+\toprule
+\judulkolom{Faktor} & \judulkolom{Kondisi Penelusuran} & \judulkolom{Risiko} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab-3.3}
+\toprule
+\judulkolom{Faktor} & \judulkolom{Kondisi Penelusuran} & \judulkolom{Risiko} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Informasi akademik & Ketentuan yang saling berkaitan dapat tersebar di beberapa bagian atau sumber, termasuk dalam tabel yang judul kolom, angka, dan catatan pengecualiannya bergantung pada tata letak. Selain itu, keberlakuan aturan bergantung pada edisi dokumen, dan tidak semua pertanyaan pengguna tercakup pada basis pengetahuan yang tersedia \cite{ref-3,ref-21}. & Petikan dari satu bagian dapat melewatkan syarat atau pengecualian di bagian lain, pemisahan struktur tabel dapat mengaburkan ketentuan, dan jawaban dapat keliru apabila merujuk edisi yang tidak sesuai atau dipaksakan ketika bukti belum tersedia. \\
+\formalrowsep
+Metode penelusuran & Penelusuran manual atau pencarian kata kunci cenderung berhenti pada bagian pertama yang cocok tanpa memadukan ketentuan terkait, sehingga lokasi dokumen dan halaman pendukung harus dicari secara terpisah. & Jawaban dapat hanya memenuhi sebagian aspek pertanyaan, sedangkan tanpa rujukan ke petikan asal, pembaca sulit memeriksa apakah setiap klaim jawaban benar-benar didukung oleh dokumen sumber \cite{ref-5}. \\
+\formalrowsep
+Bahasa dan konteks pertanyaan & Mahasiswa sering bertanya memakai ungkapan sehari-hari atau singkatan yang berbeda dari istilah resmi pada dokumen, sedangkan pertanyaan lanjutan sering menghilangkan subjek yang sudah disebut sebelumnya \cite{ref-3,ref-20}. & Pencarian berbasis kecocokan kata persis dapat melewatkan ketentuan yang relevan, dan pemrosesan pertanyaan secara terpisah dapat kehilangan rujukan topik dari giliran percakapan sebelumnya. \\
+\end{longtable}
+\endgroup
+
+Sebagai skenario analitis yang mewakili pola tersebut, pertanyaan mengenai durasi dan biaya cuti akademik dapat menuntut penggabungan ketentuan dari bagian berbeda sekaligus membedakan aspek yang buktinya tersedia dari aspek yang belum tercakup dalam dokumen. Mahasiswa juga dapat menanyakan topik yang sama dengan ungkapan sehari-hari seperti ``berhenti kuliah sementara'', lalu melanjutkannya dengan pertanyaan bergantung konteks seperti ``Siapa yang harus menyetujui pengajuannya?''. Risiko-risiko tersebut menjadi dasar perancangan bantuan penelusuran informasi akademik: sistem perlu menjaga struktur isi paragraf dan tabel, memadukan ketentuan yang saling berkaitan, mempertimbangkan perbedaan istilah serta konteks percakapan, menjelaskan keterbatasan saat bukti tidak memadai atau bergantung pada edisi dokumen, serta menyajikan sumber yang mendukung klaim agar dapat diperiksa mahasiswa.
+
+\subsection{Analisis Solusi Masalah}\label{3.2.2}
+Analisis solusi masalah disusun secara langsung dari tiga faktor penyebab pada Subbab~\ref{3.2.1}, yaitu informasi akademik, metode penelusuran, serta bahasa dan konteks pertanyaan. Solusi yang diusulkan adalah membangun PASsistant, \emph{chatbot} pelayanan informasi akademik berbasis RAG dan LLM yang membantu mahasiswa memperoleh jawaban dari dokumen rujukan beserta sumber yang dapat diperiksa.
+
+\begin{samepage}
+RAG digunakan untuk mengambil petikan dokumen yang relevan sebagai konteks bagi LLM dalam menyusun jawaban \cite{ref-4}. Penerapannya diarahkan pada penyusunan basis pengetahuan yang menjaga isi paragraf, tabel, serta edisi sumber, pencarian bukti lintas bagian disertai rujukan halaman, pengelolaan percakapan dalam bahasa alami beserta konteks sesi, serta penjelasan keterbatasan ketika bukti tidak memadai. Usulan solusi untuk setiap faktor dirangkum dalam diagram \emph{fishbone} pada Gambar~\ref{fig-3.4}.
+\par\nobreak
+\begin{figure}[H]
+\centering
+\begingroup
+\singlespacing
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily\fontsize{9}{11}\selectfont,
+  faktor/.style={
+    draw, fill=black!5, line width=0.6pt,
+    text width=3.5cm, minimum height=0.95cm,
+    inner sep=3pt, align=center,
+    font=\sffamily\fontsize{9.5}{11.5}\selectfont\bfseries
+  },
+  solusi/.style={
+    text width=3.1cm, inner sep=0pt, align=left
+  },
+  tulang/.style={-{Latex[length=2mm,width=1.5mm]}, line width=0.7pt},
+  cabang/.style={-{Latex[length=1.5mm,width=1.2mm]}, line width=0.5pt}
+]
+  \coordinate (kiri) at (4.9,0);
+  \coordinate (tengah) at (7.5,0);
+  \coordinate (kanan) at (10.1,0);
+
+  \node[faktor] (dokumen) at (2.3,3.6) {Informasi akademik};
+  \node[faktor] (bahasa) at (7.5,3.6) {Bahasa dan konteks\\pertanyaan};
+  \node[faktor] (metode) at (4.9,-3.6) {Metode penelusuran};
+  \node[
+    draw, fill=black!5, line width=0.8pt,
+    text width=2.85cm, inner sep=4pt, align=center,
+    font=\sffamily\fontsize{9}{11}\selectfont\bfseries
+  ] (hasil) at (13.3,0) {
+    PASsistant:\\Chatbot akademik\\berbasis RAG\\dan LLM
+  };
+
+  \draw[tulang, line width=0.9pt] (-0.3,0) -- (hasil.west);
+  \draw[tulang] (dokumen.south) -- (kiri);
+  \draw[tulang] (bahasa.south) -- (kanan);
+  \draw[tulang] (metode.north) -- (tengah);
+
+  \coordinate (dokumen-1) at ($(dokumen.south)!0.18!(kiri)$);
+  \coordinate (dokumen-2) at ($(dokumen.south)!0.56!(kiri)$);
+  \draw[cabang] ($(dokumen-1)+(-2.95,0)$) -- (dokumen-1)
+    node[solusi, pos=0, anchor=north west, yshift=-1.5mm]
+    {Basis pengetahuan\\jaga isi dan tabel};
+  \draw[cabang] ($(dokumen-2)+(-2.95,0)$) -- (dokumen-2)
+    node[solusi, pos=0, anchor=north west, yshift=-1.5mm]
+    {Batas edisi dan bukti\\kosong dijelaskan};
+
+  \coordinate (bahasa-1) at ($(bahasa.south)!0.18!(kanan)$);
+  \coordinate (bahasa-2) at ($(bahasa.south)!0.56!(kanan)$);
+  \draw[cabang] ($(bahasa-1)+(-2.95,0)$) -- (bahasa-1)
+    node[solusi, pos=0, anchor=north west, yshift=-1.5mm]
+    {Pahami pertanyaan\\dalam bahasa alami};
+  \draw[cabang] ($(bahasa-2)+(-2.95,0)$) -- (bahasa-2)
+    node[solusi, pos=0, anchor=north west, yshift=-1.5mm]
+    {Konteks percakapan\\sesi dipertahankan};
+
+  \coordinate (metode-1) at ($(metode.north)!0.18!(tengah)$);
+  \coordinate (metode-2) at ($(metode.north)!0.56!(tengah)$);
+  \draw[cabang] ($(metode-1)+(-2.95,0)$) -- (metode-1)
+    node[solusi, pos=0, anchor=south west, yshift=1.5mm]
+    {Pencarian bukti\\lintas bagian (RAG)};
+  \draw[cabang] ($(metode-2)+(-2.95,0)$) -- (metode-2)
+    node[solusi, pos=0, anchor=south west, yshift=1.5mm]
+    {Jawaban disertai\\sitasi dan halaman};
+\end{tikzpicture}
+\endgroup
+\caption{Diagram \emph{fishbone} usulan solusi penelusuran informasi akademik.}
+\label{fig-3.4}
+\end{figure}
+\end{samepage}
+
+Berdasarkan diagram tersebut, pemetaan antara setiap faktor penyebab dan solusi yang diusulkan dijelaskan pada Tabel~\ref{tab-3.4}.
+
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\formaltablewidth}>{\raggedright\arraybackslash}p{0.33\formaltablewidth}>{\raggedright\arraybackslash}p{0.45\formaltablewidth}@{}}
+\caption{Analisis solusi masalah penelusuran informasi akademik.}\label{tab-3.4}\\
+\toprule
+\judulkolom{Faktor} & \judulkolom{Masalah} & \judulkolom{Solusi yang Diusulkan} \\
+\midrule
+\endfirsthead
+\judullanjutan{3}{tab-3.4}
+\toprule
+\judulkolom{Faktor} & \judulkolom{Masalah} & \judulkolom{Solusi yang Diusulkan} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+Informasi akademik & Aturan tersebar pada paragraf dan tabel di beberapa bagian atau sumber, sedangkan cakupan dan edisi dokumen terbatas. & Menyiapkan dokumen akademik publik sebagai basis pengetahuan \emph{chatbot} dengan menjaga isi paragraf, struktur tabel, serta identitas dan edisi sumber dalam satu layanan tanya jawab. Ketika informasi belum tersedia atau hanya tercakup sebagian, sistem menjelaskan batas bukti yang dimiliki \cite{ref-3,ref-21}. \\
+\formalrowsep
+Metode penelusuran & Pencarian kata kunci cenderung berhenti pada satu bagian, sedangkan lokasi dokumen dan halaman pendukung harus dicari terpisah. & Menerapkan pencarian bukti lintas bagian melalui RAG dan penyusunan jawaban menggunakan LLM \cite{ref-4}. Jawaban mengacu pada potongan ketentuan yang relevan serta disertai sitasi dokumen dan nomor halaman yang tersedia agar dukungan terhadap setiap klaim dapat diperiksa \cite{ref-5}. \\
+\formalrowsep
+Bahasa dan konteks pertanyaan & Istilah dalam pertanyaan sehari-hari mahasiswa dapat berbeda dari isi dokumen resmi, sedangkan pertanyaan lanjutan bergantung pada konteks sesi sebelumnya. & Menyediakan antarmuka percakapan dalam bahasa alami yang menghubungkan maksud pertanyaan mahasiswa dengan istilah resmi pada dokumen, serta mempertahankan riwayat percakapan pada sesi yang sama untuk menafsirkan pertanyaan lanjutan \cite{ref-3,ref-20}. \\
+\end{longtable}
+\endgroup
+
+Ketiga kelompok solusi tersebut diarahkan untuk membantu mahasiswa memperoleh jawaban akademik yang utuh beserta sumber yang dapat diperiksa. Apabila informasi yang dibutuhkan belum tersedia atau hanya mendukung sebagian pertanyaan, \emph{chatbot} dirancang untuk menyatakan keterbatasan bukti secara terbuka agar mahasiswa dapat mencari konfirmasi lebih lanjut. Analisis masalah dan usulan solusi ini menjadi dasar perumusan kebutuhan serta perancangan sistem pada Bab IV.
+
+\begingroup
+\singlespacing
+\renewcommand{\bibname}{Daftar Pustaka (Pratinjau Sitasi Subbab 3.2)}
+\bibliography{a7-pustaka}
+\endgroup
+\end{document}

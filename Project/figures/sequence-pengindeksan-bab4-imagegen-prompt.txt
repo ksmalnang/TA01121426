@@ -1,0 +1,43 @@
+Figure 4.3: sequence-pengindeksan-bab4
+Created: 2026-11-29
+Mode: built-in image_gen
+Asset: Project/figures/sequence-pengindeksan-bab4-imagegen.png
+Original source retained: Project/figures/sequence-pengindeksan-bab4.tex
+Manuscript label: fig-4.4
+Style reference: Project/figures/rag-bab2-imagegen.png
+Authority for participants, messages, edge directions and line styles: original TikZ syntax, read before generation.
+Footer note retained as live LaTeX, including dynamic reference to fig:b4-pengolahan: Penolakan validasi dan kegagalan pengolahan diperinci pada Gambar ...
+
+GENERATION PROMPT
+
+Use case: scientific-educational. Create one publication-quality raster figure on opaque white, at native high resolution, with crisp flat 2D line art and very legible text at 15cm printed width. Input image 1 is STYLE REFERENCE ONLY: borrow its restrained scientific pastels, dark slate strokes, clean sans-serif and small flat functional icons. Its content must NOT be copied. Use pale ice-blue, mint and lavender accents, near-white fills, thin dark slate lines, no heavy black outlines, no shadows, no gradients, no 3D, no watermark, no external title or figure number. Use one Arial/Helvetica-like sans-serif family; participant/module headings bold, details regular. Preserve all quoted text VERBATIM, with no invented words, missing letters or extra explanatory content. Accuracy of relationships overrides decoration.
+Asset: Figure 4.3, a strict UML SEQUENCE DIAGRAM of the main academic-document indexing path. Nearly square landscape canvas about 3200 x 2900 pixels. Retain exact participant, message, self-call, response and loop semantics.
+
+Exactly FOUR participant columns, left to right:
+1 "Pengelola"
+2 "PASsistant"
+3 "Layanan OCR"
+4 "Qdrant".
+One pale rounded participant header card per column, with a thin gray DASHED VERTICAL LIFELINE under the CENTER of each header. Lifelines extend through the final message, without arrowheads. No activation bars, extra participants or process-box nodes. Small consistent flat header icons only.
+
+TIME runs TOP TO BOTTOM. The original source has exactly EIGHT message events, INCLUDING TWO self-calls. Preserve this exact order:
+
+Event 1, BEFORE the loop: Pengelola -> PASsistant, SOLID horizontal arrow pointing RIGHT. Label on two lines "Berkas sumber" and "POST /upload". The HTTP method/path must be monospace with exact lowercase upload.
+Event 2, BEFORE the loop: a SOLID SELF-CALL on PASsistant ONLY. It leaves the PASsistant lifeline to the RIGHT, descends a short distance, then returns LEFT into the SAME PASsistant lifeline, with ONE arrowhead at that lower return endpoint. Label immediately beside the small rectangular U-shaped self-loop, exactly "Validasi format dan ukuran", on two lines. This self-call must NOT connect to Layanan OCR.
+
+AFTER event 2, draw ONE UML loop combined-fragment frame spanning ONLY participant columns PASsistant, Layanan OCR and Qdrant. Its LEFT boundary is between Pengelola and PASsistant, so the Pengelola lifeline remains OUTSIDE this loop. Its header tab at upper left says "loop" in monospace, followed by "setiap berkas valid". Its interior may be barely tinted pale mint/blue. The frame contains ONLY events 3 through 7:
+
+Event 3: PASsistant -> Layanan OCR, SOLID horizontal arrow pointing RIGHT. Exact label "Ekstraksi per halaman".
+Event 4: Layanan OCR -> PASsistant, DASHED response arrow pointing LEFT. Exact label "Teks dan status halaman".
+Event 5: another SOLID SELF-CALL on PASsistant ONLY, shaped like event 2: right, down, then LEFT into its OWN PASsistant lifeline with ONE arrowhead at the final return point. Exact label "Potongan teks dan embedding", on two lines; italicize embedding in the same sans-serif family. This self-call does NOT connect to Layanan OCR or Qdrant.
+Event 6: PASsistant -> Qdrant, SOLID horizontal arrow pointing RIGHT. It passes THROUGH the Layanan OCR lifeline WITHOUT stopping there, without a junction dot and without an arrowhead there. The ONLY arrowhead is at Qdrant. Exact label "Simpan teks, vektor, dan metadata", centered above this long two-column-span arrow.
+Event 7: Qdrant -> PASsistant, DASHED response arrow pointing LEFT. It passes through the Layanan OCR lifeline WITHOUT stopping, with the ONLY arrowhead at PASsistant. Exact label "Hasil pengindeksan".
+The loop frame's bottom lies BELOW event 7.
+
+Event 8, OUTSIDE AND BELOW the loop: PASsistant -> Pengelola, DASHED horizontal response arrow pointing LEFT. Exact label "Status setiap berkas". This final response must reach the Pengelola lifeline, NOT the Layanan OCR lifeline, and must be below the loop border.
+
+Exactly EIGHT events: five solid call events including the two self-calls, and three dashed response events. Exactly two U-shaped self-calls, both on PASsistant. Do not add a separate chunking lifeline, embedding model participant, Neo4j, Redis, validation-rejection branch, duplicate OCR call, extra status arrow, numbered event prefixes, or a second loop frame.
+Do NOT render a footer note or figure caption; the original note containing a dynamic figure cross-reference will be preserved as live LaTeX below the image.
+
+Make participant columns comfortably separated, with enough room in the PASsistant-to-OCR gap for the self-call labels without touching another lifeline. Message labels sit just ABOVE their own arrows, and the loop header must not overlap a message. Use bold clean participant headings, regular message text, gray dashed lifelines, dark slate message arrows, and a restrained blue/mint/lavender pastel palette. Exact edge direction, the TWO self-call shapes, and the LOOP SCOPE are the most important requirements.
+

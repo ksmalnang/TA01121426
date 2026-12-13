@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=1cm,y=1cm,node distance=8mm and 10mm]
+\node[b5/accent,text width=3.8cm] (active) at (0,0) {Proses berjalan\\status dan teks jawaban};
+\node[b5/terminal,text width=2.8cm,below=10mm of active] (failed) {Gagal};
+\node[b5/terminal,text width=2.8cm,left=12mm of failed] (done) {Selesai};
+\node[b5/terminal,text width=2.8cm,right=12mm of failed] (cancel) {Dibatalkan};
+\draw[b5/arrow] (active.south) -- (failed.north);
+\draw[b5/arrow] (active.south west) -| (done.north);
+\draw[b5/arrow] (active.south east) -| (cancel.north);
+\end{tikzpicture}
