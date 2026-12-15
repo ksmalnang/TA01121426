@@ -24,7 +24,6 @@ Kemampuan kanal pada Tabel~\ref{tab:b4-kanal} dibedakan menurut cara penyampaian
 \judulkolom{Kanal} & \judulkolom{Masukan Teks} & \judulkolom{Keluaran Bertahap} & \judulkolom{Pembatalan} \\
 \midrule
 \endfirsthead
-\judullanjutan{4}{tab:b4-kanal}
 \toprule
 \judulkolom{Kanal} & \judulkolom{Masukan Teks} & \judulkolom{Keluaran Bertahap} & \judulkolom{Pembatalan} \\
 \midrule
@@ -86,7 +85,6 @@ Gambar~\ref{fig:b4-data-sumber} memperlihatkan hubungan konseptual dokumen, hasi
 \judulkolom{Objek} & \judulkolom{Isi dan Hubungan} \\
 \midrule
 \endfirsthead
-\judullanjutan{2}{tab:b4-data}
 \toprule
 \judulkolom{Objek} & \judulkolom{Isi dan Hubungan} \\
 \midrule
@@ -135,59 +133,57 @@ Penghapusan mencakup seluruh dokumen dengan nama yang cocok. Hasil OCR dan berka
 
 \section{Perancangan Alur Tanya Jawab}\label{sec:b4-alur}
 
-Gambar~\ref{fig:b4-alur-tanya-jawab} merangkum rancangan perilaku layanan dari penafsiran pertanyaan sampai penyajian jawaban. Diagram memakai proses konseptual; kesesuaian keluaran, termasuk permintaan klarifikasi dan penjelasan bukti parsial, diperiksa melalui pengujian.
+Gambar~\ref{fig:b4-alur-tanya-jawab} merangkum rancangan alur layanan dari analisis pertanyaan hingga penyajian jawaban. Diagram ini menyajikan proses konseptual, sedangkan kesesuaian keluaran aktual, termasuk permintaan klarifikasi dan penanganan informasi pendukung parsial, diperiksa melalui pengujian.
 
 \begin{figure}[H]
 \centering
 \singlespacing
 \input{figures/alur-tanya-jawab-bab4}
-\caption{Rancangan alur tanya jawab berdasarkan konteks percakapan dan ketersediaan bukti. Catatan bukti parsial menyatakan aturan keluaran yang diharapkan.}\label{fig:b4-alur-tanya-jawab}
+\caption{Rancangan alur tanya jawab berdasarkan konteks percakapan dan ketersediaan informasi pendukung. Catatan informasi pendukung parsial menyatakan aturan keluaran yang diharapkan.}\label{fig:b4-alur-tanya-jawab}
 \end{figure}
 
 \subsection{Konteks Percakapan dan Pemilihan Jalur}
 
-Identitas sesi menyediakan riwayat untuk menafsirkan pertanyaan lanjutan, misalnya rujukan semester sebelumnya, menjadi kueri yang dapat berdiri sendiri. Rujukan ambigu memerlukan klarifikasi, sedangkan topik baru yang dinyatakan lengkap menjadi dasar pencarian berikutnya. Riwayat membantu penafsiran; klaim akademik tetap memerlukan bukti dokumen pada giliran yang dijawab.
+Identitas sesi menyediakan riwayat percakapan untuk menganalisis pertanyaan lanjutan, seperti rujukan semester sebelumnya, dan menyusunnya menjadi kueri mandiri. Rujukan yang ambigu ditindaklanjuti dengan permintaan klarifikasi, sedangkan topik baru yang utuh langsung dijadikan dasar pencarian berikutnya. Riwayat hanya membantu analisis konteks; setiap klaim akademik tetap memerlukan informasi pendukung dari dokumen pada giliran yang dijawab.
 
-Jalur dokumen memakai bukti pada basis pengetahuan, sedangkan jalur umum menangani sapaan dan penjelasan batas layanan. Permintaan rekam pribadi memperoleh penjelasan keterbatasan. Pengolahan berkas tetap dilakukan pengelola melalui layanan unggah sumber.
+Jalur dokumen menggunakan informasi pendukung dari basis pengetahuan, sedangkan jalur umum menangani sapaan serta penjelasan batas layanan. Permintaan akses rekam pribadi ditanggapi dengan penjelasan keterbatasan layanan, sementara pengolahan berkas tetap menjadi kewenangan pengelola melalui layanan unggah sumber.
 
-\subsection{Pencarian dan Pemilihan Bukti}\label{sec:b4-retrieval}
+\subsection{Pencarian dan Pemilihan Informasi Pendukung}\label{sec:b4-retrieval}
 
-Pencarian mempertimbangkan pertanyaan asli dan variasi kueri yang mempertahankan maksudnya. Variasi dapat berupa penulisan ulang, penyesuaian istilah, dan normalisasi nomor semester. Jumlah variasi dibatasi oleh konfigurasi; nilai bawaannya dua variasi dengan batas konfigurasi paling banyak tiga. Hasil beberapa kueri digabungkan dan dideduplikasi berdasarkan identitas potongan sebelum konteks disusun.
+Proses pencarian memanfaatkan pertanyaan asli beserta variasi kueri yang tetap menjaga maksud pengguna, seperti penulisan ulang, penyesuaian istilah, dan normalisasi nomor semester. Jumlah variasi dibatasi melalui konfigurasi dengan nilai bawaan dua dan batas maksimum tiga variasi. Hasil dari seluruh kueri tersebut digabungkan serta dideduplikasi berdasarkan identitas potongan sebelum konteks disusun.
 
-Kode menyediakan tiga pilihan strategi: \emph{similarity}, \emph{reciprocal rank fusion} (RRF), dan \emph{reranker}. Strategi \emph{similarity} memakai representasi semantik. RRF menggabungkan peringkat hasil semantik dan leksikal. Pada strategi \emph{reranker}, kandidat dinilai kembali sebelum potongan utama dipilih. Nilai bawaan jumlah potongan utama adalah $k=5$; nilai ini merupakan konfigurasi awal, bukan pernyataan bahwa lima potongan selalu mencukupi setiap pertanyaan.
+Sistem menyediakan tiga strategi pencarian, yaitu \emph{similarity}, \emph{reciprocal rank fusion} (RRF), dan \emph{reranker}. Strategi \emph{similarity} mengandalkan kesamaan semantik, RRF memadukan peringkat hasil semantik dan leksikal, sedangkan \emph{reranker} menilai ulang kandidat sebelum memilih potongan utama. Nilai bawaan potongan utama ditetapkan sebesar $k=10$ sebagai konfigurasi awal, tanpa mengasumsikan jumlah tersebut selalu mencukupi seluruh pertanyaan.
 
-Pada strategi \emph{reranker}, potongan sebelum dan sesudah potongan utama dapat ditambahkan dari dokumen yang sama untuk mempertahankan ketentuan yang berdekatan. Karena itu, jumlah potongan yang diterima generator dapat melebihi $k$. Evaluasi membedakan potongan utama dari konteks akhir setelah perluasan agar hasil \emph{Passage Recall}@$k$ tidak disamakan dengan cakupan konteks yang lebih panjang.
+Pada strategi \emph{reranker}, potongan sebelum dan sesudah potongan utama dari dokumen yang sama dapat disertakan untuk menjaga keutuhan ketentuan yang berdekatan. Akibatnya, jumlah potongan yang masuk ke generator dapat melebihi $k$. Oleh karena itu, evaluasi membedakan potongan utama dari konteks akhir hasil perluasan agar nilai \emph{Passage Recall}@$k$ tidak tertukar dengan cakupan konteks yang lebih panjang.
 
-Perluasan Neo4j hanya dijalankan jika diaktifkan. Graf menelusuri hubungan entitas dan mengambil salinan teks potongan dari Neo4j yang disinkronkan dengan Qdrant. Implementasi perluasan tidak mengambil ulang setiap potongan dari Qdrant untuk memeriksa keberadaannya. Oleh karena itu, kesesuaian identitas dan teks kedua penyimpanan diperiksa dalam pengujian, terutama setelah pengindeksan ulang atau penghapusan. Gangguan graf dilaporkan dan pencarian awal tetap dipertahankan. Pilihan strategi, keadaan sinkronisasi graf, penggunaan \emph{reranker} cadangan, serta penggunaan \emph{cache} dicatat karena dapat mengubah hasil dan waktu pencarian.
+Perluasan berbasis Neo4j hanya berjalan apabila diaktifkan. Komponen ini menelusuri relasi entitas dan mengambil salinan teks potongan dari Neo4j yang disinkronkan dengan Qdrant tanpa menarik ulang setiap potongan dari Qdrant untuk memverifikasi keberadaannya. Karena itu, kesesuaian identitas dan teks pada kedua penyimpanan diverifikasi dalam pengujian, khususnya setelah pengindeksan ulang atau penghapusan. Apabila terjadi gangguan graf, sistem melaporkannya dan tetap mempertahankan hasil pencarian awal. Pilihan strategi, status sinkronisasi graf, pemakaian \emph{reranker} cadangan, serta penggunaan \emph{cache} dicatat pada konfigurasi karena berpengaruh terhadap hasil dan waktu pencarian.
 
 \subsection{Penyusunan Jawaban dan Sitasi}\label{sec:b4-jawaban}
 
-Konteks generator memuat petikan terpilih dan identitas sumbernya. Instruksi meminta agar setiap aspek pertanyaan dijawab sesuai bukti. Tabel~\ref{tab:b4-bukti-aspek} memperlihatkan perilaku yang diharapkan untuk pertanyaan durasi dan biaya cuti. Kesesuaian keluaran aktual terhadap aturan ini diperiksa melalui pengujian U-04.
+Konteks generator memuat petikan terpilih beserta identitas sumbernya, disertai instruksi agar setiap aspek pertanyaan dijawab berdasarkan informasi pendukung yang tersedia. Tabel~\ref{tab:b4-bukti-aspek} merangkum perilaku jawaban yang diharapkan berdasarkan tingkat ketersediaan informasi pendukung. Kesesuaian keluaran aktual terhadap ketentuan ini diuji pada kasus U-04.
 
 \begin{table}[H]
 \centering
-\formaltablesetup{4}
-\caption{Matriks dukungan bukti dan perilaku jawaban yang diharapkan.}\label{tab:b4-bukti-aspek}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\formaltablewidth}>{\raggedright\arraybackslash}p{0.16\formaltablewidth}>{\raggedright\arraybackslash}p{0.16\formaltablewidth}>{\raggedright\arraybackslash}p{0.51\formaltablewidth}@{}}
+\formaltablesetup{3}
+\caption{Matriks ketersediaan informasi pendukung dan perilaku jawaban yang diharapkan.}\label{tab:b4-bukti-aspek}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\formaltablewidth}>{\raggedright\arraybackslash}p{0.31\formaltablewidth}>{\raggedright\arraybackslash}p{0.54\formaltablewidth}@{}}
 \toprule
-\judulkolom{Keadaan} & \judulkolom{Bukti Durasi} & \judulkolom{Bukti Biaya} & \judulkolom{Keluaran yang Diharapkan} \\
+\judulkolom{Keadaan} & \judulkolom{Ketersediaan Informasi Pendukung} & \judulkolom{Keluaran yang Diharapkan} \\
 \midrule
-Lengkap & Ada & Ada & Jawab kedua aspek dengan sitasi pendukung. \\
+Lengkap & Seluruh aspek pertanyaan tersedia. & Jawab seluruh aspek pertanyaan disertai sitasi pendukung. \\
 \formalrowsep
-Parsial & Ada & Tidak ada & Jawab durasi; jelaskan bahwa biaya belum dapat dipastikan. \\
+Parsial & Hanya sebagian aspek pertanyaan tersedia. & Jawab aspek yang didukung dengan sitasi; nyatakan secara eksplisit bahwa aspek lainnya belum dapat dipastikan. \\
 \formalrowsep
-Parsial & Tidak ada & Ada & Jawab biaya; jelaskan bahwa durasi belum dapat dipastikan. \\
-\formalrowsep
-Kosong & Tidak ada & Tidak ada & Jelaskan keterbatasan bukti dan arahkan konfirmasi. \\
+Kosong & Tidak tersedia informasi pendukung yang relevan. & Jelaskan keterbatasan informasi pendukung dan arahkan pengguna untuk melakukan konfirmasi. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Sitasi dipasangkan dengan informasi yang memerlukan bukti. Nomor sitasi pada jawaban harus merujuk ke sumber yang tersedia, sedangkan nama berkas, lokasi halaman, identitas potongan, dan petikan memungkinkan pemeriksaan kembali. Kesesuaian nomor dan metadata belum membuktikan bahwa setiap klaim didukung. Oleh karena itu, pemeriksaan dukungan klaim tetap menjadi bagian evaluasi pada Subbab~\ref{sec:b4-metrik}.
+Sitasi disematkan pada setiap pernyataan yang memerlukan dukungan dokumen. Nomor sitasi wajib merujuk pada sumber yang tersedia, sementara nama berkas, nomor halaman, identitas potongan, dan petikan disajikan untuk memudahkan verifikasi. Meski demikian, kelengkapan nomor dan metadata belum menjamin bahwa setiap klaim benar-benar didukung oleh sumber, sehingga pemeriksaan dukungan klaim tetap dievaluasi pada Subbab~\ref{sec:b4-metrik}.
 
-Kode menyediakan \emph{grounding editor} sebagai pemeriksaan tambahan yang dapat diaktifkan untuk meninjau draf jawaban terhadap petikan. Fitur ini tidak aktif pada nilai bawaan. Status aktif dan instruksi yang digunakan dicatat pada konfigurasi eksperimen; hasil dengan dan tanpa fitur tersebut tidak dicampur sebagai satu kondisi. Pemeriksaan keluaran juga menerapkan penyamaran pola data pribadi yang dikenali. Pengujian pola tersebut tidak ditafsirkan sebagai jaminan bahwa seluruh bentuk data pribadi pasti terdeteksi.
+Sistem menyediakan \emph{grounding editor} sebagai lapisan pemeriksaan opsional untuk meninjau kesesuaian draf jawaban terhadap petikan sumber. Secara bawaan, fitur ini tidak aktif. Apabila digunakan, status pengaktifan serta instruksinya dicatat dalam konfigurasi eksperimen, dan hasilnya dipisahkan dari kondisi tanpa fitur tersebut. Selain itu, pemeriksaan keluaran menyamarkan pola data pribadi yang terdeteksi; pengujiannya tidak dimaknai sebagai jaminan bahwa seluruh bentuk data pribadi pasti tertangkap.
 
-Jika pencarian tidak menemukan bukti yang dapat digunakan, sistem memberikan penjelasan keterbatasan dan arahan konfirmasi. Jika layanan model atau proses lain gagal, keluaran menyatakan kegagalan pemrosesan. Keadaan bukti kosong, bukti parsial, kegagalan layanan, dan pembatalan dicatat terpisah agar kegagalan teknis tidak keliru dinilai sebagai ketiadaan informasi dalam dokumen.
+Apabila pencarian tidak menemukan informasi pendukung yang memadai, sistem menyampaikan penjelasan keterbatasan beserta arahan konfirmasi. Jika layanan model atau proses lain mengalami gangguan, keluaran menyatakan kegagalan pemrosesan. Kondisi informasi pendukung kosong, parsial, kegagalan layanan, dan pembatalan dicatat secara terpisah agar gangguan teknis tidak keliru dimaknai sebagai ketiadaan informasi dalam dokumen.
 
 \section{Rancangan Pengujian dan Evaluasi}\label{sec:b4-uji}
 
@@ -215,7 +211,6 @@ Setiap kasus mencatat kondisi awal, masukan, hasil yang diharapkan, hasil aktual
 \judulkolom{Kasus dan Kebutuhan} & \judulkolom{Kondisi Awal dan Masukan} & \judulkolom{Pemeriksaan untuk Keputusan Lulus} \\
 \midrule
 \endfirsthead
-\judullanjutan{3}{tab:b4-uji-fungsional}
 \toprule
 \judulkolom{Kasus dan Kebutuhan} & \judulkolom{Kondisi Awal dan Masukan} & \judulkolom{Pemeriksaan untuk Keputusan Lulus} \\
 \midrule
@@ -229,7 +224,7 @@ Setiap kasus mencatat kondisi awal, masukan, hasil yang diharapkan, hasil aktual
 \formalrowsep
 \mbox{U-03}; \mbox{KF-03} & Percakapan dua giliran; variasi rujukan ambigu, sesi tanpa riwayat, dan pergantian topik. & Rujukan semester dipertahankan ketika jelas; ambiguitas atau kehilangan riwayat ditindaklanjuti dengan permintaan konteks; topik baru tidak dipaksa mengikuti topik sebelumnya. \\
 \formalrowsep
-\mbox{U-04}; \mbox{KF-04} & Pertanyaan dua aspek dengan bukti lengkap, parsial, dan kosong. & Aspek yang didukung dijawab dengan sumber; aspek yang tidak didukung dibedakan secara eksplisit; bukti kosong tidak menghasilkan ketentuan baru. \\
+\mbox{U-04}; \mbox{KF-04} & Pertanyaan dua aspek dengan informasi pendukung lengkap, parsial, dan kosong. & Aspek yang didukung dijawab beserta sumbernya; aspek yang tidak didukung dibedakan secara eksplisit; ketiadaan informasi pendukung tidak menghasilkan ketentuan baru. \\
 \formalrowsep
 \mbox{U-05}; \mbox{KF-05} & Permintaan pada HTTP, SSE, \emph{WebSocket}, dan Telegram; pembatalan saat proses yang mendukungnya masih berjalan. & Bentuk keluaran sesuai kontrak kanal. SSE dan \emph{WebSocket} menghasilkan satu status akhir. Proses dibatalkan tidak diikuti status selesai; keluaran parsial dibedakan dari jawaban akhir. \\
 \formalrowsep
@@ -245,7 +240,6 @@ Setiap kasus mencatat kondisi awal, masukan, hasil yang diharapkan, hasil aktual
 \judulkolom{Kasus dan Kebutuhan} & \judulkolom{Kondisi Uji dan Kriteria Penerimaan} \\
 \midrule
 \endfirsthead
-\judullanjutan{2}{tab:b4-uji-nonfungsional}
 \toprule
 \judulkolom{Kasus dan Kebutuhan} & \judulkolom{Kondisi Uji dan Kriteria Penerimaan} \\
 \midrule

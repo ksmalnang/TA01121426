@@ -1,13 +1,13 @@
 \begin{tikzpicture}[node distance=8mm and 23mm]
 \node[b4/terminal,text width=4.3cm] (input) {Pesan teks dan identitas sesi};
-\node[b4/accent,text width=4.3cm,below=of input] (interpret) {Validasi dan penafsiran pertanyaan\\Gunakan konteks jika diperlukan};
+\node[b4/accent,text width=4.3cm,below=of input] (interpret) {Validasi dan analisis pertanyaan\\Gunakan konteks jika diperlukan};
 \node[b4/terminal,text width=3.7cm,right=23mm of interpret] (clarify) {Minta konteks atau klarifikasi};
 \node[b4/box,text width=4.3cm,below=11mm of interpret] (route) {Pilih jalur berdasarkan pertanyaan};
 \node[b4/terminal,text width=3.7cm,right=23mm of route] (general) {Respons umum atau\\penjelasan batas layanan};
-\node[b4/accent,text width=4.3cm,below=11mm of route] (retrieve) {Cari dan pilih bukti dokumen\\Strategi sesuai konfigurasi};
-\node[b4/terminal,text width=3.7cm,right=23mm of retrieve] (empty) {Jelaskan keterbatasan bukti\\dan arahkan konfirmasi};
+\node[b4/accent,text width=4.3cm,below=11mm of route] (retrieve) {Cari dan pilih informasi pendukung\\Strategi sesuai konfigurasi};
+\node[b4/terminal,text width=3.7cm,right=23mm of retrieve] (empty) {Jelaskan keterbatasan informasi\\pendukung dan arahkan konfirmasi};
 \node[b4/box,text width=4.3cm,below=11mm of retrieve] (generate) {Susun jawaban bersitasi\\untuk aspek yang didukung};
-\node[b4/note,text width=3.7cm,right=23mm of generate] (partial) {Aturan bukti parsial:\\aspek yang belum didukung\\dinyatakan secara eksplisit.};
+\node[b4/note,text width=3.7cm,right=23mm of generate] (partial) {Aturan informasi pendukung\\parsial: aspek belum didukung\\dinyatakan secara eksplisit.};
 \node[b4/terminal,text width=4.3cm,below=8mm of generate] (output) {Sajikan jawaban dan sumber};
 \draw[b4/arrow] (input) -- (interpret);
 \draw[b4/arrow] (interpret) -- (route);
@@ -15,8 +15,8 @@
 \draw[b4/arrow] (route) -- node[b4/label,above] {umum} (general);
 \draw[b4/arrow] (route) -- node[b4/label,left] {dokumen} (retrieve);
 \draw[b4/arrow] (retrieve) -- node[b4/label,above] {kosong} (empty);
-\draw[b4/arrow] (retrieve) -- node[b4/label,left] {ada bukti} (generate);
+\draw[b4/arrow] (retrieve) -- node[b4/label,left] {tersedia} (generate);
 \draw[b4/lifeline] (generate) -- (partial);
 \draw[b4/arrow] (generate) -- (output);
-\node[b4/note,text width=12.2cm,below=7mm of output,xshift=32mm] {Pergantian topik mengikuti pertanyaan baru. Kegagalan layanan dan pembatalan\\dicatat terpisah dari kondisi bukti kosong, sesuai kontrak kanal.};
+\node[b4/note,text width=12.2cm,below=7mm of output,xshift=32mm] {Pergantian topik mengikuti pertanyaan baru. Kegagalan layanan dan pembatalan\\dicatat terpisah dari kondisi informasi pendukung kosong, sesuai kontrak kanal.};
 \end{tikzpicture}

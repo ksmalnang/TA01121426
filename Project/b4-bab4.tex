@@ -30,7 +30,6 @@ Analisis aktor mengidentifikasi pihak yang berinteraksi dengan PASsistant berdas
 \judulkolom{Kode} & \judulkolom{Aktor} & \judulkolom{Deskripsi} \\
 \midrule
 \endfirsthead
-\judullanjutan{3}{tab-4.3}
 \toprule
 \judulkolom{Kode} & \judulkolom{Aktor} & \judulkolom{Deskripsi} \\
 \midrule
@@ -58,7 +57,6 @@ Kebutuhan fungsional menjelaskan kemampuan yang harus disediakan PASsistant untu
 \judulkolom{Kode} & \judulkolom{Kebutuhan Fungsional} & \judulkolom{Keluaran yang Diharapkan} \\
 \midrule
 \endfirsthead
-\judullanjutan{3}{tab-4.4}
 \toprule
 \judulkolom{Kode} & \judulkolom{Kebutuhan Fungsional} & \judulkolom{Keluaran yang Diharapkan} \\
 \midrule
@@ -95,7 +93,6 @@ Kebutuhan nonfungsional menetapkan mutu dan kondisi operasional yang harus dipen
 \judulkolom{Kode} & \judulkolom{Aspek Mutu} & \judulkolom{Kebutuhan Nonfungsional} \\
 \midrule
 \endfirsthead
-\judullanjutan{3}{tab-4.5}
 \toprule
 \judulkolom{Kode} & \judulkolom{Aspek Mutu} & \judulkolom{Kebutuhan Nonfungsional} \\
 \midrule
@@ -147,7 +144,7 @@ Deskripsi \emph{use case} menjelaskan tujuan dan keluaran setiap fungsi pada dia
 \toprule
 \judulkolom{ID} & \judulkolom{Aktor} & \judulkolom{Tujuan} & \judulkolom{Kebutuhan Terkait} & \judulkolom{Keluaran} \\
 \midrule
-\mbox{UC-01} & \mbox{AK-01} & Menjawab pertanyaan akademik dari dokumen. & \mbox{KF-02}, \mbox{KF-04}, \mbox{KF-05} & Jawaban dan sitasi yang relevan atau penjelasan tentang bukti yang belum tersedia. \\
+\mbox{UC-01} & \mbox{AK-01} & Menjawab pertanyaan akademik dari dokumen. & \mbox{KF-02}, \mbox{KF-04}, \mbox{KF-05} & Jawaban dan sitasi yang relevan atau penjelasan mengenai keterbatasan informasi pendukung. \\
 \formalrowsep
 \mbox{UC-02} & \mbox{AK-01} & Melanjutkan pertanyaan yang merujuk ke percakapan sebelumnya. & \mbox{KF-02}, \mbox{KF-03}, \mbox{KF-04}, \mbox{KF-05} & Jawaban bersumber pada sesi yang sama atau permintaan klarifikasi. \\
 \formalrowsep
@@ -170,7 +167,6 @@ Skenario \emph{use case} menjelaskan urutan tindakan aktor dan tanggapan sistem.
 \judulkolom{Elemen} & \judulkolom{UC-01 — Mengajukan Pertanyaan Akademik} \\
 \midrule
 \endfirsthead
-\judullanjutan{2}{tab-4.7}
 \toprule
 \judulkolom{Elemen} & \judulkolom{UC-01 — Mengajukan Pertanyaan Akademik} \\
 \midrule
@@ -178,15 +174,15 @@ Skenario \emph{use case} menjelaskan urutan tindakan aktor dan tanggapan sistem.
 \endfoot
 \bottomrule
 \endlastfoot
-Aktor dan prasyarat & \mbox{AK-01}. Layanan percakapan dan indeks tersedia. Ketersediaan bukti durasi dan biaya ditetapkan pada kondisi awal setiap kasus uji. \\
+Aktor dan prasyarat & \mbox{AK-01}. Layanan percakapan dan indeks tersedia. Tingkat ketersediaan informasi pendukung ditetapkan pada kondisi awal setiap kasus uji. \\
 \formalrowsep
-Pemicu & Pengguna menanyakan durasi dan biaya cuti akademik. \\
+Pemicu & Pengguna menanyakan ketentuan cuti akademik yang mencakup beberapa aspek. \\
 \formalrowsep
-Alur utama & 1. Pengguna mengirim pertanyaan melalui kanal percakapan. 2. Sistem memvalidasi masukan dan menentukan kebutuhan pencarian. 3. Sistem mengambil bukti untuk durasi dan biaya cuti. 4. Sistem menampilkan jawaban beserta sitasi dan menyimpan konteks sesi. \\
+Alur utama & 1. Pengguna mengirim pertanyaan melalui kanal percakapan. 2. Sistem memvalidasi masukan dan menentukan kebutuhan pencarian. 3. Sistem menelusuri informasi pendukung yang relevan dari indeks. 4. Sistem menyajikan jawaban beserta sitasi dan menyimpan konteks sesi. \\
 \formalrowsep
-Alur alternatif & Masukan tidak valid ditolak. Jika hanya bukti durasi yang ditemukan, keluaran yang diharapkan menyatakan bahwa biaya belum dapat dipastikan. Jika hasil \emph{retrieval} kosong, sistem memberikan respons keterbatasan. \\
+Alur alternatif & Masukan tidak valid ditolak. Jika hanya sebagian aspek yang memiliki informasi pendukung, sistem menjawab aspek tersebut dan menyatakan secara eksplisit bahwa aspek lainnya belum dapat dipastikan. Jika hasil \emph{retrieval} kosong, sistem menjelaskan keterbatasan informasi pendukung. \\
 \formalrowsep
-Pascakondisi & Pengguna dapat melihat jawaban serta memeriksa sumber pada aspek yang didukung. \\
+Pascakondisi & Pengguna memperoleh jawaban serta dapat memeriksa sumber pada aspek yang didukung. \\
 \end{longtable}
 \endgroup
 
@@ -198,7 +194,6 @@ Pascakondisi & Pengguna dapat melihat jawaban serta memeriksa sumber pada aspek 
 \judulkolom{Elemen} & \judulkolom{UC-02 — Mengajukan Pertanyaan Lanjutan} \\
 \midrule
 \endfirsthead
-\judullanjutan{2}{tab-4.8}
 \toprule
 \judulkolom{Elemen} & \judulkolom{UC-02 — Mengajukan Pertanyaan Lanjutan} \\
 \midrule
@@ -226,7 +221,6 @@ Pascakondisi & Respons terhubung ke sesi yang sama dan mengacu pada bukti yang s
 \judulkolom{Elemen} & \judulkolom{UC-03 — Mengunggah Dokumen Publik} \\
 \midrule
 \endfirsthead
-\judullanjutan{2}{tab-4.9}
 \toprule
 \judulkolom{Elemen} & \judulkolom{UC-03 — Mengunggah Dokumen Publik} \\
 \midrule
@@ -274,6 +268,6 @@ Setiap alur dihubungkan dengan kasus uji dan aturan penilaian pada Subbab~\ref{s
 \caption{\emph{Sequence diagram} alur utama pengindeksan dokumen akademik. Pemrosesan berkas valid diulang untuk setiap berkas.}\label{fig-4.4}
 \end{figure}
 
-Kedua diagram merangkum pertukaran pesan pada alur utama. Struktur data yang menghubungkan sumber dengan sitasi dijelaskan pada Subbab~\ref{sec:b4-data}. Rincian pengindeksan, penanganan kegagalan, dan pembaruan sumber dijelaskan pada Subbab~\ref{sec:b4-indeks}, sedangkan alur pencarian bukti dan \emph{answer generation} dijelaskan pada Subbab~\ref{sec:b4-alur}.
+Kedua diagram merangkum pertukaran pesan pada alur utama. Struktur data yang menghubungkan sumber dengan sitasi dijelaskan pada Subbab~\ref{sec:b4-data}. Rincian pengindeksan, penanganan kegagalan, dan pembaruan sumber dijelaskan pada Subbab~\ref{sec:b4-indeks}, sedangkan alur pencarian informasi pendukung dan \emph{answer generation} dijelaskan pada Subbab~\ref{sec:b4-alur}.
 
 \input{b4-rancangan}

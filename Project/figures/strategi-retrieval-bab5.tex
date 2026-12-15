@@ -1,19 +1,27 @@
 \begin{tikzpicture}[node distance=7mm and 5mm]
-\node[b5/accent,text width=11.8cm] (query) {Pertanyaan dan riwayat $\rightarrow$ variasi \emph{query}};
-\node[b5/note,below=3mm of query] (choice) {Pilih satu strategi sesuai konfigurasi.};
-\node[b5/terminal,text width=3.25cm,below=4mm of choice] (rrf) {\textbf{RRF}};
+\node[b5/accent,text width=11.45cm] (query) {Pertanyaan dan riwayat $\rightarrow$ variasi \emph{query} (maks. 3)};
+\coordinate[below=10mm of query] (branch);
+
+\node[b5/terminal,text width=3.25cm,below=16mm of query] (rrf) {\textbf{RRF}};
 \node[b5/terminal,text width=3.25cm,left=5mm of rrf] (sim) {\textbf{\emph{Similarity}} (\emph{default})};
 \node[b5/terminal,text width=3.25cm,right=5mm of rrf] (rerank) {\textbf{\emph{Reranker}}};
 
-\node[b5/box,text width=3.25cm,minimum height=1.2cm,below=4mm of sim] (s1) {\emph{Semantic search}};
-\node[b5/box,text width=3.25cm,minimum height=1.2cm,below=4mm of rrf] (r1) {\emph{Semantic search}\\dan BM25};
-\node[b5/box,text width=3.25cm,minimum height=1.2cm,below=4mm of rerank] (k1) {Kandidat lebih luas};
-\node[b5/box,text width=3.25cm,below=4mm of s1] (s2) {\emph{Score threshold}\\Pilih $k$};
-\node[b5/box,text width=3.25cm,below=4mm of r1] (r2) {\emph{Rank fusion}\\Pilih $k$};
-\node[b5/box,text width=3.25cm,below=4mm of k1] (k2) {\emph{Reranking}\\Pilih $k$};
-\node[b5/box,text width=3.25cm,minimum height=1.2cm,below=4mm of s2] (s3) {\emph{Chunk} utama};
-\node[b5/box,text width=3.25cm,minimum height=1.2cm,below=4mm of r2] (r3) {\emph{Chunk} utama};
+\node[b5/box,text width=3.25cm,minimum height=1.2cm,below=4mm of sim] (s1) {\emph{Semantic search}\\(ambang $\ge 0{,}2$)};
+\node[b5/box,text width=3.25cm,minimum height=1.2cm,below=4mm of rrf] (r1) {\emph{Semantic} + BM25\\(filter $\ge 50\%$)};
+\node[b5/box,text width=3.25cm,minimum height=1.2cm,below=4mm of rerank] (k1) {Kandidat hibrida\\+ \emph{Cross-Query RRF}};
+
+\node[b5/box,text width=3.25cm,minimum height=1.05cm,below=4mm of s1] (s2) {\emph{Cross-Query RRF}\\Pilih $k$ utama};
+\node[b5/box,text width=3.25cm,minimum height=1.05cm,below=4mm of r1] (r2) {\emph{Cross-Query RRF}\\Pilih $k$ utama};
+\node[b5/box,text width=3.25cm,minimum height=1.05cm,below=4mm of k1] (k2) {\emph{Joint reranking}*\\Pilih $k$ utama};
+
+\node[b5/accent,text width=3.25cm,minimum height=1.2cm,below=4mm of s2] (s3) {\emph{Chunk} utama dan\\\emph{neighbor chunk}};
+\node[b5/accent,text width=3.25cm,minimum height=1.2cm,below=4mm of r2] (r3) {\emph{Chunk} utama dan\\\emph{neighbor chunk}};
 \node[b5/accent,text width=3.25cm,minimum height=1.2cm,below=4mm of k2] (k3) {\emph{Chunk} utama dan\\\emph{neighbor chunk}};
+
+\draw[line width=.65pt] (query.south) -- node[b5/label,pos=0.5] {Pilih satu strategi sesuai konfigurasi} (branch);
+\draw[b5/arrow] (branch) -| (sim.north);
+\draw[b5/arrow] (branch) -- (rrf.north);
+\draw[b5/arrow] (branch) -| (rerank.north);
 
 \draw[b5/arrow] (sim) -- (s1);
 \draw[b5/arrow] (rrf) -- (r1);
@@ -24,5 +32,6 @@
 \draw[b5/arrow] (s2) -- (s3);
 \draw[b5/arrow] (r2) -- (r3);
 \draw[b5/arrow] (k2) -- (k3);
-\node[b5/note,text width=11.8cm,below=5mm of r3] {Hasil setiap variasi digabungkan dan dideduplikasi berdasarkan ID \emph{chunk}.\\$k$ menyatakan jumlah \emph{chunk} utama; konteks akhir dapat memuat \emph{neighbor chunk}.};
+
+\node[b5/note,text width=11.45cm,below=4mm of r3] {*Kandidat \emph{joint reranking} dapat mencakup kandidat graf Neo4j opsional dan bukti lanjutan.};
 \end{tikzpicture}
