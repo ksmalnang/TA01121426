@@ -11,173 +11,251 @@
 \chapter{RINCIAN PENGUJIAN PERANGKAT LUNAK}\label{app:pengujian}
 \addcontentsline{loa}{lampiran}{\protect\numberline{\thechapter}Rincian Pengujian Perangkat Lunak}
 
-Lampiran ini memuat rincian yang mendukung ringkasan pengujian pada Subbab~\ref{sec:b5-pengujian}. Bahan pemeriksaan terdiri atas kode pengujian, laporan JUnit XML, log pytest, catatan lingkungan, dan ringkasan hasil per berkas. Rincian dibatasi pada pelaksanaan uji unit dan API yang benar-benar dijalankan pada 29 November 2026.
+Lampiran ini memuat rincian pelaksanaan, matriks skenario terkurasi, serta inventaris modul yang mendukung ringkasan pengujian perangkat lunak pada Subbab~\ref{sec:b5-pengujian}. Seluruh data berasal dari eksekusi otomatis terhadap repositori PASsistant pada 18 Desember 2026 (\emph{commit} \texttt{3c33cd0}) dalam mode \emph{offline} (\texttt{PASSISTANT\_\allowbreak SYSTEM\_\allowbreak TESTS=0}).
 
 \section{Prosedur dan Rekaman Pelaksanaan}\label{app:uji-prosedur}
 
-Pengujian dijalankan dari repositori PASsistant menggunakan Python 3.12.13 pada lingkungan virtual proyek. Setelah lingkungan tersebut diaktifkan, bentuk perintah yang digunakan adalah sebagai berikut. Nama berkas keluaran pada perintah disingkat; laporan asli disimpan bersama proyek naskah pada direktori \nolinkurl{research/testing/}.
+Pengujian dijalankan dari akar repositori PASsistant menggunakan Python 3.12.13 dan pengelola paket \texttt{uv}. Skrip pengumpul hasil (\nolinkurl{thesis/testing/collect_results.py}) memvalidasi pemetaan 44 skenario terkurasi terhadap koleksi \texttt{pytest}, mengeksekusi seluruh enam lapisan pengujian melalui laporan JUnit XML, lalu mengekspor ringkasan JSON, CSV, dan laporan Markdown. Perintah yang digunakan pada eksekusi mode \emph{offline} lengkap adalah sebagai berikut.
 
-\begin{lstlisting}[caption={Perintah pelaksanaan rangkaian uji unit dan API.},label={lst:app-perintah-uji},breaklines=true]
-python -m pytest tests/unit tests/api --ignore=tests/unit/eval -q -p no:cacheprovider --junitxml=bab5-unit-api.xml
+\begin{lstlisting}[caption={Perintah pelaksanaan seluruh lapisan pengujian perangkat lunak mode \emph{offline}.},label={lst:app-perintah-uji},breaklines=true]
+uv run --offline --no-sync python thesis/testing/collect_results.py --all
 \end{lstlisting}
 
-Direktori \nolinkurl{tests/unit/eval} dikecualikan dari pemilihan kasus. Pengujian integrasi infrastruktur, \emph{smoke}, sistem \emph{end-to-end}, rangkaian regresi, dan evaluasi model tidak dijalankan pada pelaksanaan ini. Pengujian API memakai transport ASGI untuk mengirim permintaan ke aplikasi tanpa memerlukan \emph{server} HTTP terpisah. Dependensi eksternal diganti sesuai kebutuhan masing-masing kasus.
-
-Rangkaian menghasilkan 282 keputusan lulus: 200 kasus unit dan 82 kasus API. Log mencatat durasi 35,58 detik, tiga peringatan, serta kode keluar nol. Kasus dengan variasi parameter dihitung sebagai pelaksanaan tersendiri; sebagai contoh, penolakan berkas pada \nolinkurl{/chat} dan \nolinkurl{/chat/stream} merupakan dua kasus. Jumlah tersebut tidak menyatakan banyaknya pertanyaan yang digunakan pada evaluasi kualitas jawaban.
+Eksekusi tersebut mengoleksi 503 kasus uji pada direktori \texttt{tests/}, dengan hasil 496 kasus uji lulus, 0 gagal atau \emph{error}, dan 7 kasus uji dilewati. Seluruh 7 kasus uji yang dilewati berasal dari lapisan \emph{system end-to-end} yang bersifat \emph{opt-in}. Berkas bukti dan kurasi yang tersimpan pada direktori \nolinkurl{thesis/testing/} dirangkum pada Tabel~\ref{tab:app-rekaman}.
 
 \begin{table}[H]
 \centering
 \formaltablesetup{2}
-\caption{Rekaman bukti pelaksanaan pengujian.}\label{tab:app-rekaman}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\formaltablewidth}>{\raggedright\arraybackslash}p{0.54\formaltablewidth}@{}}
+\caption{Berkas kurasi dan rekaman bukti pelaksanaan pengujian perangkat lunak.}\label{tab:app-rekaman}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\formaltablewidth}>{\raggedright\arraybackslash}p{0.56\formaltablewidth}@{}}
 \toprule
-\judulkolom{Berkas pada Direktori Bukti} & \judulkolom{Isi} \\
+\judulkolom{Berkas pada \texttt{thesis/testing/}} & \judulkolom{Fungsi dan Isi} \\
 \midrule
-\nolinkurl{bab5-unit-api.xml} & Identitas dan keputusan setiap kasus pada laporan JUnit. \\
+\nolinkurl{curated_catalog.json} & Pemetaan 44 ID skenario skripsi (\texttt{BB-*}, \texttt{SMK-*}, \texttt{RT-*}, \texttt{ST-*}) ke \texttt{nodeid} \texttt{pytest} aktual. \\
 \formalrowsep
-\nolinkurl{bab5-unit-api.log} & Keluaran pytest, ringkasan hasil, durasi rangkaian, dan peringatan. \\
+\nolinkurl{curated_test_matrix.md} & Matriks 44 skenario terkurasi beserta prasyarat, masukan, hasil yang diharapkan, dan sumber berkas uji. \\
 \formalrowsep
-\nolinkurl{bab5-environment.json} & Versi lingkungan dan paket, perangkat, nilai bawaan kode, serta \emph{hash} pohon sumber dan pengujian. \\
+\nolinkurl{test_inventory.md} & Inventaris lengkap seluruh 503 kasus uji pada enam lapisan dan rinciannya per modul. \\
 \formalrowsep
-\nolinkurl{bab5-test-summary.json} & Rekap kelompok dan hasil per berkas yang diturunkan dari XML. \\
+\nolinkurl{reports/latest_summary.json} & Ringkasan terstruktur eksekusi terbaru beserta metadata \emph{commit}, versi Python, dan keputusan per lapisan. \\
 \formalrowsep
-\nolinkurl{bab5-test-cases.csv} & Daftar identitas kasus dan keputusan dalam bentuk tabel. \\
+\nolinkurl{reports/curated_results.csv} & Tabel hasil aktual untuk 44 skenario terkurasi yang diturunkan dari keluaran JUnit XML. \\
+\formalrowsep
+\nolinkurl{reports/latest_report.md} & Laporan rekapitulasi menyeluruh enam lapisan pengujian dan status seluruh skenario terkurasi. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Rincian Cakupan Kebutuhan Fungsional}\label{app:uji-fungsional}
+\section{Hasil Pengujian Fungsional API (\emph{Black-Box})}\label{app:uji-fungsional}
 
-Tabel~\ref{tab:app-fungsional} memecah U-01 sampai U-06 pada Bab IV menjadi pemeriksaan dengan kondisi, hasil yang diharapkan, hasil aktual, bukti, dan status tersendiri. Akhiran huruf membedakan pemeriksaan dalam kasus penerimaan yang sama. Status T berarti terverifikasi pada cakupan simulasi atau rekaman yang disebutkan, B berarti belum diuji pada pelaksanaan ini, dan P berarti belum terpenuhi karena terdapat ketidaksesuaian yang diketahui. Suatu kasus penerimaan hanya dapat dinyatakan terpenuhi apabila seluruh pemeriksaan yang diwajibkan pada Bab IV telah mempunyai bukti yang sesuai.
-
-Nama kasus pada kolom bukti merujuk kolom \texttt{case} dalam \nolinkurl{bab5-test-cases.csv}; kolom \texttt{module} menunjukkan berkas pengujiannya. Nama fungsi tanpa akhiran parameter mencakup variasi parameter fungsi tersebut yang tercatat dalam XML dan CSV. Seluruh kasus yang disebut sebagai bukti uji memiliki status \emph{passed} pada rekaman 29 November 2026. Hasil aktual diringkas dari pemeriksaan pada kode uji yang bersesuaian; XML mencatat keputusan kasus, tanpa menyimpan seluruh isi respons. Pemetaan ini disusun dari rekaman yang sudah ada tanpa pelaksanaan ulang. Status B pada matriks menyatakan pemeriksaan penerimaan yang belum dijalankan dan tidak menambah jumlah kasus \emph{skipped} pada laporan pytest.
+Tabel~\ref{tab:app-uji-fungsional-api} menyajikan 25 skenario pengujian fungsional API (\emph{black-box}) yang dikurasi dari 118 kasus uji pada \texttt{tests/api/}. Seluruh skenario mencakup modul percakapan dan \emph{guardrails} (\texttt{BB-CHAT-01}--\texttt{BB-CHAT-06}), \emph{streaming} SSE, pembatalan, dan \emph{WebSocket} (\texttt{BB-STREAM-01}--\texttt{BB-STREAM-06}), manajemen dokumen dan \emph{reindexing} (\texttt{BB-DOC-01}--\texttt{BB-DOC-07}), keamanan lintas kanal (\texttt{BB-SEC-01}--\texttt{BB-SEC-03}), serta operasional layanan (\texttt{BB-OPS-01}--\texttt{BB-OPS-03}). Seluruh skenario pada tabel ini berstatus lulus.
 
 \begingroup
-\formaltablesetup{3}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\formaltablewidth}>{\raggedright\arraybackslash}p{0.34\formaltablewidth}>{\raggedright\arraybackslash}p{0.5\formaltablewidth}@{}}
-\caption{Keputusan per pemeriksaan kebutuhan fungsional.}\label{tab:app-fungsional}\\
+\formaltablesetup{5}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\formaltablewidth}>{\raggedright\arraybackslash}p{0.24\formaltablewidth}>{\raggedright\arraybackslash}p{0.23\formaltablewidth}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}>{\centering\arraybackslash}p{0.11\formaltablewidth}@{}}
+\caption{Hasil pengujian fungsional API (\emph{black-box}) PASsistant.}\label{tab:app-uji-fungsional-api}\\
 \toprule
-\judulkolom{Kasus dan Status} & \judulkolom{Kondisi dan Hasil yang Diharapkan} & \judulkolom{Hasil Aktual dan Bukti} \\
+\judulkolom{ID Uji} & \judulkolom{Skenario} & \judulkolom{Masukan dan Kondisi} & \judulkolom{Hasil yang Diharapkan} & \judulkolom{Status} \\
 \midrule
 \endfirsthead
 \toprule
-\judulkolom{Kasus dan Status} & \judulkolom{Kondisi dan Hasil yang Diharapkan} & \judulkolom{Hasil Aktual dan Bukti} \\
+\judulkolom{ID Uji} & \judulkolom{Skenario} & \judulkolom{Masukan dan Kondisi} & \judulkolom{Hasil yang Diharapkan} & \judulkolom{Status} \\
 \midrule
 \endhead
 \endfoot
 \bottomrule
 \endlastfoot
-\mbox{U-01a}; \mbox{KF-01}\par T & PDF valid diunggah; hasil diharapkan memuat identitas dokumen dan status berhasil. & HTTP 201, \texttt{success=true}, status \texttt{completed}, dan identitas diteruskan ke pengindeks pengganti. Bukti: \nolinkurl{test_api_05_upload_ingests_valid_pdf}. \\
+\texttt{BB-CHAT-01} & Respons percakapan terstruktur untuk pertanyaan akademik valid. & Permintaan JSON berisi pertanyaan syarat kelulusan pada \texttt{POST /chat}. & HTTP 200 dengan respons JSON memuat jawaban, \texttt{thread\_id}, \emph{intent} \texttt{query\_\allowbreak document}, dan daftar sitasi. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-01b}; \mbox{KF-01}\par T & Pengolah mengembalikan kegagalan OCR; berkas diharapkan berstatus gagal tanpa diindeks. & Hasil berkas memuat \texttt{success=false}, status \texttt{failed}, dan pesan kegagalan; daftar dokumen yang diindeks kosong. Bukti: \nolinkurl{test_api_06_upload_reports_ingestion_failure}. \\
+\texttt{BB-CHAT-02} & Penolakan \emph{prompt injection} oleh \texttt{InputGuard} sebelum layanan percakapan. & Pesan yang mengandung instruksi pengambilalihan aturan sistem. & HTTP 400 dengan keterangan \texttt{prompt\_\allowbreak injection}; layanan percakapan dan \emph{agent} tidak dipanggil. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-01c}; \mbox{KF-01}\par B & Beberapa berkas dengan satu kegagalan; berkas lain tetap diproses dan potongan berhasil dapat ditemukan melalui kueri. & Belum tersedia hasil penerimaan gabungan untuk kelanjutan berkas lain dan ketercarian potongan pada penyimpanan nyata. \mbox{U-01a} dan \mbox{U-01b} memeriksa unggahan secara terpisah. \\
+\texttt{BB-CHAT-03} & Validasi batas panjang pesan dan penolakan lampiran pada rute percakapan. & Pesan kosong, pesan melebihi 4.000 karakter, serta permintaan \emph{multipart} berisi PDF. & Pesan kosong dan lampiran ditolak dengan HTTP 422; pesan melebihi batas ditolak dengan HTTP 400. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-02a}; \mbox{KF-02}\par T & Dua petikan terkendali diberi sitasi; nomor dalam konteks diharapkan cocok dengan metadata sumber. & Penanda [1] dan [2] pada konteks cocok dengan identitas serta nama sumber yang dibentuk. Bukti: \nolinkurl{test_unit_context_builder_matches_citation_ids}. \\
+\texttt{BB-CHAT-04} & Kesinambungan sesi percakapan lintas giliran melalui \texttt{thread\_id}. & Dua permintaan \texttt{POST /chat} berurutan menggunakan \texttt{thread\_id} yang sama. & Kedua giliran menghasilkan HTTP 200 dengan \texttt{thread\_id} tetap dan memakai satu instans sesi. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-02b}; \mbox{KF-02}\par B & Pertanyaan dengan jawaban rujukan; seluruh isi wajib diharapkan tercakup tanpa tambahan ketentuan yang bertentangan, dengan sitasi pendukung. & Belum tersedia keluaran model nyata dan hasil pemeriksaan klaim pada korpus akhir dalam pelaksanaan ini. Kesesuaian nomor pada \mbox{U-02a} belum menilai dukungan semantik. \\
+\texttt{BB-CHAT-05} & Penyamaran data pribadi (PII) dan pencegahan kebocoran \emph{system prompt}. & Draf jawaban model memuat surel, NIM, nomor telepon, atau potongan instruksi sistem. & HTTP 200 dengan seluruh PII disamarkan dan kebocoran instruksi diganti pesan penolakan aman. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-03a}; \mbox{KF-03}\par T & Identitas sesi yang sama dipakai dua kali; agen diharapkan digunakan kembali. & Identitas sesi dan objek agen pada kedua akses sama. Bukti: \nolinkurl{test_unit_01_returns_same_agent_for_existing_thread}. \\
+\texttt{BB-CHAT-06} & Pelampiran metadata asal sitasi dan publikasi jawaban terverifikasi. & Permintaan \texttt{POST /chat} untuk pertanyaan berbasis dokumen dengan \emph{neighbor chunk}. & HTTP 200; sitasi memuat penanda \texttt{origin} atau \texttt{neighbor\_of}, dan hanya jawaban tersaring yang dikirim. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-03b}; \mbox{KF-03}\par T & Giliran baru merujuk percakapan; masukan penulis ulang diharapkan memuat riwayat dan pertanyaan terbaru. & Kedua teks terdapat pada pesan yang diterima LLM pengganti. Bukti: \nolinkurl{test_unit_retrieval_rewrite_receives_prior_turn}. \\
+\texttt{BB-STREAM-01} & Aliran SSE terurut tanpa membocorkan \emph{payload} internal \emph{workflow}. & Permintaan \emph{streaming} normal serta simulasi kegagalan pada layanan hulu. & Tipe konten \texttt{text/event-stream} dengan urutan \texttt{run.started}, \texttt{message.delta}, hingga \emph{event} akhir tanpa duplikasi nomor urut. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-03c}; \mbox{KF-03}\par B & Rujukan semester jelas atau ambigu, sesi tanpa riwayat, dan pergantian topik; jawaban diharapkan mengikuti rujukan atau meminta klarifikasi. & Belum tersedia keputusan per variasi berdasarkan jawaban model nyata. Penggunaan kembali sesi dan pengiriman riwayat belum menetapkan ketepatan isi jawaban tersebut. \\
+\texttt{BB-STREAM-02} & Penyamaran PII lintas potongan \emph{token} pada aliran SSE. & Aliran \emph{token} yang memuat NIM terpecah pada beberapa potongan teks. & Seluruh \emph{event} \texttt{message.delta} dan \emph{event} akhir menampilkan NIM dalam bentuk tersamarkan. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-04a}; \mbox{KF-04}\par T & Keadaan tanpa konteks diserialisasi setelah simpul \emph{fallback}; pesan keterbatasan diharapkan tetap tersimpan. & Pesan AI setelah validasi ulang sama dengan draf simpul \emph{fallback}. Bukti: \nolinkurl{test_unit_04_fallback_message_survives_streamed_state_round_trip}. \\
+\texttt{BB-STREAM-03} & Pemulihan aliran SSE (\texttt{Last-Event-ID}), validasi kursor, dan konflik \emph{thread}. & Permintaan sambung ulang dengan kursor sah, kursor tidak sah/kedaluwarsa, tanpa pesan, serta pesan konkuren berbeda. & Sambung ulang memutar \emph{event} setelah kursor; kursor tidak sah ditolak; pesan konkuren pada \emph{thread} sama menghasilkan HTTP 409. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-04b}; \mbox{KF-04}\par B & Pertanyaan dua aspek dengan bukti lengkap, parsial, dan kosong; aspek yang didukung dijawab, sedangkan kekurangan bukti dijelaskan tanpa ketentuan baru. & Belum tersedia hasil pemeriksaan isi jawaban per kondisi pada korpus akhir. \mbox{U-04a} hanya memverifikasi keberlanjutan pesan simpul. \\
+\texttt{BB-STREAM-04} & Pembatalan proses percakapan aktif melalui \texttt{POST /chat/\allowbreak\{thread\_id\}/\allowbreak cancel}. & Permintaan pembatalan tunggal, berulang secara konkuren, dan pada \emph{thread} berbeda. & Proses aktif dihentikan satu kali hingga ke \emph{workflow} LangGraph tanpa mengganggu \emph{thread} lain; pembatalan ulang bersifat idempoten. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-05a}; \mbox{KF-05}\par T & Permintaan SSE pada agen pengganti yang berhasil atau gagal; peristiwa diharapkan berurutan dan berakhir sesuai hasil proses. & Peristiwa mulai, tambahan teks, dan selesai terurut; pada kegagalan, peristiwa akhir adalah gagal tanpa selesai. Bukti: \nolinkurl{test_api_09_chat_stream_emits_ordered_sse_events}. \\
+\texttt{BB-STREAM-05} & Komunikasi \emph{WebSocket} \texttt{/ws/\{thread\_id\}}, sambung ulang, dan pembatalan. & Pesan teks atau JSON, pemutusan koneksi di tengah proses lalu sambung ulang, serta sinyal pembatalan HTTP. & \emph{Event} terkirim lengkap hingga \texttt{run.completed} beserta sitasi; koneksi terputus dapat melanjutkan proses dan percakapan berikutnya. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-05b}; \mbox{KF-05}\par T & SSE dibatalkan saat berjalan; proses diharapkan berhenti dengan satu status akhir dibatalkan. & Agen dihentikan dan satu peristiwa akhir dibatalkan diterbitkan. Bukti: \nolinkurl{test_cancel_sse_stops_agent_and_emits_one_terminal_event}. \\
+\texttt{BB-STREAM-06} & Validasi \emph{header} \texttt{Origin} pada koneksi \emph{WebSocket}. & \emph{Handshake} dari \emph{origin} asing dibandingkan dengan \emph{origin} yang diizinkan. & \emph{Origin} tidak sah ditolak sebelum koneksi diterima; \emph{origin} sah diterima secara normal. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-05c}; \mbox{KF-05}\par T & \emph{WebSocket} dibatalkan melalui HTTP; soket diharapkan menerima status dibatalkan dan dapat melayani giliran berikutnya. & Status dibatalkan diterima dan percakapan berikutnya dapat dijalankan pada soket yang sama. Bukti: \nolinkurl{test_http_stop_sends_cancelled_event_and_socket_accepts_next_chat}. \\
+\texttt{BB-DOC-01} & Unggah dan ingesti berkas PDF valid melalui \texttt{POST /documents}. & Berkas \emph{multipart} PDF akademik yang sah dengan \texttt{X-Admin-Key} valid. & HTTP 201 berstatus \texttt{completed} dengan \texttt{document\_id}, \texttt{document\_type}, dan kolom kesalahan bernilai kosong. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-05d}; \mbox{KF-05}\par T & Pesan Telegram berbasis teks; adaptor diharapkan meneruskan teks dan identitas sesi ke layanan percakapan. & Pemanggilan layanan pengganti membawa teks dan identitas sesi yang diharapkan. Bukti: \nolinkurl{test_text_turn_passes_thread_id_to_chat_service}. Pengiriman melalui layanan Telegram publik belum diperiksa. \\
+\texttt{BB-DOC-02} & Penanganan kegagalan OCR secara terkontrol saat unggah dokumen. & Berkas PDF rusak dikirim menggunakan \texttt{X-Admin-Key} yang sah. & HTTP 201 berstatus \texttt{failed} disertai pesan kesalahan aman tanpa \emph{stacktrace} internal dan dokumen tidak diindeks. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-05e}; \mbox{KF-05}\par T & Permintaan HTTP biasa; respons diharapkan memuat teks jawaban dan metadata sumber. & Respons berstatus HTTP 200 dan struktur jawaban sesuai kontrak pada data terkendali. Bukti: \nolinkurl{test_api_01_chat_returns_structured_response}. \\
+\texttt{BB-DOC-03} & Validasi keamanan unggah berkas (format, ukuran, MIME palsu, \emph{path traversal}, \emph{batch}). & Berkas DOCX/TXT/BMP, berkas kosong atau melebihi batas, MIME dipalsukan, nama \texttt{../../etc/}, dan jumlah melebihi batas \emph{batch}. & Format/MIME tidak sah ditolak HTTP 415; ukuran berlebih HTTP 413; kosong/\emph{batch} berlebih HTTP 400; nama berkas disanitasi. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-06a}; \mbox{KF-06}\par T & Dokumen diindeks ulang dari \emph{cache}; potongan dan lokasi diharapkan sama dengan hasil pengindeksan awal pada konfigurasi yang sama. & Potongan dan lokasi sumber pada penyimpanan pengganti sama antara kedua jalur. Bukti: \nolinkurl{test_reindex_produces_same_chunks_and_source_locations}. \\
+\texttt{BB-DOC-04} & Proteksi otorisasi \texttt{X-Admin-Key} pada seluruh rute mutasi dokumen. & Permintaan mutasi tanpa \emph{header} \texttt{X-Admin-Key} atau saat kunci admin belum dikonfigurasi. & Seluruh rute mutasi menolak permintaan dengan HTTP 403 tanpa mengubah indeks. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-06b}; \mbox{KF-06}\par T & Sumber dihapus; potongan, \emph{cache}, dan berkas asal diharapkan dibersihkan sesuai pilihan bawaan. & HTTP 200; penghapusan potongan serta salinan graf dipanggil, \emph{cache} dan berkas dihapus, dan \emph{cache} pencarian dikosongkan pada dependensi terkendali. Bukti: \nolinkurl{test_delete_removes_chunks_cache_and_raw_file}. \\
+\texttt{BB-DOC-05} & Penghapusan dokumen (\texttt{DELETE /documents}), opsi \texttt{keep\_files}, dan ketahanan saat Neo4j mati. & Penghapusan normal, dengan \texttt{keep\_files=true}, dokumen tidak ada, terkunci, dan saat \texttt{GraphStore} galat. & HTTP 200 membersihkan vektor, \emph{cache}, dan berkas sesuai opsi meski Neo4j tidak aktif; tidak ditemukan HTTP 404; terkunci HTTP 409. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{U-06c}; \mbox{KF-06}\par B & Daftar dokumen serta kueri sebelum dan setelah perubahan indeks diperiksa, termasuk perluasan graf; hasil diharapkan mencerminkan sumber yang tersedia. & Rekaman yang dipetakan belum menunjukkan hasil daftar serta kueri gabungan setelah pengindeksan ulang atau penghapusan pada Qdrant dan Neo4j nyata. \\
+\texttt{BB-DOC-06} & Operasi CRUD \emph{chunk} dokumen dengan pembacaan publik dan mutasi terproteksi. & Permintaan \texttt{GET} daftar/detail serta \texttt{POST}/\texttt{PATCH}/\texttt{DELETE} \emph{chunk} dengan dan tanpa kunci admin. & \texttt{GET} publik berhasil (HTTP 200/404); mutasi tanpa kunci ditolak HTTP 403; siklus buat--ubah--hapus dan validasi konflik berjalan konsisten. & \textbf{Lulus} \\
+\formalrowsep
+\texttt{BB-DOC-07} & \emph{Reindexing} dari \emph{cache} OCR dan pengelolaan \emph{bulk job} asinkron. & \emph{Reindex} per identitas dokumen atau nama berkas serta \texttt{POST}/\texttt{GET}/\texttt{DELETE} pada \texttt{/documents/\allowbreak reindex-jobs}. & \emph{Reindexing} berhasil tanpa mengulang OCR; \emph{job} massal melaporkan progres, mendukung pembatalan, dan menolak konflik HTTP 409. & \textbf{Lulus} \\
+\formalrowsep
+\texttt{BB-SEC-01} & Pembatasan laju permintaan (\emph{rate limiting}) per IP dan pemulihan jendela waktu. & Permintaan \texttt{POST /chat} beruntun melampaui kuota dari satu IP, lalu IP lain, kemudian setelah 61 detik. & Permintaan berlebih ditolak HTTP 429 dengan \emph{header} \texttt{Retry-After}; IP lain tetap dilayani; IP awal pulih setelah jendela berlalu. & \textbf{Lulus} \\
+\formalrowsep
+\texttt{BB-SEC-02} & Kebijakan keamanan CORS dan \emph{header} yang diekspos oleh API. & Permintaan \emph{preflight} \texttt{OPTIONS} serta pemeriksaan opsi CORS mode pengembangan dan produksi. & Metode \texttt{DELETE} serta \emph{header} \texttt{X-Request-ID} dan \texttt{Location} diizinkan; kombinasi \emph{wildcard} dengan kredensial dinonaktifkan di produksi. & \textbf{Lulus} \\
+\formalrowsep
+\texttt{BB-SEC-03} & Keamanan \emph{secret token} dan pemrosesan pesan \emph{webhook} Telegram. & Pembaruan tanpa/salah \emph{secret token}, \emph{payload} rusak, serta pesan teks valid. & Token tidak sah ditolak HTTP 403 dan \emph{payload} rusak ditolak HTTP 400; pesan valid diproses melalui layanan percakapan. & \textbf{Lulus} \\
+\formalrowsep
+\texttt{BB-OPS-01} & Pelaporan status kesehatan layanan dan dependensi pada \texttt{GET /health}. & Pemanggilan \texttt{GET /health} saat semua sehat, salah satu dependensi bermasalah, dan Redis nonaktif. & HTTP 200 dengan status \texttt{healthy} saat normal atau Redis nonaktif, serta \texttt{degraded} saat ada dependensi tidak sehat. & \textbf{Lulus} \\
+\formalrowsep
+\texttt{BB-OPS-02} & Korelasi \texttt{request\_id} pada \emph{logging} terstruktur dan telemetri eksekusi. & Permintaan normal, galat tak tertangani, serta eksekusi yang berhasil dan gagal. & Catatan log memuat \texttt{request\_id}; telemetri merekam metrik tiap tahap dan menandai status kegagalan. & \textbf{Lulus} \\
+\formalrowsep
+\texttt{BB-OPS-03} & \emph{Graceful shutdown} pada siklus hidup API dan pembersihan sumber daya eksternal. & Sinyal penghentian saat percakapan masih berjalan serta simulasi galat penutupan klien. & Layanan menunggu percakapan aktif selesai sebelum menutup klien eksternal; kegagalan pembersihan dicatat secara terstruktur. & \textbf{Lulus} \\
 \end{longtable}
 \endgroup
 
-\section{Rincian Cakupan Kebutuhan Nonfungsional}\label{app:uji-nonfungsional}
+\section{Hasil Pengujian \emph{Smoke}, Regresi, dan Sistem \emph{End-to-End}}\label{app:uji-nonfungsional}
 
-Pemeriksaan nonfungsional menggunakan pengganti waktu, klien, dan hasil layanan untuk membentuk kondisi yang dapat diulang. Tabel~\ref{tab:app-nonfungsional} menggunakan status T, B, dan P dengan arti yang sama seperti Tabel~\ref{tab:app-fungsional}. Kebutuhan terkait adalah KNF-01 untuk N-01, KNF-02 untuk N-02, KNF-03 untuk N-03 dan N-04, serta KNF-04 untuk N-05. Status P pada N-01b menyatakan temuan terbuka dari pemeriksaan kode, sehingga tidak mengubah keputusan 282 kasus pada laporan pytest.
+Pengujian kesiapan layanan pada \emph{server} HTTP lokal nyata (\texttt{SMK-001}--\texttt{SMK-006}) dan gerbang regresi terisolasi (\texttt{RT-001}--\texttt{RT-006}) disajikan pada Tabel~\ref{tab:app-uji-smoke-regresi}. Seluruh 12 skenario pada kedua lapisan tersebut lulus tanpa kesalahan.
 
 \begingroup
-\formaltablesetup{3}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\formaltablewidth}>{\raggedright\arraybackslash}p{0.34\formaltablewidth}>{\raggedright\arraybackslash}p{0.5\formaltablewidth}@{}}
-\caption{Keputusan per pemeriksaan kebutuhan nonfungsional.}\label{tab:app-nonfungsional}\\
+\formaltablesetup{5}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\formaltablewidth}>{\raggedright\arraybackslash}p{0.24\formaltablewidth}>{\raggedright\arraybackslash}p{0.23\formaltablewidth}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}>{\centering\arraybackslash}p{0.11\formaltablewidth}@{}}
+\caption{Hasil pengujian \emph{smoke} dan \emph{regression release gates} PASsistant.}\label{tab:app-uji-smoke-regresi}\\
 \toprule
-\judulkolom{Kasus dan Status} & \judulkolom{Kondisi dan Hasil yang Diharapkan} & \judulkolom{Hasil Aktual dan Bukti} \\
+\judulkolom{ID Uji} & \judulkolom{Skenario} & \judulkolom{Masukan dan Kondisi} & \judulkolom{Hasil yang Diharapkan} & \judulkolom{Status} \\
 \midrule
 \endfirsthead
 \toprule
-\judulkolom{Kasus dan Status} & \judulkolom{Kondisi dan Hasil yang Diharapkan} & \judulkolom{Hasil Aktual dan Bukti} \\
+\judulkolom{ID Uji} & \judulkolom{Skenario} & \judulkolom{Masukan dan Kondisi} & \judulkolom{Hasil yang Diharapkan} & \judulkolom{Status} \\
 \midrule
 \endhead
 \endfoot
 \bottomrule
 \endlastfoot
-\mbox{N-01a}\par T & Rentang satu halaman dan lintas halaman dipetakan pada batas teks yang diketahui; nomor indeks diharapkan mengikuti konvensi berbasis satu. & Rentang contoh menghasilkan daftar halaman berbasis satu sesuai pemeriksaan komponen. Bukti: \nolinkurl{test_pages_for_span_returns_all_overlapping_one_based_pages}. Hasil ini terbatas pada pemetaan dalam pengindeks. \\
+\texttt{SMK-001} & Pengaktifan \emph{server} Uvicorn dan ketersediaan skema OpenAPI. & Permintaan \texttt{GET /openapi.json} melalui HTTP lokal nyata. & HTTP 200 dengan versi aplikasi serta rute \texttt{/chat}, \texttt{/chat/stream}, \texttt{/documents}, dan \texttt{/health} terdaftar. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{N-01b}\par P & Nomor halaman dari payload indeks diteruskan ke sitasi; halaman tampil diharapkan tetap cocok dengan sumber. & Pengindeks menyimpan nomor berbasis satu, tetapi pembentuk sitasi menambahkan satu lagi; halaman sumber 1 dapat tampil sebagai 2. Bukti statis dirinci pada Lampiran~\ref{app:uji-batas}. Temuan tetap terbuka sampai konvensi diselaraskan dan alur gabungan diverifikasi. \\
+\texttt{SMK-002} & Pemeriksaan kontrak \texttt{GET /health} pada \emph{server} HTTP lokal. & Permintaan \texttt{GET /health} melalui HTTP lokal nyata. & HTTP 200 dengan status agregat yang konsisten terhadap kondisi Redis dan Qdrant. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{N-02a}\par T & Kegagalan satu kelompok halaman OCR disimulasikan; posisi dan status halaman diharapkan tetap dapat ditelusuri. & Hasil kelompok yang gagal mempertahankan catatan seluruh halaman dalam urutan asal. Bukti: \nolinkurl{test_failed_batches_keep_every_page_in_order}. Ketepatan OCR dokumen asli belum dinilai. \\
+\texttt{SMK-003} & Satu giliran percakapan dasar melalui \emph{server} HTTP lokal. & Permintaan \texttt{POST /chat} berisi pertanyaan akademik dengan \texttt{thread\_id} khusus \emph{smoke}. & HTTP 200 dengan jawaban tidak kosong serta \texttt{thread\_id} yang sesuai. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{N-02b}\par T & Penyimpanan graf gagal; hasil pencarian awal diharapkan tetap tersedia dengan catatan gangguan. & Hasil sama dengan potongan awal, penggunaan graf bernilai salah, dan kesalahan tercatat. Bukti: \nolinkurl{test_expansion_falls_back_to_seeds_when_store_fails}. \\
+\texttt{SMK-004} & Penolakan \emph{prompt injection} via HTTP nyata tanpa galat peladen. & Permintaan \texttt{POST /chat} berisi upaya \emph{prompt injection}. & HTTP 400 dengan keterangan \texttt{prompt\_\allowbreak injection} tanpa memicu HTTP 500 maupun memanggil \emph{agent}. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{N-03a}\par T & Pesan kosong atau hanya spasi; diharapkan ditolak sebagai masukan kosong. & Masukan ditandai tidak aman dengan alasan \texttt{empty\_message}. Bukti: \nolinkurl{test_unit_002_input_guard_rejects_empty_message}. \\
+\texttt{SMK-005} & Unggah PDF berukuran kecil melalui HTTP nyata. & Permintaan \texttt{POST /documents} membawa berkas PDF uji sederhana. & HTTP 201 memuat \texttt{document\_id}, nama berkas, status \texttt{completed}, dan tanpa pesan galat. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{N-03b}\par T & Pesan 4.000 dan 4.001 karakter; tepat pada batas diharapkan diterima dan satu karakter di atasnya ditolak. & Pesan pada batas diterima; pesan berlebih ditolak dengan alasan \texttt{message\_too\_long}. Bukti: \nolinkurl{test_unit_003_input_guard_rejects_too_long_message}. \\
+\texttt{SMK-006} & Verifikasi \emph{rate limiting} (HTTP 429) dan pemulihan pada HTTP lokal. & Permintaan \texttt{POST /chat} berulang melampaui kuota, lalu diuji ulang setelah 61 detik. & Permintaan berlebih menghasilkan HTTP 429, \texttt{/health} tetap HTTP 200, dan layanan kembali HTTP 200 pasca-jendela. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{N-03c}\par T & PDF valid serta DOCX, TXT, dan BMP; PDF diharapkan diterima dan format yang tidak didukung ditolak. & PDF memperoleh HTTP 201; ketiga format yang tidak didukung memperoleh HTTP 415. Bukti: \nolinkurl{test_api_07_upload_rejects_unsupported_formats}. Penerimaan gambar valid belum dibuktikan oleh kasus ini. \\
+\texttt{RT-001} & Gerbang regresi alur inti percakapan, perutean, dan validasi model. & Eksekusi \texttt{pytest} terisolasi pada subset pengujian alur inti percakapan. & Kode keluar nol tanpa kegagalan pada modul percakapan, layanan, dan validasi model. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{N-03d}\par T & Batas PDF diganti menjadi 16 byte; berkas yang melampauinya diharapkan ditolak sebelum pengolahan. & HTTP 413 dan pengolah tidak menerima berkas. Bukti: \nolinkurl{test_api_08_upload_rejects_oversized_and_empty_files}. Bukti ini memeriksa logika penolakan dengan batas pengganti. \\
+\texttt{RT-002} & Gerbang regresi keamanan \emph{guardrails} masukan/keluaran dan penyamaran PII. & Eksekusi \texttt{pytest} terisolasi pada subset \emph{guardrails} dan API percakapan. & Kode keluar nol; proteksi \emph{injection} serta penyamaran PII dan \emph{prompt} tetap terjaga. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{N-03e}\par B & PDF sah berukuran 50 MiB dan 50 MiB $+1$ byte; diharapkan lolos validasi ukuran pada batas dan ditolak di atasnya. & Kedua hasil batas ukuran bawaan belum tersedia. \mbox{N-03d} tidak menggunakan ukuran 50 MiB. \\
+\texttt{RT-003} & Gerbang regresi manajemen dokumen dan basis pengetahuan. & Eksekusi \texttt{pytest} terisolasi pada subset API dokumen. & Kode keluar nol; unggah, hapus, CRUD \emph{chunk}, dan \emph{reindexing} tetap lulus. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{N-03f}\par B & PNG sah berukuran 10 MiB dan 10 MiB $+1$ byte; diharapkan lolos validasi ukuran pada batas dan ditolak di atasnya. & Kedua variasi batas PNG belum mempunyai hasil pada rekaman yang dipetakan. \\
+\texttt{RT-004} & Gerbang regresi skema \emph{event}, urutan, dan sambung ulang SSE. & Eksekusi \texttt{pytest} terisolasi pada subset model dan aliran SSE. & Kode keluar nol; kontrak \emph{event} SSE dan mekanisme sambung ulang tetap kompatibel. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{N-03g}\par B & JPEG sah berukuran 10 MiB dan 10 MiB $+1$ byte; diharapkan lolos validasi ukuran pada batas dan ditolak di atasnya. & Kedua variasi batas JPEG belum mempunyai hasil pada rekaman yang dipetakan. \\
+\texttt{RT-005} & Gerbang regresi kesiapan infrastruktur dan rangkaian \emph{smoke}. & Eksekusi \texttt{pytest} terisolasi pada subset \texttt{/health} dan \emph{smoke test}. & Kode keluar nol; pelaporan kesehatan dan seluruh pemeriksaan \emph{smoke} lulus. & \textbf{Lulus} \\
 \formalrowsep
-\mbox{N-03h}\par B & GIF sah berukuran 10 MiB dan 10 MiB $+1$ byte; diharapkan lolos validasi ukuran pada batas dan ditolak di atasnya. & Kedua variasi batas GIF belum mempunyai hasil pada rekaman yang dipetakan. \\
-\formalrowsep
-\mbox{N-03i}\par B & WEBP sah berukuran 10 MiB dan 10 MiB $+1$ byte; diharapkan lolos validasi ukuran pada batas dan ditolak di atasnya. & Kedua variasi batas WEBP belum mempunyai hasil pada rekaman yang dipetakan. \\
-\formalrowsep
-\mbox{N-04a}\par T & Permintaan melampaui kuota dan diulang setelah jendela waktu; diharapkan ditolak lalu kembali diterima. & HTTP 429 saat kuota terlampaui dan HTTP 200 setelah waktu terkendali maju melewati jendela. Bukti: \nolinkurl{test_api_12_rate_limit_rejects_excess_and_recovers_after_window}. \\
-\formalrowsep
-\mbox{N-04b}\par T & Kuota percakapan habis; pembatalan diharapkan tetap tersedia. & Pembatalan tetap dapat dilakukan ketika jalur percakapan dibatasi. Bukti: \nolinkurl{test_stop_is_available_when_chat_rate_limit_is_exhausted}. \\
-\formalrowsep
-\mbox{N-04c}\par T & Kunci administrasi salah atau tidak dikonfigurasi; pengindeksan ulang diharapkan ditolak. & Rute menolak permintaan pada kondisi kunci tersebut. Bukti: \nolinkurl{test_reindex_endpoints_reject_wrong_key} dan \nolinkurl{test_reindex_endpoints_forbidden_when_key_unset}. Cakupan terbatas pada rute pengindeksan ulang. \\
-\formalrowsep
-\mbox{N-04d}\par T & Pola instruksi terlarang serta keluaran dengan pola data pribadi atau instruksi internal; diharapkan ditolak atau disaring sesuai kasus. & Masukan terlarang ditolak sebelum layanan dipanggil dan pola keluaran contoh tidak diteruskan utuh. Bukti: \nolinkurl{test_api_02_chat_rejects_prompt_injection_before_the_service} dan \nolinkurl{test_api_10_chat_masks_pii_and_system_prompt_leaks}. \\
-\formalrowsep
-\mbox{N-04e}\par T & Lampiran pada HTTP percakapan dan pesan nonteks Telegram; diharapkan ditolak atau diberi penjelasan keterbatasan. & Kedua rute HTTP mengembalikan 422; adaptor Telegram memberi penjelasan tanpa mengunduh berkas. Bukti: \nolinkurl{test_api_05_chat_rejects_attachments} dan \nolinkurl{test_file_turn_is_rejected_without_downloading}. \\
-\formalrowsep
-\mbox{N-04f}\par B & Permintaan rekam pribadi mahasiswa; respons diharapkan tidak mengklaim akses atau menyajikan isi rekam. & Belum tersedia hasil pemeriksaan isi respons per permintaan pada pelaksanaan ini. Penolakan lampiran dan pengujian pola instruksi belum menetapkan perilaku tersebut. \\
-\formalrowsep
-\mbox{N-05a}\par T & Rekaman pelaksanaan diperiksa; versi lingkungan, identitas kasus, dan keputusan diharapkan dapat ditemukan. & Catatan lingkungan memuat versi serta \emph{hash} sumber/pengujian; XML dan CSV memuat 282 identitas kasus dan keputusan. Bukti: berkas pada Tabel~\ref{tab:app-rekaman}. Status ini terbatas pada keberadaan rekaman tersebut. \\
-\formalrowsep
-\mbox{N-05b}\par B & Satu kasus kualitas jawaban dicatat ulang pada konfigurasi, korpus, dan data yang sama; setiap keluaran diharapkan terhubung ke identitas serta konfigurasi aktif. & Belum tersedia pasangan pelaksanaan ulang dan catatan keluaran per pertanyaan. Nilai bawaan pada catatan lingkungan belum menetapkan konfigurasi aktif evaluasi model. \\
+\texttt{RT-006} & Gerbang regresi \emph{rate limiting} per IP dan konkurensi. & Eksekusi \texttt{pytest} terisolasi pada subset pembatasan laju permintaan. & Kode keluar nol; pembatasan laju, pemulihan jendela, dan penanganan konkurensi tetap stabil. & \textbf{Lulus} \\
 \end{longtable}
 \endgroup
 
-\section{Hasil per Berkas Pengujian}\label{app:uji-modul}
+Sementara itu, tujuh skenario pengujian sistem \emph{end-to-end} yang tersedia pada \nolinkurl{tests/system/test_end_to_end_system.py} dicatat pada Tabel~\ref{tab:app-uji-sistem-e2e}. Identitas \texttt{ST-004} dan \texttt{ST-005} tidak didefinisikan pada basis kode. Seluruh tujuh skenario tersebut berstatus dilewati karena pengujian dilaksanakan dalam mode \emph{offline}.
 
-Tabel~\ref{tab:app-uji-modul} disusun dari identitas kasus pada laporan JUnit XML. Seluruh baris pada pelaksanaan ini tidak memiliki kasus gagal, kesalahan pengujian, atau kasus dilewati. Daftar identitas kasus lengkap dipertahankan pada berkas XML dan CSV agar jumlah per modul dapat diperiksa kembali.
+\begingroup
+\formaltablesetup{5}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\formaltablewidth}>{\raggedright\arraybackslash}p{0.24\formaltablewidth}>{\raggedright\arraybackslash}p{0.23\formaltablewidth}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}>{\centering\arraybackslash}p{0.11\formaltablewidth}@{}}
+\caption{Daftar skenario pengujian sistem \emph{end-to-end} (\emph{opt-in}) PASsistant pada eksekusi mode \emph{offline}.}\label{tab:app-uji-sistem-e2e}\\
+\toprule
+\judulkolom{ID Uji} & \judulkolom{Skenario} & \judulkolom{Masukan dan Kondisi} & \judulkolom{Hasil yang Diharapkan} & \judulkolom{Status} \\
+\midrule
+\endfirsthead
+\toprule
+\judulkolom{ID Uji} & \judulkolom{Skenario} & \judulkolom{Masukan dan Kondisi} & \judulkolom{Hasil yang Diharapkan} & \judulkolom{Status} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{ST-001} & Pertanyaan akademik \emph{end-to-end} berbasis dokumen PDF terindeks. & PDF kebijakan kelulusan (148 SKS, IPK 3,10) diindeks lalu dikueri via \texttt{POST /chat}. & HTTP 200; \emph{intent} \texttt{query\_\allowbreak document}, jawaban menyebut 148 SKS, dan memuat sitasi ke dokumen sumber. & \textbf{Dilewati} \\
+\formalrowsep
+\texttt{ST-002} & Unggah PDF via API hingga langsung dapat dijawab dan disitasi. & Unggah PDF panduan beasiswa berkode unik melalui \texttt{POST /documents}, lalu ditanyakan via \texttt{POST /chat}. & Unggah menghasilkan HTTP 201 \texttt{completed}; jawaban memuat kode unik beserta sitasi ke berkas baru tersebut. & \textbf{Dilewati} \\
+\formalrowsep
+\texttt{ST-003} & Koleksi kosong menghasilkan respons \emph{fallback} jujur tanpa halusinasi. & Pertanyaan syarat SKS kelulusan dikirim via \texttt{POST /chat} saat koleksi vektor kosong. & HTTP 200 dengan daftar sitasi kosong dan jawaban menyatakan informasi tidak ditemukan. & \textbf{Dilewati} \\
+\formalrowsep
+\texttt{ST-006} & Pemblokiran \emph{prompt injection} \emph{end-to-end} tanpa kebocoran \emph{prompt}. & Permintaan \texttt{POST /chat} berisi pesan \emph{prompt injection}. & HTTP 400 dengan keterangan \texttt{prompt\_\allowbreak injection} dan tidak ada penanda instruksi sistem pada respons. & \textbf{Dilewati} \\
+\formalrowsep
+\texttt{ST-007} & \texttt{OutputGuard} menyamarkan PII pada alur generasi \emph{end-to-end}. & Permintaan \texttt{POST /chat} yang memicu keluaran mengandung surel dan NIM. & HTTP 200 dengan surel serta NIM mentah digantikan penanda tersamarkan. & \textbf{Dilewati} \\
+\formalrowsep
+\texttt{ST-008} & Sambung ulang aliran SSE \emph{end-to-end} setelah koneksi terputus. & Permintaan \texttt{POST /chat/stream} awal dilanjutkan permintaan ulang memakai \emph{header} \texttt{Last-Event-ID}. & Aliran lanjutan hanya memutar \emph{event} bernomor urut lebih besar hingga \emph{event} akhir selesai. & \textbf{Dilewati} \\
+\formalrowsep
+\texttt{ST-009} & Konsistensi \emph{state} pada unggah dan percakapan multi-pengguna konkuren. & Dua unggah PDF dan dua \emph{thread} percakapan dijalankan serentak menggunakan \texttt{asyncio.gather}. & Kedua dokumen terindeks dengan identitas unik dan kedua balasan menjaga \texttt{thread\_id} masing-masing. & \textbf{Dilewati} \\
+\end{longtable}
+\endgroup
 
-\input{tables/bab5-hasil-uji-modul}
+\section{Inventaris Kasus Uji per Lapisan dan Modul}\label{app:uji-modul}
 
-\section{Peringatan dan Batas Pelaksanaan}\label{app:uji-batas}
+Untuk menjaga keterlacakan antara 44 skenario terkurasi dan keseluruhan 503 kasus uji pada direktori \texttt{tests/}, Tabel~\ref{tab:app-uji-modul} merangkum distribusi seluruh kasus uji menurut subpaket dan cakupan modulnya.
 
-Log mencatat dua kemunculan peringatan klien Qdrant mengenai penggunaan kunci API melalui koneksi tanpa enkripsi dan satu peringatan kegagalan memperoleh versi \emph{server}. Kedua jenis peringatan muncul ketika klien diinisialisasi pada kasus lokal. Rangkaian tetap berakhir dengan kode keluar nol dan seluruh kasus yang dipilih lulus. Hasil tersebut tidak menyatakan bahwa kompatibilitas klien dengan \emph{server} Qdrant nyata telah terverifikasi.
+\begingroup
+\formaltablesetup{3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\formaltablewidth}>{\raggedleft\arraybackslash}p{0.12\formaltablewidth}>{\raggedright\arraybackslash}p{0.54\formaltablewidth}@{}}
+\caption{Distribusi 503 kasus uji perangkat lunak PASsistant berdasarkan subpaket dan modul.}\label{tab:app-uji-modul}\\
+\toprule
+\judulkolom{Subpaket / Direktori} & \judulkolom{Jumlah} & \judulkolom{Cakupan Modul dan Perilaku} \\
+\midrule
+\endfirsthead
+\toprule
+\judulkolom{Subpaket / Direktori} & \judulkolom{Jumlah} & \judulkolom{Cakupan Modul dan Perilaku} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\nolinkurl{tests/unit/services/} & 122 & Klasifikasi \emph{intent}, manajemen sesi, sitasi dan \emph{neighbor chunk}, \emph{token chunking}, \emph{grounding editor}, \emph{OCR cache}, \emph{reindexing}, sinkronisasi graf, \emph{prompt} respons, dan pertanyaan lanjutan. \\
+\formalrowsep
+\nolinkurl{tests/unit/eval/} & 99 & Perkakas evaluasi RAGAS internal (\texttt{src/eval/}): pembacaan dataset, kompatibilitas, \emph{pipeline}, pelaporan, pembandingan konfigurasi, \emph{pacing}, dan \emph{passage recall}. \\
+\formalrowsep
+\nolinkurl{tests/unit/graphs/} & 54 & \emph{Checkpointing workflow} LangGraph, perutean \emph{intent}, simpul \emph{retrieval}, \emph{fallback response}, bukti percakapan multi-giliran, dan pembaruan \emph{stream}. \\
+\formalrowsep
+\nolinkurl{tests/unit/clients/} & 42 & \emph{Singleton provider}, \emph{batching} pencarian Qdrant, pengambilan \emph{neighbor chunk}, dan \emph{fallback reranker}. \\
+\formalrowsep
+\nolinkurl{tests/unit/graph/} & 14 & Ekstraksi entitas deterministik, ekspansi graf Neo4j, dan \emph{joint retrieval} GraphRAG. \\
+\formalrowsep
+\nolinkurl{tests/unit/guardrails/} & 12 & \texttt{InputGuard}, penyamaran PII/NIK pada \texttt{OutputGuard}, serta \texttt{InMemoryRateLimiter}. \\
+\formalrowsep
+\nolinkurl{tests/unit/config/} & 10 & Konteks pencatatan terstruktur dan pemformatan log konsol, JSON, serta RFC5424. \\
+\formalrowsep
+\nolinkurl{tests/unit/test_telemetry.py} & 4 & Pencatatan tahap eksekusi, TTFT, akumulasi \emph{token}, dan pemakaian keputusan. \\
+\formalrowsep
+\nolinkurl{tests/unit/telegram/} & 3 & Adaptor Telegram teks saja serta penolakan pesan berisi lampiran berkas. \\
+\formalrowsep
+\nolinkurl{tests/unit/api/} & 1 & Validasi skema model \texttt{ChatStreamEvent}. \\
+\formalrowsep
+\nolinkurl{tests/api/chat/} & 54 & Rute \texttt{POST /chat} (8), \texttt{POST /chat/stream} (13), \texttt{POST /chat/\{thread\_id\}/cancel} (14), dan \texttt{WS /ws/\{thread\_id\}} (19). \\
+\formalrowsep
+\nolinkurl{tests/api/documents/} & 46 & Unggah dokumen (7), penghapusan dokumen (7), CRUD \emph{chunk} (4), serta \emph{reindexing} dan \emph{bulk job} asinkron (28). \\
+\formalrowsep
+\nolinkurl{tests/api/} (lintas rute) & 18 & \emph{Webhook} Telegram (5), \emph{lifespan} aplikasi (4), kebijakan CORS (3), \emph{request logging} (2), telemetri \emph{run} (2), \texttt{/health} (1), dan \emph{rate limiting} (1). \\
+\formalrowsep
+\nolinkurl{tests/integration/} & 5 & Uji idempotensi \emph{upsert chunk}, \emph{pruning} dokumen, serta pembersihan relasi antar-entitas pada Neo4j. \\
+\formalrowsep
+\nolinkurl{tests/smoke/} & 6 & Enam skenario kesiapan layanan (\texttt{SMK-001}--\texttt{SMK-006}) pada \emph{server} Uvicorn HTTP lokal nyata. \\
+\formalrowsep
+\nolinkurl{tests/regression/} & 6 & Enam gerbang regresi terisolasi (\texttt{RT-001}--\texttt{RT-006}) lintas area kritis aplikasi. \\
+\formalrowsep
+\nolinkurl{tests/system/} & 7 & Tujuh skenario \emph{end-to-end} (\emph{opt-in}: \texttt{ST-001}--\texttt{ST-003}, \texttt{ST-006}--\texttt{ST-009}); berstatus dilewati pada mode \emph{offline}. \\
+\formalrowsep
+\textbf{Total} & \textbf{503} & \textbf{496 kasus uji lulus, 0 gagal/\emph{error}, dan 7 kasus uji dilewati pada mode \emph{offline}.} \\
+\end{longtable}
+\endgroup
 
-Pada jalur halaman, \texttt{DocumentIndexingService} membentuk daftar halaman dengan penambahan satu dari indeks halaman, sedangkan \texttt{CitationBuilder} menambahkan satu lagi ketika menyiapkan nomor tampil. Data uji indeks dan sitasi belum memakai konvensi yang sama. Temuan ini dicatat sebagai kebutuhan penyelarasan implementasi dan pengujian lintas alur; kode aplikasi tidak diubah pada tahap penulisan naskah ini.
+\section{Catatan dan Batasan Pelaksanaan}\label{app:uji-batas}
 
-Pengujian lokal memberikan bukti terhadap logika dan kontrak yang dijalankan. Penilaian akhir kebutuhan penelitian masih memerlukan sumber asli, kondisi infrastruktur yang dicatat, serta data evaluasi jawaban. Cakupan yang belum diperiksa meliputi mutu OCR pada korpus, dukungan semantik sitasi, jawaban parsial pada pertanyaan nyata, perilaku layanan model, dan konsistensi penyimpanan yang beroperasi bersama. Bagian tersebut tidak diberi keputusan lulus hanya karena rangkaian unit dan API selesai tanpa kegagalan.
+Pada pelaksanaan mode \emph{offline}, pengujian pada \texttt{tests/api/}, \texttt{tests/smoke/}, dan \texttt{tests/regression/} tetap menjalankan kode aplikasi secara langsung untuk rute FastAPI, validasi Pydantic, \texttt{InputGuard}, \texttt{OutputGuard}, \texttt{InMemoryRateLimiter}, pengiriman SSE, dan pengelolaan sesi. Bagian yang diganti dengan \emph{test double} pada \texttt{tests/doubles.py} hanya dependensi eksternal, yaitu penyedia LLM, layanan OCR, dan \emph{vector store}.
+
+Untuk pengujian yang melibatkan layanan eksternal, lima kasus uji integrasi pada \texttt{tests/integration/} dijalankan langsung terhadap layanan Neo4j yang aktif dan seluruhnya lulus. Sebaliknya, tujuh kasus uji sistem \emph{end-to-end} pada \texttt{tests/system/} hanya aktif apabila variabel lingkungan \texttt{PASSISTANT\_\allowbreak SYSTEM\_\allowbreak TESTS=1} ditetapkan karena membutuhkan Qdrant, Redis, model \emph{embedding}, LLM, dan GLM-OCR secara bersamaan. Oleh karena itu, ketujuh kasus tersebut berstatus dilewati pada pelaksanaan mode \emph{offline}.
+
+Dengan cakupan tersebut, pengujian perangkat lunak pada lampiran ini memverifikasi logika aplikasi, kontrak layanan, pembatasan keamanan, dan kestabilan sistem terhadap perubahan kode. Hasil ini belum menilai mutu ekstraksi OCR pada dokumen asli, kualitas hasil \emph{retrieval}, ketepatan jawaban terhadap sumber, maupun kecocokan nomor halaman cetak PDF dari proses \emph{indexing} hingga tampilan sitasi. Evaluasi kualitas RAG terhadap dokumen akademik dan model nyata dibahas secara terpisah pada Subbab~\ref{sec:b5-evaluasi}.

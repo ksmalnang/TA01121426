@@ -313,9 +313,17 @@ Rute \emph{reindexing} memvalidasi \emph{admin key} dan menolak permintaan jika 
 
 \subsection{Ruang Lingkup dan Pelaksanaan Pengujian}
 
-Pengujian lokal dilakukan pada 29 November 2026 menggunakan pytest dalam lingkungan yang dirangkum pada Tabel~\ref{tab:b5-perangkat} dan~\ref{tab:b5-paket}. \emph{Test suite} mencakup direktori tests/unit dan tests/api, dengan mengecualikan tests/\allowbreak unit/\allowbreak eval. Pelaksanaan ini belum mencakup \emph{integration test} dengan layanan nyata, \emph{smoke test}, \emph{end-to-end test}, atau evaluasi RAGAS. Perintah pengujian, cakupan berkas, dan rekaman hasil tersedia pada Lampiran~\ref{app:uji-prosedur}.
+Pengujian perangkat lunak otomatis dilaksanakan pada 18 Desember 2026 terhadap \emph{commit} \texttt{3c33cd0} menggunakan \texttt{pytest} pada lingkungan Python 3.12.13 sebagaimana dirangkum pada Tabel~\ref{tab:b5-perangkat} dan~\ref{tab:b5-paket}. Seluruh rangkaian pengujian pada direktori \texttt{tests/} mencakup 503 kasus uji yang terbagi ke dalam enam lapisan pengujian:
+\begin{enumerate}
+  \item \emph{Unit test} (\emph{white-box}) pada \texttt{tests/unit/} untuk memverifikasi logika fungsi, layanan aplikasi, \emph{guardrails}, simpul \emph{workflow}, serta komponen klien secara terisolasi.
+  \item \emph{API/HTTP integration test} (\emph{black-box}) pada \texttt{tests/api/} yang mengirim permintaan melalui antarmuka ASGI untuk menguji kontrak rute HTTP, validasi skema, aliran \emph{Server-Sent Events} (SSE), \emph{WebSocket}, pembatalan proses, otorisasi, serta siklus hidup aplikasi.
+  \item \emph{Graph integration test} pada \texttt{tests/integration/} untuk menguji sinkronisasi, pembaruan idempoten, dan pembersihan relasi graf pada layanan Neo4j aktif.
+  \item \emph{Smoke test} pada \texttt{tests/smoke/} yang memverifikasi kesiapan layanan melalui \emph{server} Uvicorn HTTP lokal secara nyata pada alamat \emph{loopback}.
+  \item \emph{Regression release gates} pada \texttt{tests/regression/} yang menjalankan ulang subset pengujian kritis pada proses \emph{pytest} terisolasi untuk mencegah kemunduran perilaku lintas perubahan kode.
+  \item \emph{System end-to-end test} pada \texttt{tests/system/} yang bersifat \emph{opt-in} (\texttt{PASSISTANT\_\allowbreak SYSTEM\_\allowbreak TESTS=1}) karena membutuhkan layanan Qdrant, Redis, model \emph{embedding}, LLM, serta Zhipu GLM-OCR secara langsung.
+\end{enumerate}
 
-\emph{Unit test} memeriksa fungsi dan layanan dengan masukan terkendali. \emph{API test} mengirim permintaan melalui ASGI untuk memeriksa status HTTP, struktur respons, \emph{event}, dan \emph{state} proses. Contoh pada Gambar~\ref{fig:b5-batas-uji} menggunakan rute /chat dan pengelola sesi aplikasi dengan \emph{agent factory} yang menghasilkan \emph{test double}. Pada kasus lain, dependensi LLM, OCR, \emph{indexing}, atau penyimpanan diganti sesuai kebutuhan pengujian. Dengan susunan ini, hasil pengujian menilai logika aplikasi yang dijalankan; integrasi dengan penyedia nyata masih perlu diuji secara terpisah.
+Pada mode eksekusi \emph{offline} (\texttt{PASSISTANT\_\allowbreak SYSTEM\_\allowbreak TESTS=0}), rute FastAPI, validasi Pydantic, \texttt{InputGuard}, \texttt{OutputGuard}, \texttt{InMemoryRateLimiter}, mekanisme \emph{framing} SSE, dan pengelola sesi menjalankan kode produksi secara langsung. Hanya dependensi eksternal seperti penyedia LLM, layanan OCR, dan penyimpanan vektor yang digantikan dengan \emph{test double} deterministik pada \texttt{tests/doubles.py}. Batas antara komponen aplikasi yang diuji dan \emph{test double} pada permintaan \texttt{POST /chat} melalui ASGI diperlihatkan pada Gambar~\ref{fig:b5-batas-uji}.
 
 \begin{figure}[htbp]
 \centering
@@ -324,46 +332,58 @@ Pengujian lokal dilakukan pada 29 November 2026 menggunakan pytest dalam lingkun
 \caption{Komponen aplikasi dan \emph{test double} pada \emph{API test} untuk \texttt{POST /chat} melalui ASGI. Contoh mengacu pada \emph{fixture} pengujian respons terstruktur.}\label{fig:b5-batas-uji}
 \end{figure}
 
+Tidak seluruh 503 kasus uji ditampilkan satu per satu ke dalam tabel skenario utama. Sebanyak 99 dari 361 \emph{unit test} berada pada \texttt{tests/unit/eval/} untuk memeriksa perkakas internal evaluasi RAGAS (\texttt{src/eval/}) dan bukan layanan akademik bagi pengguna akhir, sementara ratusan kasus uji lain menguji kasus tepi teknis secara granular. Oleh karena itu, keseluruhan 503 kasus uji disajikan secara agregat menurut lapisannya, sedangkan verifikasi perilaku fungsional dan kesiapan operasional dikurasi menjadi 44 skenario utama yang dipetakan langsung ke \texttt{nodeid} \texttt{pytest} aktual. Rincian skenario tersebut meliputi 25 skenario fungsional API (\emph{black-box}), 6 skenario \emph{smoke test}, 6 skenario \emph{regression release gate}, dan 7 skenario \emph{system end-to-end}. Evaluasi kualitas RAG terhadap dokumen akademik dan model nyata dilaporkan terpisah pada Subbab~\ref{sec:b5-evaluasi}, sedangkan rincian prosedur pelaksanaan pengujian tersedia pada Lampiran~\ref{app:uji-prosedur}.
+
 \subsection{Ringkasan Hasil Pengujian}
 
-Seluruh 282 \emph{test case} yang dipilih berhasil dijalankan dan dinyatakan lulus, terdiri atas 200 \emph{unit test} dan 82 \emph{API test}. Tidak ada kasus gagal, \emph{error}, atau kasus yang dilewati. Ringkasan hasil disajikan pada Tabel~\ref{tab:b5-hasil-uji}, sedangkan rincian per modul tersedia pada Lampiran~\ref{app:uji-modul}.
+Eksekusi menyeluruh terhadap seluruh lapisan pengujian pada mode \emph{offline} menghasilkan 496 kasus uji lulus, 0 gagal atau \emph{error}, dan 7 kasus uji dilewati dari total 503 kasus uji terkoleksi. Seluruh lapisan \emph{unit test}, \emph{API integration}, integrasi graf Neo4j, \emph{smoke test}, dan \emph{regression release gates} lulus sepenuhnya. Tujuh kasus uji yang berstatus dilewati seluruhnya berasal dari lapisan \emph{system end-to-end} yang memang tidak diaktifkan pada mode \emph{offline}. Rekapitulasi hasil pada keenam lapisan pengujian disajikan pada Tabel~\ref{tab:b5-hasil-uji}.
 
 \begingroup
-\formaltablesetup{5}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\formaltablewidth}>{\raggedright\arraybackslash}p{0.14\formaltablewidth}>{\raggedright\arraybackslash}p{0.14\formaltablewidth}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}>{\raggedright\arraybackslash}p{0.19\formaltablewidth}@{}}
-\caption{Hasil \emph{unit test} dan \emph{API test} pada \emph{test suite} yang dijalankan.}\label{tab:b5-hasil-uji}\\
+\formaltablesetup{6}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.35\formaltablewidth}>{\raggedleft\arraybackslash}p{0.14\formaltablewidth}>{\raggedleft\arraybackslash}p{0.14\formaltablewidth}>{\raggedleft\arraybackslash}p{0.12\formaltablewidth}>{\raggedleft\arraybackslash}p{0.11\formaltablewidth}>{\raggedleft\arraybackslash}p{0.14\formaltablewidth}@{}}
+\caption{Rekapitulasi hasil pengujian perangkat lunak PASsistant pada enam lapisan pengujian.}\label{tab:b5-hasil-uji}\\
 \toprule
-\judulkolom{Kelompok} & \judulkolom{Lulus} & \judulkolom{Gagal} & \judulkolom{Kesalahan} & \judulkolom{Dilewati} \\
+\judulkolom{Lapisan Pengujian} & \judulkolom{Terkoleksi} & \judulkolom{Dieksekusi} & \judulkolom{Lulus} & \judulkolom{Gagal} & \judulkolom{Dilewati} \\
 \midrule
 \endfirsthead
 \toprule
-\judulkolom{Kelompok} & \judulkolom{Lulus} & \judulkolom{Gagal} & \judulkolom{Kesalahan} & \judulkolom{Dilewati} \\
+\judulkolom{Lapisan Pengujian} & \judulkolom{Terkoleksi} & \judulkolom{Dieksekusi} & \judulkolom{Lulus} & \judulkolom{Gagal} & \judulkolom{Dilewati} \\
 \midrule
 \endhead
 \endfoot
 \bottomrule
 \endlastfoot
-\emph{Unit test} & 200 & 0 & 0 & 0 \\
+\emph{Unit test} (\emph{white-box}) & 361 & 361 & 361 & 0 & 0 \\
 \formalrowsep
-\emph{API test} & 82 & 0 & 0 & 0 \\
+\emph{API / HTTP integration} (\emph{black-box}) & 118 & 118 & 118 & 0 & 0 \\
 \formalrowsep
-\textbf{Jumlah} & \textbf{282} & \textbf{0} & \textbf{0} & \textbf{0} \\
+Integrasi graf (Neo4j) & 5 & 5 & 5 & 0 & 0 \\
+\formalrowsep
+\emph{Smoke test} (HTTP lokal nyata) & 6 & 6 & 6 & 0 & 0 \\
+\formalrowsep
+\emph{Regression release gates} & 6 & 6 & 6 & 0 & 0 \\
+\formalrowsep
+\emph{System end-to-end} (\emph{opt-in}) & 7 & 7 & 0 & 0 & 7 \\
+\formalrowsep
+\textbf{Total} & \textbf{503} & \textbf{503} & \textbf{496} & \textbf{0} & \textbf{7} \\
 \end{longtable}
 \endgroup
 
-Jumlah tersebut mencakup variasi parameter yang dihitung pytest sebagai \emph{test case} tersendiri. Dengan demikian, angka 282 merujuk pada jumlah kasus pengujian perangkat lunak yang dijalankan. Jumlah pertanyaan untuk evaluasi kualitas RAG perlu dilaporkan secara terpisah. \emph{Test suite} berlangsung selama 35,58 detik dan menghasilkan tiga peringatan terkait inisialisasi \emph{client} Qdrant. Rincian peringatan dan implikasinya dijelaskan pada Lampiran~\ref{app:uji-batas}.
+Angka 503 pada Tabel~\ref{tab:b5-hasil-uji} mencakup variasi parameter yang dihitung \texttt{pytest} sebagai kasus uji tersendiri dan merujuk pada pengujian perangkat lunak, bukan jumlah pertanyaan evaluasi kualitas RAG. Rincian distribusi kasus uji per modul disajikan pada Lampiran~\ref{app:uji-modul}.
+
+Untuk memperlihatkan perilaku fungsional yang diamati dari sisi antarmuka layanan, sebanyak 25 skenario fungsional API (\emph{black-box}) pada kelompok percakapan (\texttt{BB-CHAT-01}--\texttt{BB-CHAT-06}), \emph{streaming} dan \emph{WebSocket} (\texttt{BB-STREAM-01}--\texttt{BB-STREAM-06}), pengelolaan dokumen (\texttt{BB-DOC-01}--\texttt{BB-DOC-07}), keamanan lintas kanal (\texttt{BB-SEC-01}--\texttt{BB-SEC-03}), serta kesiapan operasional (\texttt{BB-OPS-01}--\texttt{BB-OPS-03}) seluruhnya dinyatakan lulus. Matriks lengkap masukan, hasil yang diharapkan, dan status setiap skenario fungsional API tersebut disajikan pada Tabel~\ref{tab:app-uji-fungsional-api} di Lampiran~\ref{app:uji-fungsional}.
+
+Selain pengujian melalui antarmuka ASGI, kesiapan layanan pada \emph{server} HTTP lokal nyata diverifikasi melalui enam skenario \emph{smoke test} (\texttt{SMK-001} hingga \texttt{SMK-006}), sedangkan stabilitas lintas perubahan kode dijaga oleh enam \emph{regression release gates} (\texttt{RT-001} hingga \texttt{RT-006}), yang seluruhnya berstatus lulus. Untuk keterbukaan pelaporan, tujuh skenario pengujian sistem \emph{end-to-end} yang tersedia pada basis kode (\texttt{ST-001} hingga \texttt{ST-003} serta \texttt{ST-006} hingga \texttt{ST-009}; identitas \texttt{ST-004} dan \texttt{ST-005} tidak didefinisikan dalam berkas uji) tetap dicatat berstatus dilewati karena mode eksekusi \emph{offline} tidak mengaktifkan layanan Qdrant, Redis, LLM, dan GLM-OCR eksternal. Rincian ketiga kelompok skenario tersebut tercantum pada Tabel~\ref{tab:app-uji-smoke-regresi} dan Tabel~\ref{tab:app-uji-sistem-e2e} di Lampiran~\ref{app:uji-nonfungsional}.
 
 \subsection{Kesesuaian Hasil Pengujian dengan Kebutuhan Sistem}
 
-Pengujian pengelolaan dokumen mencakup unggah berkas, validasi format dan ukuran, pelaporan kegagalan, \emph{reindexing}, penguncian, dan penghapusan sumber. Pada layanan percakapan, pengujian meliputi kontrak masukan teks, identitas sesi, konteks percakapan, sitasi, \emph{streaming}, dan pembatalan. Aspek nonfungsional yang diperiksa mencakup pemetaan halaman, penanganan kegagalan dependensi, kuota, penyamaran data pribadi, serta rekaman pelaksanaan pengujian.
+Kelulusan 496 kasus uji aktif---termasuk seluruh 25 skenario fungsional API, 6 \emph{smoke test}, 6 \emph{regression release gates}, serta 5 uji integrasi graf Neo4j---menunjukkan bahwa implementasi PASsistant telah memenuhi kontrak fungsional dan kendali nonfungsional pada cakupan yang diuji. Pada aspek pengelolaan dokumen dan basis pengetahuan, skenario \texttt{BB-DOC-01} hingga \texttt{BB-DOC-07}, \texttt{SMK-005}, \texttt{RT-003}, serta uji integrasi \texttt{test\_graph\_store.py} memverifikasi alur unggah PDF, penanganan kegagalan OCR secara terkontrol, validasi keamanan berkas (format, ukuran, MIME palsu, sanitasi \emph{path traversal}, dan batas \emph{batch}), otorisasi \texttt{X-Admin-Key}, operasi CRUD \emph{chunk}, \emph{reindexing} berbasis \emph{cache} OCR maupun \emph{bulk job} asinkron, hingga penghapusan dokumen yang tetap tangguh meskipun layanan Neo4j tidak aktif.
 
-Tabel~\ref{tab:app-fungsional} dan~\ref{tab:app-nonfungsional} pada Lampiran~\ref{app:uji-fungsional} dan~\ref{app:uji-nonfungsional} menghubungkan hasil pengujian dengan kasus penerimaan U-01 sampai U-06 serta N-01 sampai N-05 pada Bab IV. Setiap pemeriksaan mencantumkan kondisi uji, hasil yang diharapkan, hasil aktual, bukti, dan statusnya: terverifikasi pada cakupan yang dinyatakan (T), belum diuji (B), atau belum terpenuhi (P). Pemeriksaan dalam satu kasus dipisahkan agar status setiap aspek kebutuhan dapat ditelusuri.
+Pada layanan percakapan dan kanal waktu nyata, skenario \texttt{BB-CHAT-01} hingga \texttt{BB-CHAT-06}, \texttt{BB-STREAM-01} hingga \texttt{BB-STREAM-06}, \texttt{SMK-003}, \texttt{RT-001}, serta \texttt{RT-004} membuktikan kesesuaian kontrak masukan berbasis teks, pemeliharaan sesi melalui \texttt{thread\_id}, pelampiran metadata sitasi beserta penanda asal \emph{chunk}, pengiriman aliran SSE terurut tanpa kebocoran \emph{payload} internal, sambung ulang melalui \texttt{Last-Event-ID}, pembatalan proses kooperatif hingga \emph{workflow} LangGraph, serta dukungan \emph{WebSocket} dengan validasi \emph{header} \texttt{Origin}.
 
-Sebagai contoh, pengujian batas pesan 4.000 dan 4.001 karakter telah terverifikasi pada N-03b. Pengujian batas ukuran \emph{default} untuk PDF dan setiap format gambar pada N-03e sampai N-03i belum dilakukan. Sementara itu, ketepatan halaman dari \emph{indexing} hingga sitasi masih berstatus belum terpenuhi pada N-01b. Penilaian apakah jawaban dan sitasinya didukung sumber juga masih memerlukan korpus serta keluaran model nyata. Status dalam matriks ini disusun dari rekaman pengujian dan peninjauan kode; rekap pada Tabel~\ref{tab:b5-hasil-uji} tetap mengikuti hasil \emph{test suite} yang telah dijalankan.
+Dari sisi kebutuhan nonfungsional keamanan dan kesiapan operasional, skenario \texttt{BB-CHAT-02}, \texttt{BB-CHAT-05}, \texttt{BB-STREAM-02}, \texttt{BB-SEC-01} hingga \texttt{BB-SEC-03}, \texttt{BB-OPS-01} hingga \texttt{BB-OPS-03}, \texttt{SMK-001}, \texttt{SMK-002}, \texttt{SMK-004}, \texttt{SMK-006}, \texttt{RT-002}, \texttt{RT-005}, dan \texttt{RT-006} mengonfirmasi bekerjanya penolakan \emph{prompt injection}, penyamaran PII lintas potongan \emph{token} dan pencegahan kebocoran \emph{system prompt}, pembatasan laju permintaan per IP (HTTP 429 beserta \texttt{Retry-After} dan pemulihan jendela waktu), kebijakan CORS produksi, verifikasi \emph{secret token} pada \emph{webhook} Telegram, pelaporan status kesehatan layanan (\texttt{healthy}/\texttt{degraded}), korelasi \texttt{request\_id} pada pencatatan terstruktur dan telemetri, serta penghentian layanan secara tertib (\emph{graceful shutdown}). Rincian seluruh skenario uji tersebut disajikan pada Lampiran~\ref{app:uji-fungsional} dan~\ref{app:uji-nonfungsional}.
 
-Masalah pada N-01b berasal dari perbedaan konvensi nomor halaman. Layanan \emph{indexing} menyimpan nomor berbasis satu, tetapi pembentuk sitasi kembali menambahkan satu pada nomor yang diterima. Pengujian kedua komponen juga menggunakan konvensi masukan yang berbeda. Oleh karena itu, kelulusan \emph{unit test} belum membuktikan ketepatan halaman ketika keduanya dihubungkan. Konvensi nomor halaman perlu diselaraskan dan alur \emph{indexing} hingga sitasi perlu diuji kembali sebelum kebutuhan ini dapat dinyatakan terpenuhi.
-
-Secara keseluruhan, hasil \emph{unit test} dan \emph{API test} mendukung kesesuaian logika aplikasi serta kontrak layanan dengan kasus yang diuji. Kualitas jawaban, ketepatan OCR pada dokumen asli, integrasi infrastruktur nyata, dan pemenuhan seluruh kriteria penerimaan masih memerlukan pengujian lanjutan sesuai kondisi penggunaannya.
+Meskipun seluruh pengujian aktif pada mode \emph{offline} lulus, terdapat batasan cakupan yang perlu dicatat secara objektif. Pertama, tujuh skenario pengujian sistem \emph{end-to-end} pada Tabel~\ref{tab:app-uji-sistem-e2e} (Lampiran~\ref{app:uji-nonfungsional}) belum dieksekusi dalam rangkaian \emph{offline} ini karena memerlukan layanan Qdrant, Redis, model \emph{embedding}, LLM, dan GLM-OCR nyata secara bersamaan. Kedua, penggunaan \emph{test double} pada batas penyedia AI dan penyimpanan vektor berarti pengujian perangkat lunak ini memverifikasi logika aplikasi, kontrak antarmuka, kendali keamanan, serta ketahanan regresi, tetapi belum mengukur ketepatan ekstraksi OCR pada dokumen asli, kecukupan bukti hasil \emph{retrieval}, maupun kualitas faktual jawaban model. Selain itu, keselarasan nomor halaman dari proses \emph{indexing} hingga tampilan sitasi pada dokumen PDF nyata (sebagaimana dicatat pada Lampiran~\ref{app:uji-batas}) tetap memerlukan verifikasi langsung terhadap dokumen sumber. Oleh sebab itu, pemenuhan aspek kualitas jawaban dan keterlacakan bukti pada korpus akademik nyata dinilai secara terpisah pada Subbab~\ref{sec:b5-evaluasi}.
 
 \input{b5-evaluasi}
 \input{b5-pembahasan}
