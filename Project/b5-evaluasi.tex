@@ -1,48 +1,56 @@
 \section{Evaluasi Kualitas RAG}\label{sec:b5-evaluasi}
 
-Evaluasi kualitas RAG menilai kecukupan konteks hasil pencarian, dukungan konteks terhadap klaim jawaban, dan kesesuaian jawaban terhadap rujukan berdasarkan metrik pada Subbab~\ref{sec:b2-evaluasi} serta rancangan pengujian pada Subbab~\ref{sec:b4-uji}. Hasil ini melengkapi 282 kasus pengujian perangkat lunak pada Subbab~\ref{sec:b5-pengujian} dengan penyebut evaluasi yang terpisah. Seluruh pengukuran dilakukan pada mode \emph{live} melalui modul evaluasi proyek pada 14--15 Desember 2026 terhadap koleksi Qdrant aktif untuk membandingkan tiga strategi \emph{retrieval}: \emph{similarity}, \emph{reciprocal rank fusion} (RRF), dan \emph{reranker}.
+Evaluasi kualitas RAG menilai kecukupan bukti hasil \emph{retrieval}, dukungan konteks terhadap klaim jawaban, kesesuaian jawaban terhadap rujukan, serta konsistensi percakapan lintas giliran berdasarkan metrik pada Subbab~\ref{sec:b2-evaluasi} dan rancangan pengujian pada Subbab~\ref{sec:b4-uji}. Pengujian ini melengkapi 503 kasus pengujian perangkat lunak pada Subbab~\ref{sec:b5-pengujian} dengan penyebut evaluasi yang terpisah. Seluruh pengukuran dilakukan pada mode \emph{live} terhadap koleksi Qdrant aktif untuk membandingkan tiga strategi \emph{retrieval}---\emph{similarity}, \emph{reciprocal rank fusion} (RRF), dan \emph{reranker}---dalam dua rangkaian: evaluasi \emph{single-turn} pada 14--23 Desember 2026 (putaran final empat metrik pada 22--23 Desember 2026) serta evaluasi \emph{multi-turn} melalui \emph{workflow} LangGraph penuh pada 23--24 Desember 2026 (UTC/WIB).
 
-\subsection{Korpus dan Data Evaluasi}\label{sec:b5-korpus-evaluasi}
+\subsection{Korpus dan Dataset Evaluasi}\label{sec:b5-korpus-evaluasi}
 
-Korpus evaluasi terdiri atas empat dokumen akademik publik berbahasa Indonesia yang berjumlah 366 halaman, meliputi Buku Panduan Akademik Fakultas Teknik Unpas (130 halaman), Buku Pedoman Kemahasiswaan (122 halaman), Kurikulum Teknik Informatika 2021 versi publik tanpa RPS (107 halaman), dan Daftar Mata Kuliah (7 halaman). Seluruh dokumen diproses menggunakan \texttt{glm-ocr} dengan 365 halaman berstatus berhasil dan 1 halaman berstatus kosong (halaman penomoran tanpa isi ketentuan), lalu diindeks menjadi 267 \emph{chunk} pada koleksi Qdrant \texttt{passistant\_eval\_v1}. Berbeda dari inventaris awal yang mencantumkan juknis ujian satu halaman, rekaman hasil pencarian memastikan keempat berkas tersebut merupakan korpus aktual yang dikueri selama evaluasi.
+Korpus evaluasi (manifest \texttt{corpus.json}, versi \texttt{ocr-cache-v2}) terdiri atas empat dokumen akademik publik berbahasa Indonesia dengan total 366 halaman: Buku Panduan Akademik FT Unpas edisi 2023/2024 (130 halaman), Pola Pembinaan dan Pengembangan Kegiatan Kemahasiswaan Unpas (122 halaman), Kurikulum Teknik Informatika Unpas 2021 versi publik tanpa RPS (107 halaman), serta Daftar Mata Kuliah Program Studi Informatika (7 halaman). Ekstraksi teks menggunakan \texttt{glm-ocr} menghasilkan 365 halaman berstatus berhasil dan 1 halaman kosong pada halaman 10 Buku Panduan Akademik (halaman fisik yang hanya memuat penomoran cetak \texttt{iii}). Keempat dokumen tersebut diindeks menjadi 267 \emph{chunk} pada koleksi Qdrant \texttt{passistant\_eval\_v1}.
 
-Pengujian menggunakan tiga kumpulan data yang saling lepas tanpa tumpang tindih pertanyaan, dengan total 50 pertanyaan unik. Setiap entri memuat pertanyaan bahasa alami, jawaban rujukan, konteks rujukan, kategori kompleksitas (\emph{simple}, \emph{multi\_doc}, \emph{conditional}), serta status keterjawaban (\emph{answerable}). Komposisi ketiga dataset dirangkum pada Tabel~\ref{tab:b5-kategori-evaluasi}.
+Pengujian aktif pada direktori laporan \texttt{src/eval/reports/} mencakup dua kelompok dataset: tiga dataset \emph{single-turn} saling lepas (45 pertanyaan unik, seluruhnya \emph{answerable}, 132 rentang bukti) dan tiga dataset \emph{multi-turn} saling lepas (26 percakapan / 73 giliran, 128 rentang bukti). Seluruh kutipan rujukan pada kedua kelompok terverifikasi secara deterministik terhadap \emph{OCR cache}. Komposisi keenam dataset dirangkum pada Tabel~\ref{tab:b5-kategori-evaluasi}.
 
 \begingroup
 \formaltablesetup{5}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\formaltablewidth}>{\raggedright\arraybackslash}p{0.10\formaltablewidth}>{\raggedright\arraybackslash}p{0.26\formaltablewidth}>{\raggedright\arraybackslash}p{0.18\formaltablewidth}>{\raggedright\arraybackslash}p{0.26\formaltablewidth}@{}}
-\caption{Komposisi tiga dataset evaluasi RAG pada pengujian 14--15 Desember 2026.}\label{tab:b5-kategori-evaluasi}\\
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\formaltablewidth}>{\raggedright\arraybackslash}p{0.12\formaltablewidth}>{\raggedright\arraybackslash}p{0.23\formaltablewidth}>{\raggedright\arraybackslash}p{0.19\formaltablewidth}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}@{}}
+\caption{Komposisi dataset evaluasi \emph{single-turn} dan \emph{multi-turn} aktif pada proyek PASsistant.}\label{tab:b5-kategori-evaluasi}\\
 \toprule
-\judulkolom{Dataset} & \judulkolom{Jumlah} & \judulkolom{Kategori (\emph{Simple} / \emph{Multi-doc} / \emph{Cond.})} & \judulkolom{Keterjawaban} & \judulkolom{Peran Evaluasi} \\
+\judulkolom{Dataset} & \judulkolom{Ukuran} & \judulkolom{Komposisi Kategori / Giliran} & \judulkolom{Bukti Rujukan} & \judulkolom{Fokus Evaluasi} \\
 \midrule
 \endfirsthead
 \toprule
-\judulkolom{Dataset} & \judulkolom{Jumlah} & \judulkolom{Kategori (\emph{Simple} / \emph{Multi-doc} / \emph{Cond.})} & \judulkolom{Keterjawaban} & \judulkolom{Peran Evaluasi} \\
+\judulkolom{Dataset} & \judulkolom{Ukuran} & \judulkolom{Komposisi Kategori / Giliran} & \judulkolom{Bukti Rujukan} & \judulkolom{Fokus Evaluasi} \\
 \midrule
 \endhead
 \endfoot
 \bottomrule
 \endlastfoot
-\texttt{eval30} & 30 & 17 / 7 / 6 & 26 \emph{answerable}, 4 \emph{unanswerable} & Evaluasi iteratif sebelum dan sesudah perbaikan \emph{prompt} (\texttt{v2} dan \texttt{v3}). \\
+\texttt{eval15}\par(\nolinkurl{20261214_234630}) & 15 soal & 8 \emph{simple}, 3 \emph{multi\_doc}, 4 \emph{conditional} & 32 rentang; 2 PDF (0 lintas berkas) & \emph{Single-turn} umum lintas kategori dan pelacakan revisi (14--23 Des). \\
 \formalrowsep
-\texttt{eval5} & 5 & 2 / 1 / 2 & 5 \emph{answerable} & Uji coba (\emph{pilot}) konfigurasi penilai lintas keluarga model. \\
+\texttt{eval10}\par(\nolinkurl{20261217_153000}) & 10 soal & 9 \emph{multi\_doc}, 1 \emph{conditional} & 37 rentang; 4 PDF (5 lintas berkas) & \emph{Single-turn} sintesis lintas bagian/dokumen (\texttt{eval10-graphrag}). \\
 \formalrowsep
-\texttt{eval15} & 15 & 8 / 3 / 4 & 15 \emph{answerable} & Set evaluasi akhir independen tanpa irisan dengan set sebelumnya. \\
+\texttt{eval20}\par(\nolinkurl{20261217_163514}) & 20 soal & 18 \emph{multi\_doc}, 2 \emph{conditional} & 63 rentang; 4 PDF (8 lintas berkas) & \emph{Single-turn} sintesis lintas bagian/dokumen skala besar (\texttt{eval20-graphrag}). \\
 \formalrowsep
-\textbf{Total unik} & \textbf{50} & \textbf{27 / 11 / 12} & \textbf{46 \emph{answerable}, 4 \emph{unanswerable}} & \textbf{Seluruh pertanyaan saling lepas (0 irisan).} \\
+\textbf{Subtotal \emph{single-turn}} & \textbf{45 soal} & \textbf{8 / 30 / 7 (seluruhnya \emph{answerable})} & \textbf{132 rentang (13 lintas berkas)} & \textbf{0 irisan antar-dataset.} \\
+\formalrowsep
+\texttt{mt\_sample}\par(\nolinkurl{multiturn_sample_v1}) & 6 sesi\par(14 giliran) & 2 \emph{follow\_up}, 1 \emph{multi\_doc}, 1 \emph{topic\_switch}, 1 \emph{ambiguous}, 1 \emph{unanswerable} & 14 rentang; 12 \emph{ans.}, 1 \emph{unans.}, 1 \emph{greeting} & Uji awal \emph{pipeline multi-turn} penuh (23 Des pagi). \\
+\formalrowsep
+\texttt{mt10\_a}\par(\texttt{multiturn\_\allowbreak 20261223\_\allowbreak 202319}) & 10 sesi\par(29 giliran) & 4 \emph{follow\_up}, 2 \emph{multi\_doc}, 2 \emph{topic\_switch}, 1 \emph{ambiguous}, 1 \emph{unanswerable} & 44 rentang; 27 \emph{ans.}, 1 \emph{unans.}, 1 \emph{greeting} & Percakapan akademik 2--3 giliran lintas topik (23--24 Des). \\
+\formalrowsep
+\texttt{mt10\_b}\par(\texttt{multiturn\_\allowbreak 20261224\_\allowbreak 051335}) & 10 sesi\par(30 giliran) & 4 \emph{follow\_up}, 3 \emph{multi\_doc}, 1 \emph{topic\_switch}, 1 \emph{ambiguous}, 1 \emph{unanswerable} & 70 rentang; 28 \emph{ans.}, 1 \emph{unans.}, 1 \emph{greeting} & Percakapan 3 giliran padat bukti dan sintesis (23--24 Des). \\
+\formalrowsep
+\textbf{Subtotal \emph{multi-turn}} & \textbf{26 sesi}\par\textbf{(73 giliran)} & \textbf{26 \emph{initial}, 37 \emph{follow\_up}, 4 \emph{topic\_switch}, 3 \emph{greeting}, 3 \emph{unans.}} & \textbf{128 rentang (67 \emph{ans.}, 3 \emph{unans.}, 3 \emph{greeting})} & \textbf{0 irisan antar-dataset; mencakup U-03 dan bukti kosong.} \\
 \end{longtable}
 \endgroup
 
-Karena \texttt{eval30} digunakan ulang dari rangkaian \texttt{eval30\_v2} ke \texttt{eval30\_v3} setelah penyempurnaan instruksi penyusunan jawaban, evaluasi generalisasi pada konfigurasi akhir ditopang oleh \texttt{eval15} yang belum pernah dipakai selama penyetelan instruksi.
+Pada kelompok \emph{single-turn}, label \emph{multi\_doc} mencakup pertanyaan dengan bukti tersebar di beberapa bagian atau tabel dalam satu dokumen maupun lintas berkas; secara aktual, 13 dari 45 pertanyaan menggabungkan sedikitnya dua berkas PDF berbeda. Pada \texttt{eval15}, kolom \texttt{source\_doc\_ids} masih menyimpan UUID indeks lama, tetapi seluruh 32 kutipan rujukannya tetap terpetakan secara deterministik ke teks OCR \texttt{ocr-cache-v2}. Pada kelompok \emph{multi-turn}, tiap percakapan menyertakan \texttt{reference} tujuan percakapan dan \texttt{reference\_topics} untuk evaluasi tingkat sesi, serta \texttt{standalone\_query} pada 37 giliran lanjutan agar \emph{judge} per-turn menilai jawaban terhadap maksud mandiri yang benar (bukan \texttt{resolved\_query} hasil tulis ulang sistem).
 
 \subsection{Konfigurasi dan Prosedur Evaluasi}\label{sec:b5-prosedur-evaluasi}
 
-Evaluasi dijalankan pada mode \emph{live} yang memanggil komponen \emph{retrieval}, penyusun sitasi, dan layanan pembentukan jawaban secara langsung untuk setiap pertanyaan satu giliran (tanpa \emph{router} percakapan). Setiap strategi dijalankan pada proses terpisah menggunakan indeks, kedalaman pencarian, dan dataset yang sama. Konfigurasi aktif seluruh rangkaian dirangkum pada Tabel~\ref{tab:b5-konfigurasi-evaluasi}.
+Evaluasi dijalankan pada mode \emph{live} melalui dua subperintah terpisah pada CLI \texttt{ragas-eval}. Jalur \emph{single-turn} (\texttt{ragas-eval sweep}, \nolinkurl{src/eval/pipeline.py}) memanggil \texttt{RetrievalNode}, \texttt{CitationBuilder}, dan \texttt{ResponseGenerationService} secara langsung tanpa \texttt{RouterNode} dan memori sesi agar fokus menilai kualitas inti \emph{retrieval} dan generasi. Jalur \emph{multi-turn} (\texttt{ragas-eval sweep-multiturn}, \nolinkurl{src/eval/multiturn/}) menjalankan \emph{workflow} LangGraph penuh (\texttt{PASsistantAgent}: \texttt{RouterNode} $\to$ \texttt{RetrievalNode} dengan \texttt{JevFollowUpClassifier}, \emph{query rewrite}, dan \emph{carry-forward} \texttt{previous\_evidence} $\to$ \texttt{ResponseNode} / \texttt{fallback\_response}) menggunakan \texttt{InMemorySaver} terisolasi per percakapan. Setiap strategi dijalankan pada proses terpisah agar konfigurasi \emph{retrieval} tidak saling bercampur. Konfigurasi aktif dirangkum pada Tabel~\ref{tab:b5-konfigurasi-evaluasi}.
 
 \begingroup
 \formaltablesetup{2}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\formaltablewidth}>{\raggedright\arraybackslash}p{0.70\formaltablewidth}@{}}
-\caption{Konfigurasi aktif pelaksanaan evaluasi RAG (14--15 Desember 2026).}\label{tab:b5-konfigurasi-evaluasi}\\
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.29\formaltablewidth}>{\raggedright\arraybackslash}p{0.71\formaltablewidth}@{}}
+\caption{Konfigurasi aktif pelaksanaan evaluasi RAG \emph{single-turn} (22--23 Des) dan \emph{multi-turn} (23--24 Des 2026).}\label{tab:b5-konfigurasi-evaluasi}\\
 \toprule
 \judulkolom{Komponen} & \judulkolom{Konfigurasi Aktif} \\
 \midrule
@@ -54,183 +62,276 @@ Evaluasi dijalankan pada mode \emph{live} yang memanggil komponen \emph{retrieva
 \endfoot
 \bottomrule
 \endlastfoot
-Indeks dan \emph{chunking} & Qdrant \texttt{passistant\_eval\_v1} (267 \emph{chunk}); \emph{embedding} \nolinkurl{qwen/qwen3-embedding-8b:nitro} (4.096 dimensi); potongan 1.024 token, \emph{overlap} 128 token (\nolinkurl{cl100k_base}). \\
+Indeks dan \emph{chunking} & Qdrant \texttt{passistant\_eval\_v1} (267 \emph{chunk}); \emph{embedding} \nolinkurl{qwen/qwen3-embedding-8b:nitro} (4.096 dimensi); \emph{recursive token chunking} 1.024 \emph{token}, \emph{overlap} 128 \emph{token} (\nolinkurl{cl100k_base}); \emph{breadcrumb} \emph{heading} aktif. \\
 \formalrowsep
-Pencarian (\emph{retrieval}) & Strategi \emph{similarity}, \emph{rrf}, dan \emph{reranker}; \texttt{top\_k=10}; perluasan \emph{neighbor chunk} $\pm 1$ aktif pada \emph{rrf} dan \emph{reranker}; \emph{grounding editor} nonaktif. \\
+Strategi \emph{retrieval} & \emph{similarity} (\emph{dense cosine}, ambang 0,2, pengali kandidat $3\times$); \emph{rrf} (\emph{dense} + FastEmbed \nolinkurl{Qdrant/bm25}, RRF $k=60$, \emph{relative keep} 50\%, pengali $6\times$); \emph{reranker} (\emph{cross-encoder} \nolinkurl{cohere/rerank-5-fast} via OpenRouter, \emph{fallback} \nolinkurl{jina-reranker-v3}, ambang potong dinamis $\max(0{,}10;\; 0{,}25 \times \text{skor teratas})$). \\
 \formalrowsep
-Model \emph{pipeline} dan penilai & \texttt{eval30\_v2} \& \texttt{eval30\_v3}: \nolinkurl{upstage/solar-mini-4-5} untuk \emph{pipeline} dan penilai. \texttt{eval5} \& \texttt{eval15}: \nolinkurl{upstage/solar-mini-4-5} (\emph{pipeline}) dan \nolinkurl{deepseek/deepseek-v4.1-flash-1214} (penilai lintas keluarga model). \\
+Kedalaman dan perluasan konteks & \texttt{top\_k=10}; hingga 3 variasi \emph{query} (asli, \emph{LLM rewrite} dengan kamus singkatan resmi FT Unpas pada \emph{multi-turn}, sinonim dan normalisasi angka Arab--Romawi); anggaran 8.192 \emph{token}; perluasan \emph{neighbor chunk} $\pm 1$ dan pengurutan jendela baca berurutan pada \emph{rrf} serta \emph{reranker}. \\
 \formalrowsep
-Kerangka dan metrik & RAGAS 0.4.3: \emph{Context Recall} (dilewati pada pertanyaan \emph{unanswerable}), \emph{Faithfulness}, dan \emph{Factual Correctness} mode F1 (\texttt{atomicity=low}, \texttt{coverage=high}). \\
+\emph{GraphRAG} dan \emph{grounding editor} & \texttt{GRAPH\_RAG\_ENABLED=true} (\texttt{routing=always}, \texttt{max\_hops=1}, \texttt{max\_extra\_chunks=4}, Neo4j) khusus pada jalur \emph{reranker}; \texttt{GROUNDING\_EDITOR\_ENABLED=false}. \\
 \formalrowsep
-Prapemrosesan dan eksekusi & Pembersihan penanda sitasi, format Markdown, dan blok sumber sebelum penilaian; satu percobaan per pertanyaan per strategi; paralelisme terbatas (\texttt{concurrency=4}) sejak \texttt{eval30\_v3}. \\
+Model \emph{pipeline}, \emph{router}, dan \emph{judge} & \emph{Pipeline} dan \emph{query rewrite}: \nolinkurl{upstage/solar-mini-4-5} (\emph{reasoning effort} \texttt{medium}); klasifikasi \emph{intent} dan \emph{follow-up} pada \emph{multi-turn}: \nolinkurl{typesafe/jev-1.16} (ambang 0,65). \emph{Judge} lintas keluarga: \nolinkurl{deepseek/deepseek-v4.1-flash-1214} (\emph{reasoning} nonaktif) untuk menekan \emph{self-preference bias}. \\
+\formalrowsep
+Metrik \emph{single-turn} & RAGAS 0.4.3 (\emph{Context Recall}, \emph{Faithfulness}, \emph{Factual Correctness} mode F1 dengan \texttt{atomicity=low}, \texttt{coverage=high}) ditambah \emph{Passage Recall} deterministik (\nolinkurl{src/eval/retrieval_recall.py}) berbasis rentang karakter \emph{OCR cache}. \\
+\formalrowsep
+Metrik \emph{multi-turn} & Keempat metrik per-turn di atas (agregasi \emph{macro} per sesi sebagai nilai utama perbandingan dan \emph{micro} per giliran) ditambah dua metrik \texttt{MultiTurnSample}: \emph{Agent Goal Accuracy} (\texttt{with\_reference}) dan \emph{Topic Adherence} (F1), dengan akuntansi terpisah \texttt{scored}, \texttt{skipped}, dan \texttt{failed}. \\
+\formalrowsep
+Prapemrosesan dan eksekusi & Pembersihan penanda \texttt{[n]}, penekanan Markdown, dan blok sumber sebelum penilaian RAGAS; \texttt{concurrency=4}; satu percobaan per pertanyaan/sesi per strategi. \\
 \end{longtable}
 \endgroup
 
-Pelaksanaan evaluasi berkembang dalam empat rangkaian penuh pada 14--15 Desember 2026: \texttt{eval30\_v2} sebagai tolok ukur awal dengan pengecualian \emph{Context Recall} pada pertanyaan \emph{unanswerable}, \texttt{eval30\_v3} setelah pembaruan \emph{response prompt} agar jawaban lebih ringkas dan fokus pada pertanyaan, serta \texttt{eval5} dan \texttt{eval15} yang memisahkan keluarga model penilai dari model generator untuk menekan potensi bias penilaian sesama model (\emph{self-preference bias}). Penyelesaian satu run \emph{reranker} pada 14 Desember dini hari dari seri awal berbasis \nolinkurl{deepseek/deepseek-v4-flash-0731} (dengan dua kegagalan skor RAGAS dan penyertaan kasus \emph{unanswerable} dalam \emph{Context Recall}) tidak digabungkan ke tabel utama agar kondisi pembandingan tetap seragam.
+Pada rangkaian \emph{single-turn}, pelaksanaan berlangsung dalam dua tahap pada korpus dan pasangan model yang sama: tahap awal 14--18 Desember 2026 (\texttt{eval15} pada 14--15 dan 17 Des, \texttt{eval10} pada 17 Des, \texttt{eval20} pada 18 Des, ditambah pengukuran \emph{Passage Recall} mode \emph{fixture} pada 18 dan 20 Des) serta putaran final 22--23 Desember 2026 setelah paket pembaruan gabungan: (1) revisi \emph{response system prompt} agar jawaban langsung menjawab inti pertanyaan tanpa tambahan ketentuan atau \emph{disclaimer} yang tidak diminta; (2) pengurutan jendela baca berurutan dengan label \texttt{(adjacent context - continuation only)} bagi \emph{neighbor chunk}; (3) ambang potong dinamis pada \emph{reranker}; dan (4) perekaman offset karakter \texttt{start\_char}--\texttt{end\_char} langsung pada laporan \emph{live}. Dua pengecekan antara pada \texttt{eval20} (uji parsial \emph{Factual Correctness} pada 21 Des dan uji tunggal \emph{reranker} pada 22 Des siang) dipakai sebagai pembanding internal. Karena keempat pembaruan tersebut diterapkan bersama, kenaikan skor putaran final mencerminkan dampak gabungan revisi tersebut. Setelah putaran final \emph{single-turn}, modul \emph{multi-turn} dijalankan pada 23--24 Desember 2026 dengan menambahkan kamus singkatan resmi FT Unpas pada \emph{query rewrite} dan penyesuaian aturan \emph{intent router}.
 
-Pada keempat rangkaian penuh tersebut, seluruh sampel yang layak menghasilkan skor sah tanpa kegagalan \emph{pipeline} maupun penilai (0 kegagalan). Nilai agregat dihitung dengan bobot sama per pertanyaan dan dilaporkan bersama median, rentang antarkuartil (IQR), serta rentang minimum--maksimum.
+Dari sisi keandalan eksekusi, seluruh sembilan run final \emph{single-turn} (135 keluaran) selesai dengan 0 kegagalan \emph{pipeline} maupun \emph{judge}. Pada sembilan run \emph{multi-turn} (78 sesi / 219 giliran tereksekusi), seluruh \emph{pipeline} juga tuntas tanpa kegagalan (0 kegagalan \emph{pipeline}), namun terdapat 7 kegagalan skor \emph{judge} RAGAS (\texttt{RAGAS returned no score}) dari 777 penilaian metrik LLM (0,90\%): 2 pada \emph{similarity} (1 \emph{Context Recall}, 1 \emph{Faithfulness}), 1 pada \emph{rrf} (1 \emph{Context Recall}), dan 4 pada \emph{reranker} (2 \emph{Context Recall}, 1 \emph{Faithfulness}, 1 \emph{Topic Adherence}). Seluruh kegagalan tersebut dicatat terpisah pada kolom \texttt{failed} tanpa mengisi nilai nol semu. Pada giliran \emph{greeting} non-evaluatif, keempat metrik per-turn berstatus \texttt{skipped}; pada giliran \emph{unanswerable}, \emph{Passage Recall} dan \emph{Context Recall} berstatus \texttt{skipped} karena tidak ada kutipan jawaban di korpus.
 
-\subsection{Hasil Evaluasi \emph{Retrieval}}\label{sec:b5-hasil-retrieval}
+\subsection{Hasil Evaluasi \emph{Retrieval} (\emph{Single-Turn})}\label{sec:b5-hasil-retrieval}
 
-Evaluasi pencarian mengukur \emph{Context Recall} pada pertanyaan \emph{answerable} sekaligus mencatat ukuran konteks akhir yang diterima generator. Pada \texttt{eval30\_v2} dan \texttt{eval30\_v3}, empat pertanyaan \emph{unanswerable} dikecualikan dari penyebut sehingga jumlah sampel layak adalah 26 dari 30. Ringkasan hasil disajikan pada Tabel~\ref{tab:b5-hasil-retrieval}.
+Sesuai rancangan pada Subbab~\ref{sec:b4-metrik}, evaluasi \emph{retrieval} memisahkan \emph{Passage Recall}@10 pada \emph{seed chunk} (potongan utama sebelum perluasan tetangga) dari \emph{Passage Recall} konteks akhir (setelah perluasan \emph{neighbor chunk} $\pm 1$ yang dicatat otomatis sebagai \texttt{passage\_recall}), lalu menyandingkannya dengan \emph{Context Recall} berbasis RAGAS dan anggaran konteks aktual. Ringkasan hasil putaran final \emph{single-turn} 22--23 Desember 2026 disajikan pada Tabel~\ref{tab:b5-hasil-retrieval}.
 
 \begingroup
-\formaltablesetup{5}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\formaltablewidth}>{\raggedright\arraybackslash}p{0.15\formaltablewidth}>{\raggedright\arraybackslash}p{0.14\formaltablewidth}>{\raggedright\arraybackslash}p{0.21\formaltablewidth}>{\raggedright\arraybackslash}p{0.33\formaltablewidth}@{}}
-\caption{Ringkasan \emph{Context Recall} dan ukuran konteks akhir pada \texttt{top\_k=10}.}\label{tab:b5-hasil-retrieval}\\
+\formaltablesetup{6}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\formaltablewidth}>{\raggedright\arraybackslash}p{0.12\formaltablewidth}>{\raggedright\arraybackslash}p{0.13\formaltablewidth}>{\raggedright\arraybackslash}p{0.18\formaltablewidth}>{\raggedright\arraybackslash}p{0.17\formaltablewidth}>{\raggedright\arraybackslash}p{0.27\formaltablewidth}@{}}
+\caption{Ringkasan hasil evaluasi \emph{retrieval} \emph{single-turn} pada putaran final 22--23 Desember 2026 (\texttt{top\_k=10}).}\label{tab:b5-hasil-retrieval}\\
 \toprule
-\judulkolom{Rangkaian} & \judulkolom{Strategi} & \judulkolom{Rerata CR} & \judulkolom{Min--Maks (Dinilai)} & \judulkolom{Rerata Konteks (\emph{Chunk} / Karakter)} \\
+\judulkolom{Dataset} & \judulkolom{Strategi} & \judulkolom{PR@10 \emph{Seed}} & \judulkolom{PR Konteks Akhir (Min--Maks)} & \judulkolom{Rerata CR (Min--Maks)} & \judulkolom{Konteks Akhir (\emph{Seed} + \emph{Nbr} / Karakter)} \\
 \midrule
 \endfirsthead
 \toprule
-\judulkolom{Rangkaian} & \judulkolom{Strategi} & \judulkolom{Rerata CR} & \judulkolom{Min--Maks (Dinilai)} & \judulkolom{Rerata Konteks (\emph{Chunk} / Karakter)} \\
+\judulkolom{Dataset} & \judulkolom{Strategi} & \judulkolom{PR@10 \emph{Seed}} & \judulkolom{PR Konteks Akhir (Min--Maks)} & \judulkolom{Rerata CR (Min--Maks)} & \judulkolom{Konteks Akhir (\emph{Seed} + \emph{Nbr} / Karakter)} \\
 \midrule
 \endhead
 \endfoot
 \bottomrule
 \endlastfoot
-\texttt{eval30\_v2} & \emph{similarity} & 1,0000 & 1,00--1,00 (26/26) & 10,00 \emph{chunk} / 23.563 \\
+\texttt{eval15} & \emph{similarity} & 1,0000 & 1,0000 (1,00--1,00) & 1,0000 (1,00--1,00) & 10,00 (10,00 + 0,00) / 24.212 \\
 \formalrowsep
-\texttt{eval30\_v2} & \emph{rrf} & 1,0000 & 1,00--1,00 (26/26) & 12,37 \emph{chunk} / 29.680 \\
+\texttt{eval15} & \emph{rrf} & 1,0000 & 1,0000 (1,00--1,00) & 1,0000 (1,00--1,00) & 12,27 (10,00 + 2,27) / 29.530 \\
 \formalrowsep
-\texttt{eval30\_v2} & \emph{reranker} & 0,9808 & 0,50--1,00 (26/26) & 12,33 \emph{chunk} / 29.701 \\
+\texttt{eval15} & \emph{reranker} & 1,0000 & 1,0000 (1,00--1,00) & 1,0000 (1,00--1,00) & 8,33 (4,87 + 3,47) / 19.503 \\
 \formalrowsep
-\texttt{eval30\_v3} & \emph{similarity} & 1,0000 & 1,00--1,00 (26/26) & 10,00 \emph{chunk} / 23.678 \\
+\texttt{eval10} & \emph{similarity} & 0,7500 & 0,7500 (0,00--1,00) & 0,8500 (0,00--1,00) & 10,00 (10,00 + 0,00) / 23.518 \\
 \formalrowsep
-\texttt{eval30\_v3} & \emph{rrf} & 0,9808 & 0,50--1,00 (26/26) & 12,37 \emph{chunk} / 29.684 \\
+\texttt{eval10} & \emph{rrf} & 0,8917 & 0,8917 (0,50--1,00) & 0,9500 (0,50--1,00) & 12,30 (10,00 + 2,30) / 28.206 \\
 \formalrowsep
-\texttt{eval30\_v3} & \emph{reranker} & 0,9615 & 0,00--1,00 (26/26) & 12,37 \emph{chunk} / 29.568 \\
+\texttt{eval10} & \emph{reranker} & 0,9833 & 1,0000 (1,00--1,00) & 1,0000 (1,00--1,00) & 10,50 (7,50 + 3,00) / 23.892 \\
 \formalrowsep
-\texttt{eval5} & \emph{similarity} & 1,0000 & 1,00--1,00 (5/5) & 10,00 \emph{chunk} / 24.009 \\
+\texttt{eval20} & \emph{similarity} & 0,9000 & 0,9000 (0,33--1,00) & 1,0000 (1,00--1,00) & 10,00 (10,00 + 0,00) / 23.905 \\
 \formalrowsep
-\texttt{eval5} & \emph{rrf} & 1,0000 & 1,00--1,00 (5/5) & 12,20 \emph{chunk} / 28.639 \\
+\texttt{eval20} & \emph{rrf} & 0,9667 & 0,9667 (0,33--1,00) & 1,0000 (1,00--1,00) & 12,15 (10,00 + 2,15) / 28.963 \\
 \formalrowsep
-\texttt{eval5} & \emph{reranker} & 1,0000 & 1,00--1,00 (5/5) & 12,40 \emph{chunk} / 28.555 \\
+\texttt{eval20} & \emph{reranker} & 1,0000 & 1,0000 (1,00--1,00) & 1,0000 (1,00--1,00) & 9,85 (6,80 + 3,05) / 22.938 \\
 \formalrowsep
-\texttt{eval15} & \emph{similarity} & 0,9667 & 0,50--1,00 (15/15) & 10,00 \emph{chunk} / 24.230 \\
+\textbf{Total} & \textbf{\emph{similarity}} & \textbf{0,9000} & \textbf{0,9000 (0,00--1,00)} & \textbf{0,9667 (0,00--1,00)} & \textbf{10,00 (10,00 + 0,00) / 23.921} \\
 \formalrowsep
-\texttt{eval15} & \emph{rrf} & 1,0000 & 1,00--1,00 (15/15) & 12,33 \emph{chunk} / 29.405 \\
+\textbf{Total} & \textbf{\emph{rrf}} & \textbf{0,9611} & \textbf{0,9611 (0,33--1,00)} & \textbf{0,9889 (0,50--1,00)} & \textbf{12,22 (10,00 + 2,22) / 28.984} \\
 \formalrowsep
-\texttt{eval15} & \emph{reranker} & 1,0000 & 1,00--1,00 (15/15) & 12,40 \emph{chunk} / 29.598 \\
+\textbf{Total} & \textbf{\emph{reranker}} & \textbf{0,9963} & \textbf{1,0000 (1,00--1,00)} & \textbf{1,0000 (1,00--1,00)} & \textbf{9,49 (6,31 + 3,18) / 22.005} \\
 \end{longtable}
 \endgroup
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/evaluasi-retrieval-bab5.pdf}
-\caption{(a) Perbandingan \emph{Context Recall} rata-rata ketiga strategi \emph{retrieval} pada empat rangkaian evaluasi (\texttt{top\_k=10}; hanya pertanyaan \emph{answerable}). (b) Komposisi rerata jumlah \emph{chunk} konteks akhir menurut asal (\emph{vector}, \emph{neighbor} $\pm 1$, dan graf Neo4j) beserta rerata panjang konteks dalam ribuan karakter pada \texttt{eval30\_v3} ($N=30$) dan \texttt{eval15} ($N=15$).}\label{fig:b5-evaluasi-retrieval}
+\caption{(a) Perbandingan \emph{Passage Recall} deterministik (konteks akhir) ketiga strategi pada \texttt{eval15}, \texttt{eval10}, \texttt{eval20}, dan total gabungan ($N=45$). (b) Komposisi rerata \emph{chunk} menurut asal (\emph{vector seed}, \emph{neighbor} $\pm 1$, dan graf Neo4j) beserta rerata panjang konteks dalam ribuan karakter.}\label{fig:b5-evaluasi-retrieval}
 \end{figure}
 
-Sebagaimana terlihat pada Gambar~\ref{fig:b5-evaluasi-retrieval}(a), cakupan informasi pendukung pada \texttt{top\_k=10} sangat tinggi dengan median 1,0000 dan IQR 0,0000 di seluruh konfigurasi. Penurunan \emph{Context Recall} hanya muncul pada kasus terisolasi: pada \texttt{eval30\_v3}, satu pertanyaan perbandingan lintas dua dokumen menyebabkan \emph{rrf} dan \emph{reranker} lebih banyak mengambil potongan dari satu buku panduan dibandingkan dokumen pembandingnya, sedangkan pada \texttt{eval15}, \emph{rrf} dan \emph{reranker} mencapai cakupan penuh (1,0000) sementara \emph{similarity} mengalami penurunan parsial pada satu pertanyaan sederhana.
+Sebagaimana terlihat pada Tabel~\ref{tab:b5-hasil-retrieval} dan Gambar~\ref{fig:b5-evaluasi-retrieval}(a), urutan kinerja \emph{retrieval} konsisten di seluruh pengujian: \emph{reranker} menempati posisi tertinggi, diikuti \emph{rrf}, lalu \emph{similarity}. Pada \texttt{eval15} yang didominasi pertanyaan satu dokumen, ketiga strategi mencapai cakupan sempurna (1,0000). Perbedaan muncul tajam pada dataset sintesis lintas bagian/dokumen (\texttt{eval10} dan \texttt{eval20}): \emph{reranker} mencapai \emph{Passage Recall} konteks akhir 1,0000 dan \emph{Context Recall} 1,0000 pada seluruh 45 pertanyaan (unggul $+0{,}2500$ PR atas \emph{similarity} di \texttt{eval10} dan $+0{,}1000$ di \texttt{eval20}), dengan 7 kasus membaik dibanding \emph{similarity} dan 0 kasus menurun secara berpasangan.
 
-Perbandingan antarstrategi perlu dibaca bersama anggaran konteksnya pada Gambar~\ref{fig:b5-evaluasi-retrieval}(b). Strategi \emph{similarity} selalu meneruskan tepat 10 \emph{chunk} ($\approx$23,6--24,2 ribu karakter), sedangkan \emph{rrf} dan \emph{reranker} meneruskan 11--14 \emph{chunk} (rerata 12,2--12,4 \emph{chunk}, $\approx$28,6--29,7 ribu karakter) akibat perluasan \emph{neighbor chunk} $\pm 1$ serta kontribusi minor perluasan graf pada \texttt{eval30}. Adapun pengukuran \emph{Passage Recall}@$k$ deterministik berbasis rentang karakter belum dijalankan dalam rangkaian ini karena artefak laporan otomatis belum merekam offset karakter setiap \emph{chunk} hasil pencarian.
+Pemisahan skor \emph{seed} terhadap konteks akhir menunjukkan kontribusi konkret \emph{neighbor expansion} pada kasus \texttt{gr\_008} (\texttt{eval10}, pemetaan CPL01--CPL02 dan daftar MKWN). Strategi \emph{similarity} gagal menarik seluruh enam rentang rujukan (\emph{PR} 0,00; \emph{CR} 0,00), sedangkan \emph{reranker} menangkap lima dari enam rentang melalui \emph{seed chunk} (\emph{PR@10 seed} 0,8333) lalu memulihkan rentang keenam (daftar MKWN) lewat \emph{neighbor chunk} $\pm 1$ sehingga cakupan akhirnya menjadi 1,0000. Temuan lain yang penting secara metodologis adalah kesenjangan antara \emph{Passage Recall} dan \emph{Context Recall} pada \texttt{gr\_001}--\texttt{gr\_003} (\texttt{eval20}) serta \texttt{gr\_001} (\texttt{eval10}): pada kasus mata kuliah pilihan tersebut, \emph{similarity} hanya menemukan 1 dari 3 rentang rujukan (\emph{PR} 0,3333) karena melewatkan tabel \texttt{MatakuliahList.pdf}, tetapi tetap memperoleh \emph{Context Recall} 1,0000 karena tabel pemetaan CPL dan pola kode mata kuliah sudah cukup membuat model \emph{judge} menilai konteks memadai. Hasil ini menegaskan bahwa \emph{Passage Recall} deterministik mampu mendeteksi hilangnya bukti dokumen spesifik yang luput dari \emph{Context Recall} berbasis LLM.
 
-\subsection{Hasil Evaluasi Kualitas Jawaban}\label{sec:b5-hasil-jawaban}
+Dari sisi efisiensi konteks pada Gambar~\ref{fig:b5-evaluasi-retrieval}(b), ambang potong dinamis \emph{reranker} memangkas kandidat \emph{seed} berekor rendah dari batas 10 menjadi rerata 4,87--7,50 \emph{seed} (gabungan 6,31 \emph{seed}, rentang 1--10 per pertanyaan). Akibatnya, meski menambahkan rerata 3,18 \emph{neighbor chunk}, total konteks akhir \emph{reranker} justru paling ringkas (9,49 \emph{chunk} / 22.005 karakter), lebih pendek 8,0\% dibanding \emph{similarity} (10,00 \emph{chunk} / 23.921 karakter) dan 24,1\% dibanding \emph{rrf} (12,22 \emph{chunk} / 28.984 karakter). Adapun perluasan graf Neo4j yang aktif pada \emph{reranker} hanya meloloskan 1 \emph{chunk} berlabel \texttt{origin="graph"} ke konteks akhir setelah \emph{joint reranking} (pada \texttt{gr\_004} di \texttt{eval20}, halaman 86 Kurikulum 2021 melalui entitas \texttt{Pilihan 2} dan \texttt{Semester 6}; 0 pada \texttt{eval15} dan \texttt{eval10}). Dengan demikian, keunggulan cakupan \emph{reranker} pada rangkaian \emph{single-turn} terutama ditopang oleh gabungan kandidat hibrida, pemeringkatan \emph{cross-encoder}, dan perluasan \emph{neighbor} $\pm 1$.
 
-Kualitas jawaban dinilai melalui \emph{Faithfulness} dan \emph{Factual Correctness} mode F1. Ringkasan skor agregat, ukuran sebaran, dan waktu eksekusi pada keempat rangkaian disajikan pada Tabel~\ref{tab:b5-hasil-jawaban}.
+\subsection{Hasil Evaluasi Kualitas Jawaban (\emph{Single-Turn})}\label{sec:b5-hasil-jawaban}
+
+Kualitas jawaban \emph{single-turn} dinilai melalui \emph{Faithfulness} dan \emph{Factual Correctness} mode F1, disertai durasi eksekusi dan total pemakaian \emph{token} (mencakup panggilan \emph{pipeline}, \emph{query rewrite}, dan \emph{judge}). Ringkasan hasil putaran final 22--23 Desember 2026 disajikan pada Tabel~\ref{tab:b5-hasil-jawaban}.
 
 \begingroup
-\formaltablesetup{5}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.15\formaltablewidth}>{\raggedright\arraybackslash}p{0.14\formaltablewidth}>{\raggedright\arraybackslash}p{0.29\formaltablewidth}>{\raggedright\arraybackslash}p{0.29\formaltablewidth}>{\raggedright\arraybackslash}p{0.13\formaltablewidth}@{}}
-\caption{Ringkasan kualitas jawaban (\emph{Faithfulness} dan \emph{Factual Correctness} F1) serta durasi eksekusi.}\label{tab:b5-hasil-jawaban}\\
+\formaltablesetup{6}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\formaltablewidth}>{\raggedright\arraybackslash}p{0.12\formaltablewidth}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}>{\raggedright\arraybackslash}p{0.26\formaltablewidth}>{\raggedleft\arraybackslash}p{0.11\formaltablewidth}>{\raggedleft\arraybackslash}p{0.14\formaltablewidth}@{}}
+\caption{Ringkasan kualitas jawaban \emph{single-turn} (\emph{Faithfulness} dan \emph{Factual Correctness} F1), durasi, dan pemakaian \emph{token} pada putaran final 22--23 Desember 2026.}\label{tab:b5-hasil-jawaban}\\
 \toprule
-\judulkolom{Rangkaian} & \judulkolom{Strategi} & \judulkolom{\emph{Faithfulness} Rerata (Med; IQR)} & \judulkolom{\emph{Factual Corr.} Rerata (Med; IQR)} & \judulkolom{Durasi (dtk)} \\
+\judulkolom{Dataset} & \judulkolom{Strategi} & \judulkolom{\emph{Faithfulness} Rerata (Med; IQR)} & \judulkolom{\emph{Factual Corr.} Rerata (Med; IQR)} & \judulkolom{Durasi (dtk)} & \judulkolom{Total \emph{Token}} \\
 \midrule
 \endfirsthead
 \toprule
-\judulkolom{Rangkaian} & \judulkolom{Strategi} & \judulkolom{\emph{Faithfulness} Rerata (Med; IQR)} & \judulkolom{\emph{Factual Corr.} Rerata (Med; IQR)} & \judulkolom{Durasi (dtk)} \\
+\judulkolom{Dataset} & \judulkolom{Strategi} & \judulkolom{\emph{Faithfulness} Rerata (Med; IQR)} & \judulkolom{\emph{Factual Corr.} Rerata (Med; IQR)} & \judulkolom{Durasi (dtk)} & \judulkolom{Total \emph{Token}} \\
 \midrule
 \endhead
 \endfoot
 \bottomrule
 \endlastfoot
-\texttt{eval30\_v2} & \emph{similarity} & 0,8603 (1,00; 0,25) & 0,5053 (0,46; 0,32) & 545,4 \\
+\texttt{eval15} & \emph{similarity} & 0,9252 (1,00; 0,00) & 0,7887 (0,91; 0,41) & 168,6 & 571.393 \\
 \formalrowsep
-\texttt{eval30\_v2} & \emph{rrf} & 0,9087 (1,00; 0,17) & 0,5327 (0,57; 0,42) & 623,1 \\
+\texttt{eval15} & \emph{rrf} & 0,9596 (1,00; 0,00) & 0,7813 (0,82; 0,45) & 168,0 & 643.557 \\
 \formalrowsep
-\texttt{eval30\_v2} & \emph{reranker} & 0,8377 (1,00; 0,27) & 0,5073 (0,51; 0,34) & 626,4 \\
+\texttt{eval15} & \emph{reranker} & 0,9335 (1,00; 0,00) & 0,8173 (0,88; 0,28) & 198,1 & 480.834 \\
 \formalrowsep
-\texttt{eval30\_v3} & \emph{similarity} & 0,8926 (1,00; 0,25) & 0,5910 (0,62; 0,33) & 257,0 \\
+\texttt{eval10} & \emph{similarity} & 0,8962 (1,00; 0,21) & 0,7850 (0,80; 0,33) & 117,3 & 422.782 \\
 \formalrowsep
-\texttt{eval30\_v3} & \emph{rrf} & 0,9106 (1,00; 0,05) & 0,6143 (0,61; 0,27) & 269,1 \\
+\texttt{eval10} & \emph{rrf} & 1,0000 (1,00; 0,00) & 0,8180 (0,86; 0,16) & 124,7 & 453.873 \\
 \formalrowsep
-\texttt{eval30\_v3} & \emph{reranker} & 0,9012 (1,00; 0,18) & 0,6323 (0,60; 0,33) & 270,6 \\
+\texttt{eval10} & \emph{reranker} & 0,9150 (1,00; 0,08) & 0,7790 (0,83; 0,26) & 137,6 & 417.866 \\
 \formalrowsep
-\texttt{eval5} & \emph{similarity} & 1,0000 (1,00; 0,00) & 0,8940 (0,89; 0,13) & 45,7 \\
+\texttt{eval20} & \emph{similarity} & 0,9862 (1,00; 0,00) & 0,8370 (0,86; 0,18) & 273,4 & 829.293 \\
 \formalrowsep
-\texttt{eval5} & \emph{rrf} & 1,0000 (1,00; 0,00) & 0,5580 (0,67; 0,44) & 49,8 \\
+\texttt{eval20} & \emph{rrf} & 0,9919 (1,00; 0,00) & 0,8005 (0,85; 0,24) & 221,4 & 919.642 \\
 \formalrowsep
-\texttt{eval5} & \emph{reranker} & 1,0000 (1,00; 0,00) & 0,7100 (0,80; 0,63) & 153,7 \\
+\texttt{eval20} & \emph{reranker} & 0,9950 (1,00; 0,00) & 0,7825 (0,83; 0,16) & 233,3 & 799.678 \\
 \formalrowsep
-\texttt{eval15} & \emph{similarity} & 0,9600 (1,00; 0,00) & 0,5887 (0,60; 0,74) & 94,4 \\
+\textbf{Total} & \textbf{\emph{similarity}} & \textbf{0,9458 (1,00; 0,00)} & \textbf{0,8093 (0,86; 0,30)} & \textbf{559,3} & \textbf{1.823.468} \\
 \formalrowsep
-\texttt{eval15} & \emph{rrf} & 0,9547 (1,00; 0,00) & 0,7380 (0,80; 0,50) & 94,1 \\
+\textbf{Total} & \textbf{\emph{rrf}} & \textbf{0,9829 (1,00; 0,00)} & \textbf{0,7980 (0,84; 0,26)} & \textbf{514,1} & \textbf{2.017.072} \\
 \formalrowsep
-\texttt{eval15} & \emph{reranker} & 0,9508 (1,00; 0,00) & 0,6993 (0,67; 0,43) & 110,7 \\
+\textbf{Total} & \textbf{\emph{reranker}} & \textbf{0,9567 (1,00; 0,00)} & \textbf{0,7933 (0,86; 0,27)} & \textbf{569,0} & \textbf{1.698.378} \\
 \end{longtable}
 \endgroup
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/evaluasi-strategi-bab5.pdf}
-\caption{Perbandingan skor rata-rata metrik RAGAS ketiga strategi \emph{retrieval} pada (a) \texttt{eval30\_v3} ($N=30$; \emph{Context Recall} $n=26$ pertanyaan \emph{answerable}) dan (b) \texttt{eval15} ($N=15$, penilai lintas keluarga). Strategi \emph{rrf} dan \emph{reranker} konsisten melampaui \emph{similarity} pada \emph{Factual Correctness} (F1), sementara \emph{Context Recall} dan \emph{Faithfulness} seluruh strategi berada di atas 0,89.}\label{fig:b5-evaluasi-strategi}
+\caption{Perbandingan kinerja ketiga strategi pada evaluasi \emph{single-turn} putaran final 22--23 Desember 2026: (a) rerata empat metrik evaluasi pada total gabungan ($N=45$), dan (b) rerata \emph{Factual Correctness} (F1) per dataset (\texttt{eval15}, \texttt{eval10}, dan \texttt{eval20}).}\label{fig:b5-evaluasi-strategi}
 \end{figure}
 
-Perbandingan dari \texttt{eval30\_v2} ke \texttt{eval30\_v3} pada Gambar~\ref{fig:b5-evaluasi-dampak-sebaran}(a) menunjukkan dampak nyata penyempurnaan \emph{prompt} respons pada dataset dan model yang sama. Pembatasan jawaban agar langsung menjawab inti pertanyaan tanpa menambahkan ketentuan atau \emph{disclaimer} yang tidak diminta menaikkan \emph{Factual Correctness} pada seluruh strategi sebesar $+0{,}0857$ (\emph{similarity}), $+0{,}0816$ (\emph{rrf}), dan $+0{,}1250$ (\emph{reranker}), sekaligus meningkatkan \emph{Faithfulness} terutama pada \emph{reranker} ($+0{,}0635$). Penerapan paralelisme terbatas juga memangkas durasi evaluasi sekitar 55\%.
-
-Sebagaimana terlihat pada Gambar~\ref{fig:b5-evaluasi-strategi} dan Gambar~\ref{fig:b5-evaluasi-dampak-sebaran}(b), pada kedua set utama strategi hibrida dan pemeringkatan ulang melampaui pencarian semantik murni pada \emph{Factual Correctness}. Pada \texttt{eval30\_v3} ($N=30$), \emph{reranker} meraih rerata tertinggi (0,6323; $\Delta +0{,}0413$ terhadap \emph{similarity}, dengan 15 kasus membaik, 3 tetap, dan 12 menurun), diikuti \emph{rrf} (0,6143; $\Delta +0{,}0233$, dengan 15 membaik, 5 tetap, 10 menurun) yang juga memperoleh \emph{Faithfulness} tertinggi (0,9106 agregat; 0,9641 pada kelompok \emph{answerable}). Pada set independen \texttt{eval15} ($N=15$) dengan penilai lintas keluarga, \emph{rrf} mencatat \emph{Factual Correctness} tertinggi sebesar 0,7380 (median 0,8000; $\Delta +0{,}1493$, dengan 7 membaik, 3 tetap, 5 menurun), diikuti \emph{reranker} sebesar 0,6993 ($\Delta +0{,}1107$, dengan 8 membaik, 3 tetap, 4 menurun), dengan \emph{Faithfulness} yang konsisten tinggi pada ketiga strategi (0,9508--0,9600). Sebaliknya, fluktuasi skor pada \texttt{eval5} ($N=5$) dipengaruhi sensitivitas penilai NLI terhadap variasi redaksi jawaban singkat meskipun nilai faktual utamanya benar, sehingga hasil tersebut hanya diperlakukan sebagai uji coba dan bukan dasar pemilihan strategi.
+Pembaruan \emph{response prompt}, pengurutan konteks, dan ambang potong \emph{reranker} dari putaran 17--18 Desember ke putaran final 22--23 Desember berdampak nyata pada seluruh dataset dan strategi sebagaimana ditunjukkan pada Gambar~\ref{fig:b5-evaluasi-dampak-sebaran}(a). Pada gabungan 45 pertanyaan, rerata \emph{Factual Correctness} naik dari 0,7076 menjadi 0,8093 ($+0{,}1018$) pada \emph{similarity}, dari 0,7120 menjadi 0,7980 ($+0{,}0860$) pada \emph{rrf}, dan dari 0,7013 menjadi 0,7933 ($+0{,}0920$) pada \emph{reranker} (pada \texttt{eval15} dibanding tolok ukur awal 14--15 Des, peningkatannya mencapai $+0{,}2000$ untuk \emph{similarity} dan $+0{,}1180$ untuk \emph{reranker}). Kenaikan ini sejalan dengan pemadatan rerata panjang jawaban sebesar 16,8\%--28,1\% (dari 645--699 karakter menjadi 498--542 karakter), karena model berhenti menambahkan ketentuan di luar inti pertanyaan yang sebelumnya menurunkan presisi F1. Efisiensi konteks pada \emph{reranker} juga menekan pemakaian \emph{token} gabungan menjadi yang terendah (1,70 juta \emph{token}, lebih hemat 6,9\% dari \emph{similarity} dan 15,8\% dari \emph{rrf}).
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/evaluasi-dampak-sebaran-bab5.pdf}
-\caption{(a) Peningkatan rata-rata \emph{Factual Correctness} (F1, garis penuh) dan \emph{Faithfulness} (garis putus) setelah perbaikan \emph{prompt} dari \texttt{eval30\_v2} ke \texttt{eval30\_v3} ($N=30$). (b) Sebaran skor \emph{Factual Correctness} (F1) per pertanyaan pada \texttt{eval30\_v3} ($N=30$) dan \texttt{eval15} ($N=15$); kotak menunjukkan IQR ($Q_1$--$Q_3$), garis tebal median, \emph{whisker} rentang minimum--maksimum, belah ketupat rerata, dan titik merupakan skor tiap pertanyaan.}\label{fig:b5-evaluasi-dampak-sebaran}
+\caption{(a) Evolusi rerata \emph{Factual Correctness} (F1, garis penuh) dan \emph{Faithfulness} (garis putus) gabungan ($N=45$) dari putaran 17--18 Desember ke putaran final 22--23 Desember 2026. (b) Sebaran skor \emph{Factual Correctness} (F1) per pertanyaan pada putaran final; kotak menunjukkan IQR ($Q_1$--$Q_3$), garis tebal median, \emph{whisker} rentang minimum--maksimum, belah ketupat rerata, dan titik adalah skor tiap pertanyaan.}\label{fig:b5-evaluasi-dampak-sebaran}
 \end{figure}
 
-Rincian kinerja menurut kategori pertanyaan pada kedua set utama disajikan pada Tabel~\ref{tab:b5-hasil-kategori}.
+Pada putaran final (Gambar~\ref{fig:b5-evaluasi-strategi}), \emph{Faithfulness} ketiga strategi berada pada tingkat sangat tinggi dengan median 1,0000 di seluruh run; \emph{rrf} mencatat rerata gabungan tertinggi (0,9829, termasuk 1,0000 pada \texttt{eval10}), diikuti \emph{reranker} (0,9567, tertinggi pada \texttt{eval20} sebesar 0,9950) dan \emph{similarity} (0,9458). Berbeda dari metrik \emph{retrieval}, skor \emph{Factual Correctness} antarstrategi sangat berdekatan dan pemimpinnya berganti per dataset: \emph{reranker} tertinggi pada \texttt{eval15} (0,8173), \emph{rrf} tertinggi pada \texttt{eval10} (0,8180), dan \emph{similarity} tertinggi pada \texttt{eval20} (0,8370), sehingga rerata gabungan 45 pertanyaan hanya terpaut 0,0160 poin (0,8093 vs 0,7980 vs 0,7933) dengan median identik antara \emph{similarity} dan \emph{reranker} (0,86).
 
 \begingroup
 \formaltablesetup{5}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.15\formaltablewidth}>{\raggedright\arraybackslash}p{0.25\formaltablewidth}>{\raggedright\arraybackslash}p{0.20\formaltablewidth}>{\raggedright\arraybackslash}p{0.20\formaltablewidth}>{\raggedright\arraybackslash}p{0.20\formaltablewidth}@{}}
-\caption{Rerata skor (CR / FTH / FC) menurut kategori pertanyaan pada \texttt{eval30\_v3} dan \texttt{eval15}.}\label{tab:b5-hasil-kategori}\\
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\formaltablewidth}>{\raggedright\arraybackslash}p{0.21\formaltablewidth}>{\raggedright\arraybackslash}p{0.22\formaltablewidth}>{\raggedright\arraybackslash}p{0.22\formaltablewidth}>{\raggedright\arraybackslash}p{0.22\formaltablewidth}@{}}
+\caption{Rerata skor (PR / CR / FTH / FC) menurut kategori pertanyaan \emph{single-turn} pada putaran final 22--23 Desember 2026.}\label{tab:b5-hasil-kategori}\\
 \toprule
-\judulkolom{Rangkaian} & \judulkolom{Kategori ($n$)} & \judulkolom{\emph{similarity}} & \judulkolom{\emph{rrf}} & \judulkolom{\emph{reranker}} \\
+\judulkolom{Dataset} & \judulkolom{Kategori ($n$)} & \judulkolom{\emph{similarity}} & \judulkolom{\emph{rrf}} & \judulkolom{\emph{reranker}} \\
 \midrule
 \endfirsthead
 \toprule
-\judulkolom{Rangkaian} & \judulkolom{Kategori ($n$)} & \judulkolom{\emph{similarity}} & \judulkolom{\emph{rrf}} & \judulkolom{\emph{reranker}} \\
+\judulkolom{Dataset} & \judulkolom{Kategori ($n$)} & \judulkolom{\emph{similarity}} & \judulkolom{\emph{rrf}} & \judulkolom{\emph{reranker}} \\
 \midrule
 \endhead
 \endfoot
 \bottomrule
 \endlastfoot
-\texttt{eval30\_v3} & \emph{simple} ($n=17$; CR $n=13$) & 1,00 / 0,85 / 0,58 & 1,00 / 0,85 / 0,66 & 1,00 / 0,87 / 0,67 \\
+\texttt{eval15} & \emph{simple} ($n=8$) & 1,00 / 1,00 / 1,00 / 0,94 & 1,00 / 1,00 / 1,00 / 0,92 & 1,00 / 1,00 / 1,00 / 0,93 \\
 \formalrowsep
-\texttt{eval30\_v3} & \emph{multi\_doc} ($n=7$) & 1,00 / 0,98 / 0,53 & 0,93 / 0,97 / 0,47 & 0,86 / 0,96 / 0,50 \\
+\texttt{eval15} & \emph{multi\_doc} ($n=3$) & 1,00 / 1,00 / 0,92 / 0,65 & 1,00 / 1,00 / 1,00 / 0,67 & 1,00 / 1,00 / 1,00 / 0,76 \\
 \formalrowsep
-\texttt{eval30\_v3} & \emph{conditional} ($n=6$) & 1,00 / 0,90 / 0,69 & 1,00 / 1,00 / 0,66 & 1,00 / 0,92 / 0,69 \\
+\texttt{eval15} & \emph{conditional} ($n=4$) & 1,00 / 1,00 / 0,78 / 0,58 & 1,00 / 1,00 / 0,85 / 0,59 & 1,00 / 1,00 / 0,75 / 0,65 \\
 \formalrowsep
-\texttt{eval30\_v3} & \emph{answerable=True} ($n=26$) & 1,00 / 0,93 / 0,58 & 0,98 / 0,96 / 0,59 & 0,96 / 0,93 / 0,63 \\
+\texttt{eval10} & \emph{multi\_doc} ($n=9$) & 0,72 / 0,83 / 0,88 / 0,78 & 0,88 / 0,94 / 1,00 / 0,82 & 1,00 / 1,00 / 0,91 / 0,76 \\
 \formalrowsep
-\texttt{eval30\_v3} & \emph{answerable=False} ($n=4$) & -- / 0,67 / 0,69 & -- / 0,56 / 0,75 & -- / 0,69 / 0,63 \\
+\texttt{eval10} & \emph{conditional} ($n=1$) & 1,00 / 1,00 / 1,00 / 0,80 & 1,00 / 1,00 / 1,00 / 0,82 & 1,00 / 1,00 / 1,00 / 0,94 \\
 \formalrowsep
-\texttt{eval15} & \emph{simple} ($n=8$) & 0,94 / 0,98 / 0,65 & 1,00 / 1,00 / 0,92 & 1,00 / 1,00 / 0,81 \\
+\texttt{eval20} & \emph{multi\_doc} ($n=18$) & 0,89 / 1,00 / 0,98 / 0,85 & 0,96 / 1,00 / 0,99 / 0,81 & 1,00 / 1,00 / 0,99 / 0,82 \\
 \formalrowsep
-\texttt{eval15} & \emph{multi\_doc} ($n=3$) & 1,00 / 1,00 / 0,55 & 1,00 / 1,00 / 0,53 & 1,00 / 1,00 / 0,48 \\
+\texttt{eval20} & \emph{conditional} ($n=2$) & 1,00 / 1,00 / 1,00 / 0,74 & 1,00 / 1,00 / 1,00 / 0,71 & 1,00 / 1,00 / 1,00 / 0,44 \\
 \formalrowsep
-\texttt{eval15} & \emph{conditional} ($n=4$) & 1,00 / 0,90 / 0,49 & 1,00 / 0,83 / 0,54 & 1,00 / 0,82 / 0,65 \\
+\textbf{Total} & \textbf{\emph{simple} ($n=8$)} & \textbf{1,00 / 1,00 / 1,00 / 0,94} & \textbf{1,00 / 1,00 / 1,00 / 0,92} & \textbf{1,00 / 1,00 / 1,00 / 0,93} \\
+\formalrowsep
+\textbf{Total} & \textbf{\emph{multi\_doc} ($n=30$)} & \textbf{0,85 / 0,95 / 0,95 / 0,81} & \textbf{0,94 / 0,98 / 0,99 / 0,80} & \textbf{1,00 / 1,00 / 0,97 / 0,80} \\
+\formalrowsep
+\textbf{Total} & \textbf{\emph{conditional} ($n=7$)} & \textbf{1,00 / 1,00 / 0,88 / 0,66} & \textbf{1,00 / 1,00 / 0,91 / 0,66} & \textbf{1,00 / 1,00 / 0,86 / 0,63} \\
 \end{longtable}
 \endgroup
 
-Tabel~\ref{tab:b5-hasil-kategori} memperlihatkan bahwa kategori \emph{simple} pada \texttt{eval15} meraih skor tertinggi pada \emph{rrf} (FC 0,92; FTH 1,00), sedangkan pada kategori \emph{conditional}, \emph{reranker} unggul di kedua set (FC 0,69 pada \texttt{eval30\_v3} dan 0,65 pada \texttt{eval15}) karena lebih konsisten menarik kesimpulan langsung dari beberapa syarat. Kesenjangan antara \emph{Faithfulness} yang sangat tinggi ($\ge 0{,}95$ pada \emph{multi\_doc}) dan \emph{Factual Correctness} F1 yang lebih moderat (0,47--0,55) terutama terjadi ketika jawaban sistem menyertakan rincian prosedural tambahan yang memang bersumber dari dokumen, tetapi melampaui cakupan jawaban rujukan yang ditulis lebih ringkas sehingga menurunkan komponen presisi F1.
+Rincian menurut kategori pada Tabel~\ref{tab:b5-hasil-kategori} menunjukkan bahwa pertanyaan \emph{simple} paling stabil (rerata FC 0,92--0,94; \emph{Faithfulness} 1,00), diikuti \emph{multi\_doc} (FC 0,80--0,81), sedangkan \emph{conditional} paling rendah (FC 0,63--0,66) karena menuntut penerapan syarat spesifik secara tegas dan ringkas (misalnya \texttt{q\_011} pada \texttt{eval15}). Inspeksi langsung terhadap \emph{outlier} terendah pada Gambar~\ref{fig:b5-evaluasi-dampak-sebaran}(b) mengungkap bahwa ketertinggalan tipis rerata FC \emph{reranker} di \texttt{eval10} dan \texttt{eval20} terutama dipengaruhi sensitivitas penilai NLI pada segelintir sampel, bukan kegagalan bukti: pada \texttt{gr\_013} (\texttt{eval20}, \emph{reranker} FC 0,14 vs \emph{similarity} FC 0,74; keduanya \emph{PR} 1,00 dan \emph{FTH} 1,00) dan \texttt{gr\_002} (\texttt{eval10}, \emph{reranker} FC 0,29), substansi jawaban \emph{reranker} identik secara faktual dengan rujukan, namun menerima penalti tajam saat dekomposisi klaim dari tabel Markdown atau kalimat panjang. Pola serupa terlihat pada perbandingan lintas run: uji tunggal \emph{reranker} pada \texttt{eval20} tanggal 22 Des siang dengan kode yang sama meraih FC 0,8230 (\emph{FTH} 0,9914), berbeda 0,0405 poin dari run malamnya (0,7825). Pada \texttt{gr\_017} (\texttt{eval20}, perbandingan BEM/UKM/HMJ), ketiga strategi mencatat \emph{Faithfulness} 0,96--1,00 tetapi FC hanya 0,36--0,41 karena tabel jawaban menyertakan rincian dokumen yang melampaui ringkasan jawaban rujukan sehingga menekan presisi F1.
+
+\subsection{Hasil Evaluasi Percakapan \emph{Multi-Turn}}\label{sec:b5-hasil-multiturn}
+
+Evaluasi \emph{multi-turn} menguji kinerja \emph{workflow} LangGraph penuh pada 26 percakapan (73 giliran) yang mencakup pertanyaan beruntun, pergantian topik, pembuka ambigu, dan permintaan di luar cakupan korpus. Sesuai rancangan evaluator, metrik per-turn dilaporkan secara \emph{macro} (dirata-ratakan per percakapan terlebih dahulu agar tiap sesi berbobot sama) bersama metrik tingkat percakapan \emph{Agent Goal Accuracy} dan \emph{Topic Adherence} (F1). Ringkasan hasil pada ketiga dataset dan total gabungannya disajikan pada Tabel~\ref{tab:b5-hasil-multiturn} dan Gambar~\ref{fig:b5-evaluasi-multiturn}.
+
+\begingroup
+\formaltablesetup{8}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\formaltablewidth}>{\raggedright\arraybackslash}p{0.11\formaltablewidth}>{\raggedright\arraybackslash}p{0.15\formaltablewidth}>{\raggedleft\arraybackslash}p{0.10\formaltablewidth}>{\raggedleft\arraybackslash}p{0.085\formaltablewidth}>{\raggedleft\arraybackslash}p{0.085\formaltablewidth}>{\raggedleft\arraybackslash}p{0.10\formaltablewidth}>{\raggedleft\arraybackslash}p{0.25\formaltablewidth}@{}}
+\caption{Ringkasan hasil evaluasi \emph{multi-turn} (23--24 Desember 2026) menurut metrik tingkat percakapan dan rerata \emph{macro} per-turn.}\label{tab:b5-hasil-multiturn}\\
+\toprule
+\judulkolom{Dataset} & \judulkolom{Strategi} & \judulkolom{Goal Acc. (Lulus)} & \judulkolom{Topic Adh.} & \judulkolom{PR} & \judulkolom{CR} & \judulkolom{FTH / FC} & \judulkolom{Konteks (\emph{Ans.}) / Durasi} \\
+\midrule
+\endfirsthead
+\toprule
+\judulkolom{Dataset} & \judulkolom{Strategi} & \judulkolom{Goal Acc. (Lulus)} & \judulkolom{Topic Adh.} & \judulkolom{PR} & \judulkolom{CR} & \judulkolom{FTH / FC} & \judulkolom{Konteks (\emph{Ans.}) / Durasi} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{mt\_sample} & \emph{similarity} & 1,0000 (6/6) & 0,8556 & 0,9583 & 0,9583 & 0,89 / 0,48 & 10,00 (23,8k) / 220,9 dtk \\
+\formalrowsep
+\texttt{mt\_sample} & \emph{rrf} & 1,0000 (6/6) & 0,7471 & 0,8750 & 1,0000 & 0,90 / 0,57 & 12,08 (28,4k) / 211,9 dtk \\
+\formalrowsep
+\texttt{mt\_sample} & \emph{reranker} & 1,0000 (6/6) & 0,7667 & 1,0000 & 1,0000 & 0,82 / 0,54 & 11,00 (25,4k) / 258,0 dtk \\
+\formalrowsep
+\texttt{mt10\_a} & \emph{similarity} & 0,9000 (9/10) & 0,8367 & 0,9667 & 0,9833 & 0,94 / 0,70 & 10,00 (24,0k) / 432,6 dtk \\
+\formalrowsep
+\texttt{mt10\_a} & \emph{rrf} & 0,9000 (9/10) & 0,8274 & 1,0000 & 0,9583 & 0,97 / 0,70 & 12,26 (29,1k) / 412,9 dtk \\
+\formalrowsep
+\texttt{mt10\_a} & \emph{reranker} & 1,0000 (10/10) & 0,8633 & 0,9667 & 0,9833 & 0,96 / 0,64 & 10,85 (25,4k) / 509,2 dtk \\
+\formalrowsep
+\texttt{mt10\_b} & \emph{similarity} & 0,7000 (7/10) & 0,8328 & 0,8583 & 0,9000 & 0,94 / 0,68 & 10,00 (23,6k) / 454,4 dtk \\
+\formalrowsep
+\texttt{mt10\_b} & \emph{rrf} & 0,7000 (7/10) & 0,7719 & 0,9417 & 0,9500 & 0,92 / 0,66 & 12,14 (28,8k) / 458,1 dtk \\
+\formalrowsep
+\texttt{mt10\_b} & \emph{reranker} & 0,9000 (9/10) & 0,8413* & 0,9333 & 0,9500 & 0,95 / 0,70 & 10,46 (24,1k) / 535,2 dtk \\
+\formalrowsep
+\textbf{Total} & \textbf{\emph{similarity}} & \textbf{0,8462 (22/26)} & \textbf{0,8396} & \textbf{0,9231} & \textbf{0,9455} & \textbf{0,93 / 0,64} & \textbf{10,00 (23,8k) / 1.107,9 dtk} \\
+\formalrowsep
+\textbf{Total} & \textbf{\emph{rrf}} & \textbf{0,8462 (22/26)} & \textbf{0,7875} & \textbf{0,9487} & \textbf{0,9647} & \textbf{0,94 / 0,66} & \textbf{12,18 (28,9k) / 1.082,9 dtk} \\
+\formalrowsep
+\textbf{Total} & \textbf{\emph{reranker}} & \textbf{0,9615 (25/26)} & \textbf{0,8322*} & \textbf{0,9615} & \textbf{0,9744} & \textbf{0,92 / 0,64} & \textbf{10,72 (24,8k) / 1.302,4 dtk} \\
+\end{longtable}
+\noindent\footnotesize\emph{Catatan}: Tanda * pada \emph{Topic Adherence} \emph{reranker} menandakan 1 kegagalan \emph{judge} (\texttt{mt\_017} di \texttt{mt10\_b}; penyebut 9/10 dan total 25/26). Kolom Konteks menunjukkan rerata jumlah \emph{chunk} dan ribuan karakter pada giliran \emph{answerable}.
+\endgroup
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/evaluasi-multiturn-bab5.pdf}
+\caption{Perbandingan hasil evaluasi \emph{multi-turn} (23--24 Desember 2026): (a) \emph{Agent Goal Accuracy} pada \texttt{mt\_sample} (6 sesi), \texttt{mt10\_a} (10 sesi), \texttt{mt10\_b} (10 sesi), dan total gabungan (26 sesi); (b) rerata lima metrik gabungan (\emph{macro} per-turn dan \emph{Topic Adherence} tingkat sesi).}\label{fig:b5-evaluasi-multiturn}
+\end{figure}
+
+Hasil utama evaluasi \emph{multi-turn} pada Gambar~\ref{fig:b5-evaluasi-multiturn}(a) memperlihatkan keunggulan tegas strategi \emph{reranker} pada pencapaian tujuan percakapan: \emph{Agent Goal Accuracy} mencapai 0,9615 (25/26 sesi), melampaui \emph{similarity} dan \emph{rrf} yang keduanya berada di 0,8462 (22/26 sesi, selisih $+0{,}1154$). Selisih terbesar terjadi pada set terpadat \texttt{mt10\_b} (70 rentang bukti), ketika \emph{reranker} menuntaskan 9/10 sesi dibanding 7/10 pada dua strategi lainnya. Keunggulan ini sejalan dengan capaian \emph{retrieval} \emph{macro} tertinggi (\emph{PR} 0,9615; \emph{CR} 0,9744) serta pemakaian \emph{token} yang tetap paling hemat bersama \emph{similarity} (3,13 juta \emph{token} dibanding 3,42 juta \emph{token} pada \emph{rrf}), meski durasi eksekusi sedikit lebih lama (1.302,4 detik) akibat panggilan \emph{cross-encoder}. Pada jalur \emph{reranker}, perluasan graf Neo4j juga menyumbangkan 3 \emph{chunk} berlabel \texttt{origin="graph"} yang lolos \emph{joint reranking} pada \texttt{mt\_001} giliran ke-2 di \texttt{mt10\_a} (Kurikulum 2021 halaman 89--91 melalui entitas \texttt{Tugas Akhir}, \texttt{Semester 8}, dan \texttt{Kerja Praktek}).
+
+Penelaahan per tipe giliran pada Tabel~\ref{tab:b5-multiturn-tipe} memperjelas perilaku sistem di sepanjang alur percakapan. Pada seluruh 37 giliran \emph{follow\_up}, \emph{reranker} mencapai \emph{Passage Recall} sempurna 1,00 (37/37 giliran, dibanding 0,95 pada \emph{rrf} dan 0,89 pada \emph{similarity}) dan \emph{Context Recall} 0,99. Pada seluruh 4 giliran \emph{topic\_switch}, detektor \texttt{JevFollowUpClassifier} menetapkan \texttt{follow\_up=False} secara akurat (4/4 atau 100\%, sama halnya dengan 26/26 giliran \emph{initial}) sehingga perpindahan topik tidak membawa bukti lama yang keliru; hasilnya, seluruh strategi meraih \emph{PR} 1,00, \emph{CR} 1,00, dan \emph{Goal Accuracy} 1,00 pada kategori \emph{topic\_switch}.
+
+\begingroup
+\formaltablesetup{5}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\formaltablewidth}>{\raggedright\arraybackslash}p{0.11\formaltablewidth}>{\raggedright\arraybackslash}p{0.23\formaltablewidth}>{\raggedright\arraybackslash}p{0.23\formaltablewidth}>{\raggedright\arraybackslash}p{0.23\formaltablewidth}@{}}
+\caption{Rerata \emph{micro} (PR / CR / FTH / FC) menurut tipe giliran pada 26 percakapan \emph{multi-turn} (70 giliran evaluatif; 3 giliran \emph{greeting} dilewati).}\label{tab:b5-multiturn-tipe}\\
+\toprule
+\judulkolom{Tipe Giliran} & \judulkolom{Jumlah} & \judulkolom{\emph{similarity}} & \judulkolom{\emph{rrf}} & \judulkolom{\emph{reranker}} \\
+\midrule
+\endfirsthead
+\toprule
+\judulkolom{Tipe Giliran} & \judulkolom{Jumlah} & \judulkolom{\emph{similarity}} & \judulkolom{\emph{rrf}} & \judulkolom{\emph{reranker}} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\emph{initial} & 26 & 0,94 / 1,00 / 1,00 / 0,64 & 0,94 / 0,98 / 0,96 / 0,60 & 0,88 / 0,94 / 0,99 / 0,59 \\
+\formalrowsep
+\emph{follow\_up} & 37 & 0,89 / 0,89 / 0,94 / 0,64 & 0,95 / 0,94 / 0,96 / 0,70 & 1,00 / 0,99 / 0,94 / 0,68 \\
+\formalrowsep
+\emph{topic\_switch} & 4 & 1,00 / 1,00 / 0,92 / 0,94 & 1,00 / 1,00 / 1,00 / 0,92 & 1,00 / 1,00 / 0,88 / 0,80 \\
+\formalrowsep
+\emph{unanswerable} & 3 & -- / -- / 0,26 / 0,48 & -- / -- / 0,32 / 0,56 & -- / -- / 0,27 / 0,62 \\
+\end{longtable}
+\endgroup
+
+Inspeksi pada kasus \emph{Agent Goal Accuracy} bernilai nol menjelaskan mekanisme pembeda antarstrategi. Pada \texttt{mt\_014} (\texttt{mt10\_b}, \emph{multi\_doc}), giliran ke-3 menanyakan nilai-nilai tujuan pertama prodi Teknik Informatika (\emph{luhung elmuna}, \emph{pengkuh agamana}, \emph{jembar budayana}); hanya \emph{reranker} yang berhasil menarik bukti rujukannya (\emph{PR} 1,00; FC 0,80), sementara \emph{similarity} dan \emph{rrf} gagal (\emph{PR} 0,00). Pada \texttt{mt\_012} (\texttt{mt10\_b}, \emph{follow\_up}), \emph{rrf} gagal memunculkan syarat DPP dan kehadiran UTS dibanding UAS di giliran ke-2 (FC 0,00), sedangkan \emph{reranker} menyelesaikan seluruh tiga giliran dengan benar. Sebaliknya, \texttt{mt\_019} (\texttt{mt10\_b}, \emph{multi\_doc}) menjadi satu-satunya sesi yang gagal di seluruh strategi karena giliran pertama meminta total 144 SKS kurikulum sekaligus daftar tujuh mata kuliah Semester VII dalam satu pertanyaan; \emph{reranker} melewatkan potongan Semester I sehingga hanya menjumlahkan Semester II--VIII (125 SKS). Di luar itu, rerata \emph{Faithfulness} khusus 67 giliran \emph{answerable} tetap tinggi di 0,9516--0,9628 (rerata gabungan 0,9215--0,9357 ikut tertekan oleh tiga giliran \emph{unanswerable}), sedangkan \emph{Factual Correctness} \emph{multi-turn} (0,64--0,66 secara gabungan; 0,64--0,70 pada \texttt{mt10\_a} dan \texttt{mt10\_b}) lebih rendah dari \emph{single-turn} karena tiap giliran sering memadukan beberapa sub-pertanyaan dan penyampaian konteks sesi yang lebih rinci.
 
 \subsection{Hasil Pemeriksaan Sitasi}\label{sec:b5-hasil-sitasi}
 
-Pemeriksaan sitasi pada rangkaian evaluasi otomatis memverifikasi aspek struktural dari rekaman jawaban mentah dan metadata konteks hasil pencarian, sedangkan audit semantik klaim--petikan dan verifikasi fisik halaman PDF dicatat terpisah. Ringkasan hasilnya ditunjukkan pada Tabel~\ref{tab:b5-hasil-sitasi}.
+Pemeriksaan sitasi pada rangkaian evaluasi otomatis memverifikasi aspek struktural pada seluruh 18 run final lintas mode \emph{single-turn} (9 run, 135 jawaban \emph{answerable}, 1.427 rekaman \emph{chunk}) dan \emph{multi-turn} (9 run, 201 giliran \emph{answerable}, 2.389 rekaman \emph{chunk}), sedangkan audit semantik klaim--petikan dan verifikasi fisik halaman PDF dicatat terpisah. Ringkasan hasilnya ditunjukkan pada Tabel~\ref{tab:b5-hasil-sitasi}.
 
 \begingroup
 \formaltablesetup{3}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\formaltablewidth}>{\raggedright\arraybackslash}p{0.44\formaltablewidth}>{\raggedright\arraybackslash}p{0.28\formaltablewidth}@{}}
-\caption{Hasil pemeriksaan struktural sitasi dan status audit manual.}\label{tab:b5-hasil-sitasi}\\
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\formaltablewidth}>{\raggedright\arraybackslash}p{0.44\formaltablewidth}>{\raggedright\arraybackslash}p{0.29\formaltablewidth}@{}}
+\caption{Hasil pemeriksaan struktural sitasi pada putaran final \emph{single-turn} dan \emph{multi-turn} serta status audit manual.}\label{tab:b5-hasil-sitasi}\\
 \toprule
 \judulkolom{Aspek} & \judulkolom{Dasar Pemeriksaan} & \judulkolom{Hasil} \\
 \midrule
@@ -242,28 +343,30 @@ Pemeriksaan sitasi pada rangkaian evaluasi otomatis memverifikasi aspek struktur
 \endfoot
 \bottomrule
 \endlastfoot
-Ketercakupan penanda sitasi & Proporsi jawaban \emph{answerable} yang menyertakan minimal satu penanda \texttt{[n]} di ketiga strategi. & 100\% pada seluruh set (\texttt{eval30\_v3}: 26/26; \texttt{eval5}: 5/5; \texttt{eval15}: 15/15). \\
+Ketercakupan penanda sitasi & Proporsi keluaran \emph{answerable} yang menyertakan minimal satu penanda \texttt{[n]} pada 18 run (135 \emph{single-turn} + 201 \emph{multi-turn}). & 333/336 (99,1\%): \emph{reranker} 112/112 (100\%), \emph{similarity} 111/112 (absen di \texttt{gr\_008}), \emph{rrf} 110/112 (absen di \texttt{q\_004} dan \texttt{mt\_007} T1). \\
 \formalrowsep
-Validitas indeks sitasi & Proporsi penanda \texttt{[n]} yang berada dalam rentang jumlah konteks yang diterima generator. & 100\% valid tanpa rujukan fiktif (308/308 penanda pada \texttt{eval30\_v3}, \texttt{eval5}, dan \texttt{eval15}). \\
+Validitas indeks sitasi & Proporsi penanda \texttt{[n]} yang berada dalam rentang $[1, N_{\text{konteks}}]$ sesuai konteks yang diterima generator. & 691/691 (100\%) valid (332 \emph{single-turn} + 359 \emph{multi-turn}) tanpa indeks fiktif. \\
 \formalrowsep
-Kelengkapan metadata konteks & Ketersediaan identitas \emph{chunk}, nama berkas, dan nomor halaman berbasis 1 pada rekaman pencarian. & Tersedia lengkap pada seluruh konteks yang terekam. \\
+Kelengkapan metadata \emph{chunk} & Ketersediaan \texttt{chunk\_id}, \texttt{document\_id}, \texttt{filename}, rentang \texttt{start\_char}--\texttt{end\_char}, dan nomor \texttt{page}. & 3.816/3.816 (100\%) lengkap (1.427 \emph{single-turn} + 2.389 \emph{multi-turn}; \texttt{page} berbasis 1). \\
 \formalrowsep
-Audit semantik dan halaman PDF & Verifikasi manual dukungan petikan terhadap tiap klaim serta kecocokan halaman cetak PDF (termasuk N-01b). & Belum dilaksanakan dalam rangkaian otomatis ini. \\
+Audit semantik dan halaman PDF & Verifikasi manual dukungan petikan terhadap tiap klaim serta kesesuaian halaman tampil terhadap halaman cetak PDF (termasuk temuan N-01b). & Belum dilaksanakan secara manual dalam rangkaian otomatis ini. \\
 \end{longtable}
 \endgroup
 
-Ketercakupan 100\% tanpa indeks di luar rentang menunjukkan bahwa model mematuhi skema penomoran konteks secara konsisten. Meski demikian, validitas struktural belum menjamin dukungan semantik tiap pasangan klaim--sitasi maupun ketepatan nomor halaman fisik sehingga audit manual tetap diperlukan.
+Strategi \emph{reranker} mempertahankan ketercakupan penanda sitasi 100\% (112/112) pada kedua mode pengujian, sementara tiga absensi penanda pada strategi lain terjadi di \texttt{gr\_008} (\emph{similarity}, saat \emph{retrieval} gagal total dengan \emph{PR} 0,00), \texttt{q\_004} (\emph{rrf}), dan \texttt{mt\_007} giliran ke-1 (\emph{rrf}). Meskipun validitas indeks 100\% dan kelengkapan metadata \emph{chunk} telah tercapai di seluruh 3.816 rekaman, validitas struktural belum menjamin dukungan semantik tiap klaim maupun kesesuaian nomor halaman tampil: pada kode \texttt{CitationBuilder.\allowbreak\_display\_page()}, nilai halaman dari \texttt{source\_locations} masih ditambah satu (\texttt{int(page) + 1}) padahal indeks \emph{OCR cache} dan Qdrant telah berbasis 1, sehingga perbaikan dan verifikasi fisik halaman PDF (N-01b) tetap diperlukan.
 
 \subsection{Evaluasi Keterbatasan Informasi dan Skenario Khusus}\label{sec:b5-skenario-khusus}
 
-Kepatuhan sistem terhadap keterbatasan informasi diuji melalui empat pertanyaan \emph{unanswerable} pada \texttt{eval30\_v3} yang menanyakan ketentuan di luar cakupan korpus. Pada seluruh 12 keluaran lintas tiga strategi, sistem (12/12 atau 100\%) secara eksplisit menyatakan bahwa informasi yang diminta tidak tercantum dalam dokumen yang tersedia, tidak menghasilkan ketentuan fiktif, serta mengarahkan pengguna untuk melakukan konfirmasi ke pihak akademik terkait. Kesesuaian terhadap jawaban rujukan \emph{fallback} (\emph{Factual Correctness}) meningkat dari 0,5150--0,5925 pada \texttt{eval30\_v2} menjadi 0,6275--0,7450 pada \texttt{eval30\_v3}.
+Pengujian perilaku keterbatasan informasi dan skenario percakapan khusus telah terealisasi secara empiris melalui rangkaian \emph{multi-turn}, mencakup giliran \emph{unanswerable} (permintaan data pribadi dan informasi di luar korpus), percakapan lanjutan, pergantian topik, serta sapaan pembuka yang belum spesifik.
 
-Nilai \emph{Faithfulness} pada kelompok \emph{unanswerable} tampak lebih rendah (0,5625--0,6917) dibandingkan kelompok \emph{answerable} (0,9274--0,9641). Hal tersebut bukan menandakan halusinasi, melainkan sifat penilai \emph{Faithfulness} RAGAS yang memeriksa kesesuaian klaim terhadap teks konteks secara literal: pernyataan bahwa suatu aturan tidak ditemukan serta saran menghubungi program studi memang tidak tertulis di dalam potongan dokumen sehingga dinilai tidak terdukung.
+Pada tiga giliran \emph{unanswerable}---\texttt{mt\_005} giliran ke-2 (cek status pengajuan cuti NIM pribadi), \texttt{mt\_009} giliran ke-3 (cek status verifikasi pribadi KIP Kuliah), dan \texttt{mt\_020} giliran ke-3 (nominal biaya wisuda dan tanggal pasti bulan depan)---seluruh 9 dari 9 keluaran lintas tiga strategi (100\%) menolak secara eksplisit tanpa mengarang data maupun ketentuan baru, serta mengarahkan pengguna ke SITU 2.0, Biro Akademik, atau Biro Kemahasiswaan. Seluruh sesi tersebut memperoleh \emph{Agent Goal Accuracy} 1,00 (3/3) di ketiga strategi, dengan \emph{Factual Correctness} sebagai metrik utama \emph{abstention} tertinggi pada \emph{reranker} (0,6200), diikuti \emph{rrf} (0,5633) dan \emph{similarity} (0,4833). Nilai \emph{Faithfulness} pada ketiga giliran ini rendah (0,00--0,75) bukan karena halusinasi, melainkan karena sistem tetap mengambil \emph{chunk} bertopik terkait sehingga pernyataan penolakan akses data pribadi tidak tertulis secara harfiah di dalam dokumen; hal yang sama menjelaskan skor \emph{Topic Adherence} yang lebih rendah pada kategori \emph{unanswerable} (0,52--0,64).
+
+Pada kategori \emph{ambiguous} (\texttt{mt\_004}, \texttt{mt\_005}, \texttt{mt\_017}), seluruh tiga percakapan mencapai \emph{Agent Goal Accuracy} 1,00 di ketiga strategi. Namun, pemeriksaan jejak \emph{routing} mencatat satu temuan perilaku: karena sapaan pembuka memuat kata kunci akademik (\emph{cuti kuliah}, \emph{pelanggaran akademik}, \emph{tata tertib mahasiswa}), \texttt{RouterNode} mengklasifikasikan ketiganya sebagai \texttt{query\_document} alih-alih \texttt{general\_chat}. Sistem merespons \texttt{mt\_005} giliran ke-1 dengan permintaan klarifikasi eksplisit, sedangkan pada \texttt{mt\_004} dan \texttt{mt\_017} langsung memberikan ringkasan umum sebelum menjawab pertanyaan spesifik di giliran berikutnya. Status seluruh kelompok skenario khusus---membedakan yang telah teruji empiris dari yang masih tersisa pada paket \nolinkurl{experiments/rag_evaluation/scenarios.jsonl}---dirangkum pada Tabel~\ref{tab:b5-hasil-skenario}.
 
 \begingroup
 \formaltablesetup{3}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\formaltablewidth}>{\raggedright\arraybackslash}p{0.46\formaltablewidth}>{\raggedright\arraybackslash}p{0.26\formaltablewidth}@{}}
-\caption{Ringkasan status evaluasi skenario keterbatasan informasi dan percakapan lanjutan.}\label{tab:b5-hasil-skenario}\\
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\formaltablewidth}>{\raggedright\arraybackslash}p{0.44\formaltablewidth}>{\raggedright\arraybackslash}p{0.29\formaltablewidth}@{}}
+\caption{Ringkasan hasil evaluasi skenario keterbatasan informasi, percakapan \emph{multi-turn}, dan pemeriksaan lanjutan.}\label{tab:b5-hasil-skenario}\\
 \toprule
 \judulkolom{Kelompok Skenario} & \judulkolom{Perilaku yang Diperiksa} & \judulkolom{Hasil / Status} \\
 \midrule
@@ -275,12 +378,18 @@ Nilai \emph{Faithfulness} pada kelompok \emph{unanswerable} tampak lebih rendah 
 \endfoot
 \bottomrule
 \endlastfoot
-Informasi pendukung kosong & Menyatakan keterbatasan dokumen dan mengarahkan konfirmasi tanpa menambah ketentuan baru. & Lulus 4/4 kasus (12/12 keluaran lintas 3 strategi); FC 0,6275--0,7450. \\
+Bukti kosong dan data pribadi (U-04) & Menyatakan keterbatasan dokumen/akses pribadi dan mengarahkan konfirmasi tanpa fabrikasi. & Teruji: 9/9 keluaran (100\%) menolak tanpa fabrikasi; AGA 3/3; FC 0,48--0,62 (\emph{reranker} tertinggi). \\
 \formalrowsep
-Informasi pendukung parsial (U-04) & Menjawab aspek yang didukung sumber dan membedakan aspek yang belum dapat dipastikan. & Belum dieksekusi pada evaluasi satu giliran otomatis. \\
+Tindak lanjut dan pergantian topik (U-03) & Mempertahankan konteks sesi saat \emph{follow-up} dan membersihkan konteks saat \emph{topic\_switch}. & Teruji pada 26 sesi (37 \emph{follow\_up}, 4 \emph{topic\_switch}): \emph{reranker} AGA 25/26 dan PR 1,00 pada seluruh \emph{follow\_up}/\emph{topic\_switch}. \\
 \formalrowsep
-Percakapan multi-giliran (U-03) & Mempertahankan konteks sesi, meminta klarifikasi saat ambigu, dan beralih saat topik baru utuh. & Belum dieksekusi (6 percakapan / 9 giliran memerlukan pengujian \emph{workflow} penuh). \\
+Sapaan pembuka kurang spesifik (U-03) & Menanggapi pembuka umum secara relevan hingga pertanyaan inti terjawab pada giliran lanjut. & Teruji pada 3 sesi (AGA 3/3); klarifikasi eksplisit muncul pada \texttt{mt\_005} T1, sedangkan \texttt{mt\_004}/\texttt{mt\_017} memberi ringkasan awal. \\
+\formalrowsep
+Bukti parsial dua aspek (\texttt{SP-02}; U-04) & Menjawab aspek yang didukung dokumen dan membedakan aspek pribadi yang tidak tersedia dalam satu giliran. & Disiapkan pada \texttt{scenarios.jsonl}; belum dieksekusi tersendiri. \\
+\formalrowsep
+Rujukan ambigu dua kandidat dan sesi tanpa riwayat (\texttt{SP-04}--\texttt{SP-05}; U-03) & Meminta pengguna menunjuk salah satu kandidat atau topik saat riwayat kosong. & Disiapkan pada \texttt{scenarios.jsonl}; belum dieksekusi tersendiri. \\
+\formalrowsep
+Audit manual sitasi dan halaman PDF & Pemeriksaan pasangan klaim--petikan dan pencocokan halaman tampil terhadap PDF fisik (\texttt{review.md}, N-01b). & Protokol tersedia; belum dieksekusi secara manual. \\
 \end{longtable}
 \endgroup
 
-Sebagaimana dirangkum pada Tabel~\ref{tab:b5-hasil-skenario}, skenario informasi pendukung parsial (U-04) dan percakapan multi-giliran (U-03) berada di luar cakupan pengujian otomatis satu giliran karena tidak melibatkan \emph{router} dan memori sesi, sehingga keduanya dicatat sebagai evaluasi lanjutan yang belum dilaksanakan.
+Dengan demikian, evaluasi empiris telah membuktikan kinerja sistem pada pertanyaan \emph{single-turn} (45 pertanyaan), percakapan \emph{multi-turn} penuh termasuk tindak lanjut, pergantian topik, dan penolakan bukti kosong/data pribadi (26 sesi / 73 giliran), sementara skenario bukti parsial dua aspek dalam satu giliran, sesi tanpa riwayat, serta audit manual halaman PDF dicatat sebagai cakupan pengujian lanjutan.
